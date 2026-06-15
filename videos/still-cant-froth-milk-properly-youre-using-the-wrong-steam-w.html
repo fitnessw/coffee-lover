@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still Can't Froth Milk Properly? You’re Using the Wrong Steam Wand Tip! | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/QCD0NGmUz24" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Still Can't Froth Milk Properly? You’re Using the Wrong Steam Wand Tip!</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial] Still Can't Froth Milk Properly? You’re Using the Wrong Steam Wand Tip!</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Milk & Latte Art / 拉花奶泡</span> <span class="tag">Tutorials / 教程</span> <span class="tag">Accessories / 配件</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>什么你的奶泡一直打不好 可能是你的蒸汽头一直就没有选对 这个开头特别像不像一些营销号啊 或者是一些什么短视频的那种开头 嘶嘿大家好 我是祥子啊 今天给大家聊聊咖啡机的蒸汽头啊 被誉为全网最懂蒸汽头的男人啊 这是调侃啊 为什么呃 举两个例子啊 首先第一个就是两年前 格米莱上3028的时候 3028当时是一个三孔的一个正机头 我找找还能找着他吗 找不着了啊 就当是这个吧 呃当时因为是不好用啊 我个人觉得不好用 造成他打奶块会比较的粗 然后不绵密 转速不够快 然后等会儿我觉得3028唯一的一个缺点 然后我就给他换成了一个呃 单孔蒸汽头和双孔转接头去进行测试 因为我手里针线头比较多嘛 后来发现单孔也可以 不过转这个速度会更慢 因为三孔的话它原来是30秒出头呃 30秒左右吧 换成单孔的话 可能就跑到40秒出头了 太慢了 然后弱或是两孔哎 就正好最舒服的一个状态 后来我就说了啊 两孔转接头就是3028最舒服的一个状态 发了这个视频之后 哇塞你猜怎么滴 就是蒸汽头一度被卖断货 20块钱的转接头 它本来是十块钱一个 然后再加上运费十块 反正官网上卖20块钱 一度卖断货 以至于炒到这个东西你没有 你想要在闲鱼上哼50块钱都有人买 哎呦 这是说 所以说当时因为当年啊 3028真的卖的非常好 以至于我那个新视频出了之后 蒸汽头都供不应求了 你受得了吗啊 所以说这是第一个例子啊 然后3028A后来出的就是带丁温打奶 那个版本就已经换成了两孔转接头了 然后第二个例子是什么 就是之前有一个品牌给我发的样机 就是蒸汽特别的收的不利索 就收完之后吐泡泡哇 巨难用 就是本来打的奶泡挺好 进气也好 打棉也好 一关闭蒸汽有延迟啊 就是比如说一关啊 诶他不是这种凑就solo的状态 它嗷呜吐一些泡泡 哎一下我这奶泡就废了 就从就变得特别的恶心 但是一个方法就解决了 非常简单 就比如说他之前是这种大四孔的这个装机头 然后换成了一个诶看上上面了 没有小四孔的蒸汽头 就奶泡一下就变得绵密了 就差这么点事 我把手机架起来 给大家说一下这些蒸汽头的区别 首先第一个是孔径啊 比如说这个 然后我再拿一个这个啊 或者是拿一个汇佳的吧 这个是汇佳的 比如说这个单孔转接头啊 它是一个1.2mm的孔径啊 单孔转接头是1.2mm的孔径 包括这个三孔针一头它是一毫米的孔径 然后惠佳比较经典的两孔针 一头它是一毫米的孔径 然后再把这三个对比放放到一起 你看一下1.2mm和一毫米的孔径的区别 能看出来吗 大小的区别 首先第一个影响蒸汽的就是孔径 然后第二个是孔竖 比如说单孔两孔三孔哎 当然这还有四孔 除了孔数会影响 还有一个是什么孔 除了孔数孔径以外 还有一个开孔的角度 蒸汽头的角度啊 蒸汽头的角度 这个好说吧 我再拿一个给你举个例子啊 比如说这个这个蒸汽头同样是四孔的 你看见没有 这个四孔轮一头就相对的聚拢 这个就相对的哎发散 这是一个就是孔的角度 还有一个是什么 就是孔的开孔的孔径 就是有的这个孔吧 开成这样 它的孔在里面是直的 有的孔在里面是斜的啊 就是你开孔的呃 这个孔径的角度也会影响到这个蒸汽头 出来的蒸汽是聚拢还是发散啊 这些都会影响到一个非常重要的点 就是打棉点啊 深度包括你这个漩涡的角度 这些蒸汽头都会影响到 然后再举一个例子啊 比如说惠佳 惠佳的话 这个比较经典啊 两孔的一毫米的孔径的针 一头惠佳的出厂已经调教的非常好用了 因为惠佳的产品经理自己也非常喜欢拉花 然后那市面上哎呀跑了 然后我自己还给惠佳配了一个蒸汽头 说这个三孔的一个蒸汽头 你可以看一下这个孔径 惠佳原厂的是一个一毫米的孔径 然后换到的三孔是一个0.8mm的孔径 看到没有 这是不是已经很小了 不对 还有比0.8更小的 就是这个同样是3mm的孔径 能看清吗 这个更小 它甚至是0.6mm的孔径啊 所以说有这个蒸汽头 是根据你的蒸汽力度来决定你到底用多大的 因为之前有粉丝会问我 哎我这个家用的入门机打奶泡 蒸汽时间五六十秒的 他配了个单孔转镜头 我能不能换成双孔的或者三孔的 这样它的蒸汽力度更大呀 不会你的出厂加热块多大 然后泵率设置好了 他基本上不会有太大的变化 如果说你是60秒的选手 你就老老实实的给我用单孔中音头就完事了啊 我甭管你是1.2mm的孔径 还是一毫米的孔径或者0.8mm的孔雀 你就用单孔双音头 因为你60秒的蒸汽 你要换成双孔 转一头就转不起来了 就没法用就废了 你换成三孔 那那那连转都不转了啊 不开玩笑 然后说完家用的 比如说656十秒的就适合于单孔装系统 那么发 然后再往后基本上就是30秒左右的选手吧 比如说像格米莱的3028 或者是像惠佳的这种的 也是30秒左右的加热块的蒸汽 那基本上就配备两孔蒸汽头 就是它一个最舒服的一个状态啊 那我为什么给惠佳配了一个三孔蒸汽头呢 很简单 等会儿我把我拉花杆拿过来 就是因为这个拉花缸 拉花缸是350ml的拉花缸 350ml的拉花缸 你们能拿水冲一下啊 有的人说他这也是350的 一放水放了430 我这个就放水就只能放到350ml 就这350ml拉回缸 如果我打200ml的奶 我用两孔蒸汽头 用惠家的五档没毛病啊 不会吐 但是如果说我要切换到六档和七档 它就会吐 因为蒸汽力度大了之后之后 你打完奶泡之后 你就会发现啊 比如说举个例子啊 打五档 你的奶沫在这个位置 在这个位置啊 这个高度 然后六档在这个位置旋涡的高度啊 两孔转一头 如果是七档的 可能跑到这它的旋涡的力度不一样 蒸汽力度不一样 那他就有可能会吐出来 那如果说我想用六档和七档怎么办 那我就只能要不 你换个单奶缸对吧 你换一个更大的单奶缸 它才不会吐出来 或者是就像我一样 换了个蒸汽头 换了一个三孔的蒸汽头 把他之前的呃两孔一毫米的孔径 换到了一个三孔0.8mm的孔径 诶 分散了他的蒸汽力度 那同样的我用六档和七档 我在用350ml奶缸的时候 因为我喜欢这个奶缸啊 所以说我就换了个蒸汽头 他就不会吐了 就这么点事啊 就这么点事 然后再往后你像这个锅炉机啊 呃我现在设置130度 它出厂就是一个三孔转接头 非常好用 所以说一般来说蒸汽锅炉的机器 最少都是三孔蒸汽头起步 当然这个蒸汽头我说的不是 就不是0.8mm孔径的蒸三孔蒸汽头 他最少是一毫米孔径蒸汽头起步 甚至是1.2mm孔孔径 它取决于什么呢 取决于你的蒸汽力度啊 比如说这个K56 他125度的话是27秒 130度的话是22秒 135度是18秒 这个在三孔这一头已经是非常的可以了啊 在家用的速度算是快的了 如果说你换到四孔 它可能会更猛一些 好那咱们接下来说啊 什么样的机器会用到四孔 也就是说他的蒸汽速率要在20秒以内 125度在20秒以内 他就必须要配备这种四孔的一毫米孔 一毫米孔径以上的针一头了 为什么 如果说啊呃有因为我之前用过一些 比如说像商用机 就是哎11L大锅炉那种商用机 或者是调教的比较猛的啊 蒸汽压力 锅炉压力2.28以上的 打奶泡基本上在10~15秒左右的选手 他用四孔就已经足够的暴躁了啊 非常的猛了 你控制不好蒸汽力度 就是十到十十五秒 什么概念 就是你要是打奥白奶炮 那进气基本上就是得在0.5秒进起 完成打奶啊 打拿铁奶泡进去 必须在一秒内进气完成 对于家用来说 基本上没有后期的修正的时间 容错率比较低 0.5秒次结束 如果是拿铁刺刺结束啊 所以对新手来说 在家用哎 那调节就不是很方便 那这种商用机那不能说换成什么呀 换成单孔转镜头 那就废了 就跟个气刀一样了 你知道吗 就洗车机换成单孔擦一下 就能把那个硬隔板给它撕裂 就变成空气气刀了 那你的奶就跟刚才一样 直接就吐出来了 一秒就吐出来了 没奶了啊 就旋涡刺啊 成七刀就喷出来了 就不能用啊 所以说如果说你的整体非常的猛 四孔你难以驾驭 你想让它蒸汽力度变弱一些怎么办 非常简单啊 就从四孔咱们换到三孔 蒸汽力度就会从之前的 比如说15秒就会变成18秒或者是20秒 它就会变弱个3~5秒 那这样的话 就会有更长的时间去进行进气和打绵 就比如说你之前进气一秒 你切呢之前十秒钟 十十到15秒 现在换成20秒了 你可能进气的时间就会变成两秒啊 对你来说进气的时间就会更可控 那后期打棉找角度也会更舒服 所以说你的蒸汽头不是瞎选的 除了蒸汽头的孔数孔就孔径以外 它是根据你的蒸汽力度 和你的奶缸大小去进行选择的 还有一点啊 就是之前我视频里说过的 就是哎我说哎这个单路转一条 家用50秒哦 哟打奶泡非常的绵密 对新手来说非常的舒服 打奶泡啊非常的可控 为什么 然后我也有说过一点 哎呦这个蒸汽锅炉啊 比如三孔或者四孔哇 很暴躁 打奶泡很舒服 对于新手来说 在家用非常好 找 这个打棉点漩涡也非常的舒服 有的人说哎你双标啊 哎你又说单孔舒服 你又说三孔舒服 你又说加热块舒服 你又说蒸汽锅炉舒服 你是不是双标 哎不是 接下来咱们说为什么啊 就是咱们这期说细点 就是打奶泡啊 咱们都知道一共分为几步 第一个进气旋转 然后翻腾打棉也就是切割 有的人如果说你不知道翻腾是什么的 回去可以看一下这一期视频讲的很清楚 我这期给大家说一下啊 如果说你不看的话 我给你说一下什么是翻腾 大家都知道打奶泡需要旋转 翻腾是什么 完全不旋转就放到这 不旋转 咕咕咕咕咕 让它冒泡在正中间 一点不旋转 纯翻腾 咕咕的冒泡能不能打奶泡 一样能打奶泡 这就是翻腾 如果你不明白什么是翻腾 不旋转都能打奶泡 你不明白什么是翻腾的话 你去看一下我关于翻腾那一期的视频啊 然后你看完了之后 我再说一下 为什么说单孔转接头的这种的 比较适合于家用呢 因为比如说啊单孔转接头 咱们打奶泡一共是50秒的时间 那咱们前10%吧 进气后90%打棉的话 那也就是前五秒钟咱们可以进气 你可</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>So why can't you get your milk froth right? It might be because you've been using the wrong steam wand tip this whole time. Does that opening sound familiar — like one of those clickbait marketing accounts or some short-form video hook? Hiss — hey everyone, I'm Xiangzi, and today we're talking about espresso machine steam wand tips. I've been jokingly called "the guy who knows more about steam tips than anyone on the internet." It's a joke, but let me give you two examples of why people say that.<br><br>The first example: about two years ago, when Gemilai released the 3028, it came stock with a three-hole tip — let me see if I can find it... nope, can't find it, so let's just use this as a stand-in. At the time, I personally found it frustrating to use. The milk foam it produced was coarse and not silky, and the rotation just wasn't fast enough. That, in my opinion, was the one real weakness of the 3028. So I swapped it out and tested a single-hole tip and a two-hole adapter, since I had a bunch of tips on hand. Turns out the single-hole worked too, but the spin was even slower — the original three-hole got the job done in just over 30 seconds, but with the single-hole it crept past 40 seconds. Way too slow. Then I tried the two-hole adapter and it felt just right — the most comfortable, dialed-in setup. So I put out a video saying the two-hole adapter was the sweet spot for the 3028, and you know what happened? That steam tip sold out. It was a 20 RMB adapter — originally 10 RMB for the part plus 10 RMB shipping, sold for 20 RMB on the official store — and it completely sold out. It got so bad that people were reselling it on Xianyu for 50 RMB and people were actually buying it at that price. Wild, right? The 3028 was already selling incredibly well at the time, and after my video dropped, the steam tips couldn't keep up with demand. Can you believe that? So that's example number one. And for the record, when the 3028A came out later — the version with the temperature-sensing milk frothing feature — it already shipped with the two-hole adapter from the factory.<br><br>Now for example number two. A while back, a brand sent me a sample machine where the steam just wouldn't cut off cleanly. After you closed it, the wand would keep spitting bubbles — absolutely awful to use. You'd get a perfectly good froth going, great aeration, nice velvety texture, and then the moment you shut off the steam, there'd be this delay where instead of stopping cleanly, it would go "blurgh" and spit out a burst of bubbles. Just like that, the whole froth was ruined — completely wrecked. But one simple fix solved the entire problem. The machine had come stock with a large four-hole tip — wait, look up there — and I swapped it for a smaller four-hole tip, and immediately the foam became smooth and silky. That's all it took. Such a small thing.<br><br>Let me set up my phone so I can walk you through the differences between these tips. The first factor is hole diameter. Take this one here — let me grab another one — I'll use a Huijia one, actually. This is a Huijia tip. So for example, this single-hole adapter has a hole diameter of 1.2mm. The three-hole needle tip here has a 1.0mm diameter. Then there's the classic Huijia two-hole needle tip, also 1.0mm. Now if I put all three side by side so you can compare — can you see the difference between 1.2mm and 1.0mm? There's a visible size difference. So the first thing that affects steam performance is hole diameter. The second factor is the number of holes — single, double, triple, and yes, there are also four-hole tips.<br><br>But beyond hole count and hole diameter, there's another factor: the angle of the holes in the steam tip. Let me grab another one to show you. These two tips are both four-hole designs — see? This one, the four holes are angled inward, more converging, while this one has them angled outward, more spread apart. That's the hole angle. And then there's yet another factor: the drilling angle of each individual hole. Some holes are drilled straight through, while others are drilled at an angle. The internal angle of the hole affects whether the steam exits in a focused stream or a diffused spray. All of these factors come together to influence something really critical: where you place the wand in the milk — the frothing position — as well as the depth and the angle of the whirlpool you create. Every aspect of the steam tip plays into this.<br><br>Let me give you another example — Huijia. Huijia's classic two-hole, 1.0mm diameter needle tip is already very well-tuned out of the box, because Huijia's product manager is personally passionate about latte art. That's reflected in their products. Now, I also put together a custom steam tip pairing for Huijia — a three-hole tip. Take a look at the diameter here. Huijia's stock tip is 1.0mm. This three-hole replacement has a diameter of 0.8mm. See that? It's noticeably smaller already. But wait — there's actually something even smaller than 0.8mm. This one here — same 3mm thread, can you see it clearly? — this one is even smaller. It's actually 0.6mm in diameter. So steam tips are chosen based on your machine's steam power. How big do you actually need? I've had followers ask me: "My entry-level home machine takes 50 to 60 seconds to steam milk. I've got a single-hole adapter on it — can I upgrade to a two-hole or three-hole tip for more steam power?" No. The size of your heating block is set at the factory, and your pump rate is calibrated — none of that changes. If you're a 60-second machine, just use your single-hole tip and be done with it. I don't care whether it's 1.2mm, 1.0mm, or 0.8mm — just stay with a single-hole tip. Because if you've got a 60-second steamer and you switch to a two-hole tip, the milk won't spin at all. It's useless. Switch to a</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

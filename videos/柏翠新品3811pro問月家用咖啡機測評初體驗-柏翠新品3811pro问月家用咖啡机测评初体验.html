@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, hello everyone! I'm Qiangdao, and I'm back! So I've had some fans messaging me in the group chat and through DMs as | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/6xVRHKYmPQQ" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hey, hello everyone! I'm Qiangdao, and I'm back! So I've had some fans messaging me in the group chat and through DMs as</div>
+  <div class="video-title-zh zh-only">柏翠新品3811pro問月家用咖啡機測評初體驗 柏翠新品3811pro问月家用咖啡机测评初体验</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿哈喽大家好 我是强盗来喽 现在有粉丝啊 在群里还发私信 都问过我这个机子 这个是薄脆的新款的机型啊 型号是3811 目前中文名字未知 然后咱们先说配置啊 单泵单加热块的这个机器 然后呢这个手柄啊 你看又到了跟他们自己家的国粹 392max和新款的就是3888pro 直白同款的这个手柄 然后虽然是单泵单间一块的 但是接水盘跟机器有连通 也就是说他带主动泄压系统 所以目前来说啊 看配置来说呃 像是他们家之前比较热销的国粹的那个 海盐小方的一个升级进化款 然后水箱的话是在左边 这样的话可以哎缩小这个台面的近身 你看啊 咱们基本上可一掌啊 20多厘米吧 这样的话有的人买来这个咖啡机放到餐边柜啊 那这个纵深就比较的友好 然后压力表也有这个蒸汽棒非常的长 是一个三孔的哎 多了个功能 带定温打奶自动停止这么一个情况啊 你这一开机这边还有一个啧小的一个氛围灯 然后上面的话这些都是触屏的啊 这个给他放这吧 呃电控手控 这不是有个小手吗 手控哦 趁它加热诶 好了啊 然后他这个58的双耳的手柄诶 那正好咱们之前这个手柄也是可以用的啊 这样的话手柄的通用性也比较好 你看加热完之后 他这个地方变成了一个白色的一个氛围灯了 刚才是一个红色的 然后这个上面都是触屏的 这边可以调节它的萃取温度啊 都是一度一度调节的 也就说明这个是有pad的 然后电控的话看下有没有御金炮 哦哦电控是有一军炮的 然后手控有吗 看一眼 刚开机啊 我也没用过好手控 没有郁金炮 然后电控的话 长按三秒钟可以进入到这个电控的时间的设置 减加加 你可以控制他的这个电控的时间 然后啊冲煮头 冲煮头的话 他这个是一个带电加热的啊 双pd c的一个电加热的充电头 这个地方是金属的卡扣不到了 这样的话它的使用寿命会比较长 因为是金属电加热的充电头吗 他这个地方现在刚开机啊 还是温度热的一个状态 时间长了 过一段时间 他这个电加热冲头把这个加热好了之后 就可以对这个手柄啊 粉碗啊 包括分水网啊 卡扣啊进行一个预热 这样的话单杯出杯和连续出杯温度都比较稳定 现在入门机的话呃也越来越多 比较注重在冲煮头做一个这个温度的一个补偿 它可以保证诶萃取的管路它不失温 这个还是不错的啊 哦该说不说啊 不说这个颜值还是比较拿捏的 这个长征接棒放在旁边也是比较好看的 如果说没有切换 这不是个整体切换吗 然后没有切换的时候 如果说你直接拧这个旋钮啊 他就是出来的是热水 切换一下蒸汽啊 看一下 记个时给大家等了几秒钟 哎咱们再缓个两秒钟 基本上在16秒左右吧 这个蒸汽就切换完毕了 然后这个地方就可以设置它 你打奶泡的定温 打奶自动停止了 这么一个奶泡的温度啊 哇可以高这么高吗 然后看一下他这个三孔中 它是一个三孔针一头啊 看下它的蒸汽力度怎么样 欧呦哎呦 前面释放一下还是挺猛的 因为没有没有插着那个啥 没有插着奶缸 所以说这个探头检测到温度之后 它滴滴滴叫唤 你就可以提提示你可以停止了 这蒸汽头是正经的长不 这这个蒸汽棒哇塞这老长 然后看一下的线压情况啊 就是你从因为是单加热块的嘛 萃取和蒸汽是一个加热块 也就是说你蒸汽的温度是130度 比如说啊你萃取是92度 那你切换回来它是没法萃取的 因为现在温度过高 所以需要一个降温泄压的一个过程 你随便按这两个键 任意一个把它这个过热水就是蒸汽状态的 过热水给它放出来 哎还挺快啊 放完之后你看字就停了 那这时候其实里面放的不多啊 一个一小底就可以正常的萃取了 你看这就不是过热水的状态了 还行 然后萃取的话 这上面有一个液晶的一个显示屏 不不不还挺好看 然后这边是个压力表 OK功能就这么多 颜值也不赖啊 我觉得在入门级里的话 薄脆的颜值做的确实是可以的啊 那咱们老规矩给大家整一杯 OK啊老规矩 咱们一镜到底给大家做一杯 冲了180克的奶 然后因为他正好是58的双耳手柄嘛 他这个跟那个161的手柄也是通用的 所以咱们就用自己的手柄 这样的话还还可以看到萃取状态 然后豆子呢用的是今天刚开的一个中烘的埃塞 SOE哦 开整研磨度未知啊 诶正好真的正好你敢信 然后现在压力表是在11~12之间 哦呦这个中锋果然流速偏快啊 好咱们切换 少脆点儿 因为杯子小 我现在主要担心的就是他这个蒸汽头 他因为是个三孔蒸汽头嘛 不确定他能不能带得动啊 你试试 第一次用啊 好先放下这个冷凝水 嘘因为他毕竟是那个啥单加热块的嘛 他之前里面加热块里面是存存的萃取的水 你要是切换到蒸汽 得把它那个稍微排一下 好的 咱们开打计时 好进气完了开始打棉 哎呦果然啊 这个三孔那头 它的旋转力度还是不如两孔或者单孔 在这个蒸汽力度下啊 唉到时间了 到时间他就提醒你该停了42秒的一个时间 唉干燥度倒是不错啊 17.2 只不过说由于三孔呢 它的旋涡力度还是戴着有点费劲 所以上面还有一些泡没有卷下去 这样的话奶泡的一致性不知道怎么样啊 倒个缸 然后如果说将来能够出单孔的 我觉得会更好一些啊 因为单孔的话它旋转力度会比这个好一些啊 咱们拉个小发发 果然哦哎呀没对焦 奶泡的话是有一点小厚的 能看出来吗 好了简单尝一下 嗯咱们设置的是55度奶温 停止这个奶温和萃取的温度是正好的啊 是一个现在立马喝啊 正是正乙口的哎一个温度好的啊 把手机拿下来 然后简单给大家做一个总结 首先就是他这个价格 目前来看 我看他预售的价格应该是不到2000块钱 1000大几 然后也是配置也是单泵单加热块的萃取 到了蒸汽需要切换 切换的话大概十五六秒的一个时间 然后优眼蒸汽棒很长 很舒服啊 你不管你哪杆大小 奶量多少 都是可以有一个很好的埋的深度 但是缺点呢就是他一个三孔中一头 咱们打了多少秒 42秒啊 42秒干燥度是不错的 你可以看到咱们增重才17点几啊 应该是不到10% 但是三孔的话 带这个40多秒还是有点费劲啊 40多秒的话 根据我的经验 单孔双孔的蒸汽头 它的旋转速度会更快 这样的话切割效率会更高 因为你单位时间内转的圈数多了 切割效率会高一些 哪怕质量会好一些 然后另外一个就是颜值吧 颜值我觉得还是比较好看的啊 带氛围灯 然后这个PCD的电加热充电头 然后可以调节萃取温度 也是有萃取 也是有pad的 然后也带接水盘 跟这个机器有联通 也是带主动泄压的 基本上啊入门级单泵单加热块 你需要的功能它都有 然后包括电控按键萃取计时压力表 唉还可以 放放这个热水啊 唉放完水自动停止 哎这个其实对新手来说比较友好 因为有的人会问我 哎我放多少水 它就能不过热了 不不那个冒泡了 这个自动停 那对新手来说嗯还可以比较友好 诶 这个毕竟是新机器嘛 呃当然我也会跟品牌方反馈一下 如果将来能够出一个单孔声 音头的或者双孔的吧 会更舒服一些 OK这就是薄脆3811新品的一个初体验了 喜欢我的视频 别忘了点赞关注三连 咱们下期视频再见 拜拜思路赞是免费的 不信你天天看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey, hello everyone! I'm Qiangdao, and I'm back! So I've had some fans messaging me in the group chat and through DMs asking about this machine. This is a new model from Petrus — the 3811. The Chinese name hasn't been officially announced yet, so let's start with the specs. It's a single pump, single thermoblock machine. Now, the portafilter — as you can see, it's the same one used across their own lineup, shared with the Guocui 392 Max and the newer 3888 Pro. A straight-up identical portafilter.<br><br>And even though it's a single pump, single thermoblock setup, the drip tray is connected to the machine's internal system — meaning it comes with an active pressure relief system. So based on the specs, it looks like an upgraded evolution of their previously popular Guocui "Sea Salt Little Square" model.<br><br>The water tank is on the left side, which helps reduce the machine's front-to-back depth on the counter. As you can see, you can basically span it with one hand — about 20-something centimeters. That's great for people who want to place this machine on a sideboard or buffet cabinet, where counter depth is a concern.<br><br>It also has a pressure gauge, and the steam wand is really long — it's a three-hole tip. And there's an added feature: temperature-controlled automatic milk steaming stop. When you first turn it on, there's a subtle little ambient light over here. All the controls up top are touchscreen.<br><br>Let me set this aside here. You've got electronic control and manual control — see that little hand icon? That's manual mode. Let it heat up... There we go. Now after heating, this area has switched to a white ambient light — it was red before. Everything up top is touchscreen. Over here you can adjust the brew temperature, one degree at a time, which tells us this machine has a PID controller.<br><br>For the electronic (auto) mode, let's see if it has a pre-infusion function. Yes! The electronic mode does have pre-infusion. What about manual mode? Let me check — I just turned it on and haven't used it yet. Manual mode — no pre-infusion there.<br><br>In electronic mode, holding down for three seconds lets you enter the shot timer settings. Minus, plus, plus — you can control the duration of the electronic shot. Now, the brew head — it features dual PDC electric heating. This part uses a metal locking mechanism rather than plastic, so it'll have a longer service life. Since it's a metal electrically-heated brew head, right after startup it's still in the process of warming up. Give it a bit of time, and once the electric-heated group head is properly warmed up, it will preheat the portafilter, basket, shower screen, and the locking collar. This ensures consistent temperature whether you're pulling a single shot or multiple shots back to back.<br><br>More and more entry-level machines these days are paying attention to group head temperature compensation — it ensures the brew circuit doesn't lose heat, which is a genuinely nice feature.<br><br>Oh, I have to say — the aesthetics on this thing are really well handled. Sitting next to a grinder, it looks pretty sharp.<br><br>Now, if you haven't switched modes — this is an integrated switch — if you just turn the knob without switching, it dispenses hot water. Switch over to steam and let's see... I'll time it for you. A couple more seconds... Okay, about 16 seconds — the steam switch is complete. And right here you can set your target milk temperature for auto-stop steaming. Wow, it goes that high?<br><br>Let's check the three-hole tip. It's a three-hole single-head tip. Let's see what the steam power is like. Oh wow — the initial purge is pretty forceful! Since there's no milk pitcher attached, once the probe detects the set temperature, it beeps to let you know you can stop.<br><br>That steam wand is seriously long — wow, it's really long.<br><br>Now let's look at the switchover situation. Because this is a single thermoblock, extraction and steam share the same heating block. So if your steam temperature is 130°C and your brew temperature is 92°C, you can't just switch straight back to brewing — the temperature is too high and you need to go through a cooldown and pressure relief process. Just press either of these two buttons to purge the superheated water — the leftover water that's at steam temperature — and flush it out. That clears pretty fast. Once it stops, there's not much actually left inside — just a small amount needs to come out before you can brew normally. See, it's no longer in the superheated state now.<br><br>As for the extraction, there's a small LCD display up here — actually, it looks pretty good. And here's the pressure gauge. That's basically all the features. The looks aren't bad at all. I think in the entry-level category, Petrus really does nail the aesthetics.<br><br>Alright, as always, let's make a cup! Old school, one continuous shot — let's do it. I've got 180 grams of milk steamed. Since this uses the standard 58mm double-spout portafilter, it's compatible with the 161's portafilter too, so I'm using my own portafilter — that way you can also see the extraction more clearly.<br><br>For the beans, I'm using an Ethiopian single origin SOE, a medium roast, just opened today. Starting grind size — unknown. Oh, that's actually perfect — would you believe it? The pressure gauge is sitting between 11 and 12. Oh, a medium roast naturally runs a bit fast — the flow rate is on the quicker side.<br><br>Alright, let's switch over. Keep it shorter because the cup is small.<br><br>Right now my main concern is the steam wand — it's a three-hole tip, and I'm not sure how well it'll handle things. Let's try it. First time using it.<br><br>First, let's purge the condensate. Since it's a single thermoblock, the water stored in the heating block was at brew temperature. When you switch to steam mode, you need to purge a little of that out first.<br><br>Okay, let's start — timer on.<br><br>Intake done, now texturing. Yeah, as expected — the three-hole tip doesn't create the same rotational force as a two-hole or single-hole tip under this steam pressure.<br><br>Time's up — it beeps to tell you to stop. 42 seconds total. The dryness is actually pretty good — 17.2 grams of weight</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

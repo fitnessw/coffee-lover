@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello hey everyone, I'm Xiangzi — nice to see you again! So, this is a machine I absolutely had to get my hands on befor | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/25FaysAhthY" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hello hey everyone, I'm Xiangzi — nice to see you again! So, this is a machine I absolutely had to get my hands on befor</div>
+  <div class="video-title-zh zh-only">新品速遞惠家360s測評初體驗來嘍~家用變壓咖啡機又添一位！新品速递惠家360s测评初体验来喽~家用变压咖啡机又添一位！</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽嘿大家好 我是祥子诶 又见面了来喽 这个也是618之前啊 我做合集之前我必须要试到的一台机器 就是惠家的360S 在展会上也就有一些粉丝提前的啊 替我体验过了 反馈还是不错 今天我终于拿到了首批的样机 咱们先说大家最关心的尺寸和配置问题 先说尺寸 尺寸的话其实就是深度缩小了 以前的深度是490啊 被称之为是叫什么那个餐边柜杀手的深度 然后现在缩小了4cm 450的一个深度啊 尺子啊 450的一个深度 然后最重要的是什么是鸡脚的尺寸 有粉丝让我量 我给大家量一下什么是鸡脚啊 不是小黑子 露出鸡脚了 就是这个咖啡机的屁股 到下边这个脚丫子的深度 因为有的人说想看一下它的极限距离 就台面上能否放下 是29.5 就算30吧 你看看到了吗 这个犄角在这啊 29.5就算30 比较的极限和抽象 就有人真的非常喜欢这个机子 但是餐边柜确实小 放下之后它会非常的稳站到那 只不过说这个接水盘可能会凸出来一些 这就是机角的极限尺寸 30机器深度44450 再说配置和价格的变化 现在页面价格他大哥是8300多 他是6600多 他大哥报我名字可以优惠150 他的呢是优惠100块钱 也就是将近差了小2000块钱吧 他大哥的冲煮锅炉是800ml 他的冲煮锅炉是350ml 他大哥是一个齿轮泵啊 萃取是个齿轮泵 蒸汽是个加热块振动泵 它的萃取是一个350ml的萃取锅炉 搭配双振动泵萃取 然后蒸汽跟他大哥一样啊 祖传的会加非常好用的蒸汽 加热块震动泵 单振动泵萃取双振动泵 你没听错 这个机器虽然尺寸缩小了 然后过路也缩小了 它是三个震动泵 然后有一个非常喜欢的家用的优点啊 他大哥呢是一个外置的一个水箱啊 这样的话他不光纵深要深一些 它的横截面积可能也要占一个水箱的一个面积 它呢是没有内置水箱的 哎他小弟有了嗯 有水箱了 你受得了吗 1.6L的一个水箱哎 这一点好评啊 对于这个如果说你的台面宽度不够的 这一点好评 然后我说一下他这个机子比较有意思的点 就三个泵 其中两个泵给到了萃取 咱们双泵萃取的机型 咱们见过很多了 对不对 他们家自己家有个330勾 那个机子我没有啊 因为我是330X 还有咱们前两天用过的马克西姆的塞纳 也是双振动泵给到了萃取 还有键盘值比较高的decent 但是decent跟塞纳都有一个呃 就是共同的问题就是什么 他们虽然是双泵给到了萃取 但是如果说双泵给到萃取 就不能同时的萃取和打奶泡 因为你像塞纳也是一样 他有超级蒸汽和双泵萃取 就是如果说你开了其中一个 你就没法儿去 就是萃取和蛋奶泡同时进行第震呢也是 所以说为了弥补这个问题 就是双梦我们都给到了萃取 让萃取有了非常稳定 但是不能同时打奶泡 就是蒸汽和这个不能同时进行 所以说会将360S去动用到了三个泵 也就是双泵稳压的时候 我们还可以同时的萃取和打奶泡 哎嘶嘶 这就是为什么这个机器有三个泵的原因 然后这个版本呢相比他大哥呃 有了之前有人会问我的啊 就是因为他们在展会用的这个机子 有流量优先模式 他大哥的话我问了一下 大概会在6月份就过完嗯 这个615月中旬的618 它也会OTA到现在这个版本啊 就是呃这个多了一个手动变速的 一个流量优先的一个模式 这个的话就可以 因为这个机子本身是有这个 就是这个叫什么变压的啊 然后也有这个超脆的压力 之前咱们做超脆的话 可以以这个比较比意式研磨度 稍微粗一些的羊毛多去做做操碎 然后这个的话就可以去用手冲研磨度啊 手冲研磨度用控制流量的方式 因为它很低啊 你看你看这个可以一秒一毫升啊 你可以去约束他的流量 这样的话就可以用一个首冲羊毛度 去做超脆了哦 这样的话唉可玩性就更高了 对不对 他大哥到时候也会升级到OTA到这个版本啊 然后我早上做了一杯哇 哦我第一次在振动泵上感受到了质感 什么意思啊 就是之前你像比如说他们家自己的 会加300的变压板 有的人说哎我回家300也有变压 对那个变压如果你调好了变压之后 它会就是咚咚咚咚咚咚咚咚咚咚咚咚咚 就是呃怎么说 就是拖拉机质感给人感觉哎质感有一些拉胯 但是这个双泵变压质感非常好 那个声音就是咚咚咚咚咚咚咚 特别像呃 怎么说 路飞开五档解放之鼓那种感觉 大家都知道 老粉应该都知道 我是海迷 对不对 我在若干年前自己还开过一个海贼王主题餐厅 所以说一会给大家脆把感受一下 OK然后给大家测一下啊 豆子的话用的是这个也脆别的豆子 然后格米莱的磨豆机粉碗的话是MS的粉 标准基础粉碗深度是24.5 然后放了18.5克的一个粉 然后手动电压的话 这边可以设置它的额这个上限啊 咱们就设置到九 就这个机器它是比较高的啊 这么高可以放下你的打包杯 然后如果说你平常拉花的话 那这个杯子肯定就是高了 容易溅出来 你可以自己物理增高或者买这种啊增高支架 看你个几个人的喜好啊 开始咱们直接用手动模式吧 好起慢慢开始起压 听着声音 然后你可以慢慢的升压 你听这声音 我听到最最最高了啊 哦你听这声音 这质感 你看这萃取是不是像路路飞的解放之鼓一样 有节奏感 嘟嘟嘟嘟嘟嘟嘟嘟嘟嘟 你听哦 美妙舒适 我还能说什么啊 你听这声音 我要不说我在震动泵的电压 震动泵上用到了质感 你受得了吗 你听哦哦哦哟哟哟哟哟 是不是非常的美妙 结束萃取哦呦啧舒适哇塞 这个真双真龙梦特写 确实比丹的声音要美妙不少 哎呀咱们最后来到奶块环节 哪破环节还是惠佳的这个传统节目啊 非常的好用 然后在机器设置里面可以设置蒸汽的速率呃 四档五档 六档啊 七档啊 你可以根据自己的奶缸的容量去设置 咱们就用最基础的我个人喜欢的五档吧 诶诶我看着屏幕我划不过来 诶 我垂直看屏幕跟我手 它是有一个角度的啊 调到五档 好的啊 来一杯奶咖 200的奶诶 不反光吗 我这看不见啊 调整一下角度 单手上手柄是没问题的 看一眼不反光吗 OKOK好归零 然后开退 前期低压又进炮哎 缓慢升压 对对对 就这声音就是可以哦 对这回这个粉变到了19克啊 刚才是十十八.48.5 因为这个我多磨了点 说想脆的时候让它留的慢一点 结果就差这0.5克 你看现在出业绩有点慢啊啊问题不大啊 问题不大 反正咱们兰花也不需要那么多 好这次主要是测试蒸汽啊 然后五档两孔 他这个机子配的是两孔转镜头啊 五档哎呦哎呦 看见没五档就已经非常猛了啊 那会儿60秒已经退了30多毫升了 现在60秒就脆了个底 就这么着吧 反正我也不需要太多 123好停 五档的话 打了32秒 然后干燥度是16.97呃 然后咱们是多少感 200的奶啊 200的奶 这已经非常可以了 在加热块里面会加的这个蒸汽啊 属于怎么说又快又干燥 这玩意你不服不行啊 不服不行好 咱们拉个响翻翻 OK了 兄弟们有一点小歪 但是问题不大 但是你就看这奶泡质量吧 这个底纹呐 二段呐 收尾啊 因为我中间有个这个叫什么 正中间有个手机支架 它会挡住我的正中间 让我的重心有点歪 你就看这奶泡质量就完事儿了啊 兄弟们给你们放上去 他问我拍拉花用的是啥 就是这个东西啊 它是一个手机支架 他就堆到了我正前方 我把手机架在这 所以拉花的时候会有一些歪 这个正常啊 然后最后做个总结啊 我拿出来我之前的小本 看了一下之前的180克奶啊 是他大哥基本上脸是两孔啊 360X打的是28秒啊 就是比他快一点点 因为我早上打的那杯的话是31秒啊 干燥度都是低于10%的 这个在蒸汽加热块里面 属于又快又干燥的类型啊 然后奶泡质量惠佳 奶泡质量不用多说啊 你要如果在展会上 你用过你就会知道 它的整体在加热块里面绝对是遥遥领先 哈哈遥遥领先 然后咱们再说萃取啊 温度测试就没做 因为我那个现在测温手柄还在161的手柄上 测不到 这改天可以感兴趣 可以给大家测一下 但是咱们之前测过他们家的会加3000加热块啊 都做的非常好 所以说他这个锅炉从800ml升额 缩到了350ml 更小了 加热更快了 更适合于预热 更快了 更适合于家用了 我觉得不犯毛病 六千六八千三 跟他大哥大概差了1800块钱吧 就是正好是一个蹦的这个呃这个缩的这个东西 然后还多了个内置水箱 这就看你如何选择了 如果说你真觉得你的横向空间并没有那么多 然后又非常需要这个水箱 水箱我真的觉得好评啊 内置水箱在家用确实好评 真的觉得水箱 那这个他的弟弟版本 360S真的是一个不错的选择 而且是震动泵 我也刚才给大家试了 确实有质感哦 比他们自己家之前的 惠家300的那个那个单泵的变压版本 确实质感提升了不少哦 也有了这个手动变速 就是流量优先模式来用这个意式机 用手冲羊毛肚哈 做超脆的一个模式 反正我个人觉得啊可玩性嗯 这个包括实用性 使用体验都是一台拉满的机器 6000嗯 现在页面价格6699啊 报名字可以减100块钱 然后还可以叠加天猫的消费券 到时候到手应该是6000左右啊 这个看天猫是给的九折券还是5000-500 决定了这台机子到底是6000左还是6000右 反正就是六个6000出头的机器 我个人觉得啧还是比较nice的啊 啊OK这台机子我刚收到啊 这第一天用啊 这就是本期的一个惠佳 360S初体验的一个视频了 如果说大家还有什么不明白的 或者想问的 也可以在留言区弹幕评论 私信各位交流 OK我是祥子 喜欢我的视频 忘了点赞 关注再点赞 下期视频再见 拜拜思路 给个三连 你就会跟我一样帅</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello hey everyone, I'm Xiangzi — nice to see you again! So, this is a machine I absolutely had to get my hands on before the 618 shopping festival, before I put together my roundup video. That's the Welhome 360S. Some of you fans actually got to try it ahead of me at the trade show, and the feedback was pretty positive. Today I've finally got my hands on one of the first production samples, so let's get into it.<br><br>Let's start with what everyone's most curious about — dimensions and specs. First, the size. The depth has been reduced compared to the previous model. The old depth was 490mm, which earned it that nickname — what was it — the "sideboard cabinet killer" depth. Now it's been trimmed down by 4cm to 450mm. Let me grab a ruler — yes, 450mm deep. But more importantly, what really matters is the "chicken foot" dimension. A few of you asked me to measure it, so let me do that now. "Chicken foot" — don't worry, I'm not exposing anyone — it refers to the distance from the back of the machine down to the bottom of the feet, basically the machine's absolute footprint depth. Some of you wanted to know whether it can realistically fit on a countertop at its absolute minimum clearance. That measurement is 29.5mm — let's just call it 30mm. Can you see that? The corner is right here — 29.5, basically 30mm. It's pretty tight and honestly a bit extreme. I know some of you really love this machine but have a smaller sideboard cabinet. If you can get it to fit, it'll stand there perfectly stable — though the drip tray may stick out a little. So that's the absolute minimum footprint depth: 30mm, with the full machine depth at 450mm.<br><br>Now let's talk about spec and price differences. The current listed price for the big brother model is around 8,300 RMB, while this one is around 6,600 RMB. With the big brother, using my referral code gets you 150 RMB off; with this one, it's 100 RMB off. So there's a gap of just under 2,000 RMB between them. The big brother has an 800ml brew boiler, while this one has a 350ml brew boiler. The big brother uses a gear pump for extraction, paired with a thermoblock and vibratory pump for steam. This model uses a 350ml brew boiler for extraction, driven by dual vibratory pumps. Steam is the same as the big brother — the tried-and-true thermoblock vibratory pump setup that works really well. Single vibratory pump for steam, dual vibratory pumps for extraction. You heard that right — even though this machine is physically smaller and the boiler is smaller too, it runs three vibratory pumps total.<br><br>Now here's one thing that home users are really going to appreciate. The big brother has an external water tank, which not only adds to its depth but also takes up additional width on your counter. This model, on the other hand — the little sibling has an internal water tank. Can you believe it? A 1.6L internal water tank. Big thumbs up for that. If your counter space is limited in width, this is a major win.<br><br>Now let me talk about something really interesting about this machine — those three pumps, two of which are dedicated to extraction. Dual-pump extraction isn't new — we've seen it on quite a few machines. Their own 330G is one (though I have the 330X, not the G), and just the other day we used the Maximatic Siena, which also uses dual vibratory pumps for extraction. Then there's the higher-profile Decent, but both the Decent and the Siena share a common limitation: even though they use dual pumps for extraction, you can't extract and steam milk simultaneously — it's one or the other. The Siena has its super steam and dual-pump extraction, but if you start one, you can't run the other at the same time. Same with the Decent. So while dual-pump extraction gives you very stable pressure profiling, it sacrifices the ability to steam milk at the same time. To solve this exact problem, the 360S brings in a third pump, meaning that even while the two pumps are doing pressure-profiled extraction, you can still steam milk simultaneously. That's why this machine has three pumps.<br><br>Compared to its big brother, this version also includes something people have been asking about ever since they saw it at the trade show — a flow priority mode with manual flow rate control. I checked with the team, and the big brother will be getting this via an OTA update around mid-June, in time for the 618 festival. So this mode gives you manual variable pressure control alongside an ultra-low flow rate option. Previously, to do a blooming or slow-extraction style shot, you'd use a grind setting slightly coarser than a normal espresso grind. With flow priority mode, you can go all the way to a pour-over grind size and control the flow rate to be extremely low — we're talking 1ml per second — which constrains the flow and lets you use a pour-over grind to achieve that blooming espresso style. The playability just goes through the roof. And again, the big brother will get this OTA update too.<br><br>So this morning I pulled a shot and — wow. For the first time ever, I experienced genuine texture and character from a vibratory pump machine. Let me explain. Take their own 300-series variable pressure model — some of you might say, "Hey, my 300-series does variable pressure too." Sure, but when you dial in variable pressure on that machine, it sounds like: thunk-thunk-thunk-thunk — kind of like a tractor. The feel is a bit rough and uninspiring. But the dual-pump variable pressure on this machine? Completely different. The sound is: doom-doom-doom-doom — it's incredibly smooth and rhythmic. It honestly reminds me of Luffy releasing the Drums of Liberation in Gear 5. You all know what I'm talking about. Long-time followers definitely know — I'm a huge One Piece fan. I even ran a One Piece-themed café a few years back. So stay tuned, I'll let you experience the sound in a moment.<br><br>Alright, let's get into the actual test. For beans, I'm using some beans I set aside specifically for this. The grinder is a Eureka, and the portafilter basket is an MS basket — standard depth, 24.5mm. I've loaded in</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

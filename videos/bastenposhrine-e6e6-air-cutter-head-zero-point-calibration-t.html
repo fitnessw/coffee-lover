@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bastenposhrine E6/E6 Air Cutter Head Zero-Point Calibration Tutorial Basten... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/rnTCRue5Rv8" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Bastenposhrine E6/E6 Air Cutter Head Zero-Point Calibration Tutorial Basten...</div>
+  <div class="video-title-zh zh-only">[Coffee Making Video] Bastenposhrine E6/E6 Air Cutter Head Zero-Point Calibration Tutorial Basten...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Grinders / 磨豆机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子啊 今天来一个百胜图E6air或者E6的一个刀盘的调零视频嘛 因为我正好今天换刀盘啊 就顺便给大家拍一下呃 咱们只有两种情况下啊 需要校准刀盘的零位 首先第一个就是换刀盘 因为你换了刀盘之后 每一个刀盘的这个灵位是不一样的啊 你需要去重新找一下新刀盘的灵位 第二点就是什么 就是你的磨豆机已经调到零了啊 调到零了 流速还快 不能够满足你的意识 阎魔的情况下 你才需要去校准刀盘呃 你像我最早的那一版本的E6L2 因为我现在不确定它的出厂刀盘有没有校准 有没有调零 因为他一般会有一个比较宽泛的数字 就是这我之前的那个啊E6air就是是在数字21~2之间啊去磨 这个意识能够满足意式研磨 如果你校准完零位之后 基本上会在数字的3~4之间 就可以正常的去磨这个中春烘焙的咖啡豆了 所以说以前呢如果说你在数字1~2 你在磨浅烘的话 可能就只有五格的一个这个范围去调整了 可能不够啊 如果你调整完零位之后 之前摸中轰是3~4 调整完零位 那正常的话你就有15格啊 再去调整研磨度 好 直接咱们开始 首先呢啊这个里面是有个小齿小齿轮盘的 你要知道咱们往左拧数字越来越大 是调粗 往右拧数字越来越小 是调细呃 如果是你一六 你就把它调到最低的转速 如果是你是162就调不了转速啊 你可以听一下 因为这个是我刚换了刀盘 没有校准之前 你比如说在这儿的时候是没有打刀的 你听哎刚才大概在数字二左右的时候就已经打到了 也就是说咱们有十格的空间去调整 当然你校准刘备 你也不用管我刚才那十格啊 我只是换了刀盘之后 我心里大概有一个数就行了 首先第一步把这个词记的摘下来 另外一个把这个啊拧一圈半 不管是E6和E6A2都一样啊 这一圈半这玩意就下来了 然后这个拿下来把这个四个螺丝拧下来 可以看到咱们刚才调的这个这个地方就是调整这个凸起的 你看哎还是调这的 你看好好的啊 咱把四个螺丝拧掉之之前 你可以把这个哎把这个首先进行一个归零 就把这个地方调到零这个位置 然后把这个拿下来 然后可以看到啊 这边有个小箭头 看到没有 这边有个小箭头 这个小箭头对应的就是这这有一个点触开关 然后上面有一个空的 在这个地方 这有个空的对应的是这 我给拿下来啊 我手机就是这对应的是上面这个漏洞的地方对进去 然后这个箭头对应的是这啊 咱把它放过来 一个手不方便 一个手不方便啊 就还是咱们按刚才这样 咱把它再装回去 就不用装这个了啊 不用装这个了 然后咱把这个外刻度盘给他装回去 还是拧一圈半 如果是老版本的 它是有这个这个东西的啊 对准就行了 如果你是新版本的情况下 它是没有这个叫什么的 没有这个你就拧紧拧 拧到拧不动为止就行了 但是现在它是研磨不了的 你看它会低低的提示你叫唤 为什么 因为你没有装这个 这个上面有一个小点儿点儿 只要你把它拧回去之后 正常的安装 它才会允许研磨 因为如果说你没有装回去 它会默认你在清洁刀盘 你这时候转的话容易打伤你啊 所以说那这时候咱怎么调呢 非常简单 拿个牙签啊 拿个牙签或者一个金属的棍棍捅进去就可以调研磨度了 好的啊 咱们拿这个小棍棍怼着这个小点点 然后他刚才不是 咱们大概是十几格吧 他就打刀了 所以说咱们需要给它调粗啊 咱们这样是调粗 这样是调细对吧 那咱们就给他调123456789十 哎好了 那这时候咱们再怼住这 看一下他还打不打刀啊 启动哎现在就不打刀了吧 然后咱们开始调紧啊 往右调 哎看打刀了 你就回一下 你看这个轻微打刀 这就是零点往左回一格是常用的点位 但是如果为你为了保证刀盘的安全 你可以再回两格 就是你找到零点之后回两格就行了啊 然后再原封不动的再把这个装回去啊 就OK了 装回去比较简单啊 就是你要注意一点 这时候齿轮就不要动了 因为齿轮的现在咱们已经回了两格 就是对零点以后又宽给它两格的空间 这样的话可以保证它在不打刀的时候回个两格也是比较的安全的 然后再把它原封不动的装回去啊 螺丝拧回去就行了 问这个轻微打刀会不会影响刀盘啊 你可以看一下啊 咱们刚才调了几次轻微打刀的 只要你转速低 你别滋儿一直打刀就没事 什么叫轻微打刀 就可以看到咱们的零点已经打刀了对吧 咱往回回了两格 你回一格的时候有可能啊他也有可能会有轻微的声音 所以不稳妥 所以一般稳妥来说都是两格 你可以看到这种是没事的 什么是有事的 就比如说零这个地方打刀了 你非要调到五负十 它已经非常的打了 你还让他再强行的转 那时候可能会比较伤刀盘啊 轻微打刀 这时候是是OK的啊 你只要及时停是没没事的 那把手机支架架起来吧 就是保证这个东西你别再动了 那个转盘 然后把它调到零 就是你刚才找到零点 然后把它放回去 再把你的螺丝四个螺丝拧回去啊 就OK了好了 然后拧回去螺丝之后就非常简单了 跟之前一样 把这放上百胜图 这已经算是除了怎么说呀 会加ZP1以外吧 这个最快拆卸的了 拧过去一圈半两圈拧紧 然后磁吸一扣上 然后咱们把它调粗一点点啊 感受一下 因为咱们诶调调高点 不知道能不能看到啊 调高点就是咱们之前不是在数字二就打刀了嘛 然后咱们再转哎 你看没打到吧 再调诶 数字二不打 调到一呢不会打 调到零呢也不会打啊 因为咱们已经刚才挪了十几格了 因为刚才没有调之前 咱们在数字二就打刀了对吧 所以这样诶调完之后你怎么调都OK了啊 然后还有一个这块说个小细节啊 有的人在用这种这个类型的磨豆机啊 就不光是垂直平刀 就是有的人本身是 比如说咱们现在这个情况啊 这玩意不打刀的对吧 就是你在默认的状态下 你调到零都不打刀 但有的人粉丝用完用了一段时间之后 他再往细调诶 就发现有类似于打刀的滋非常尖锐的声音 但是不是打刀 那是怎么回事呢 非常简单 就是有的时候比如它磨手冲会在十或者12这种粗研磨的时候 磨完了首冲 咱们再往细走的时候 就会有这种声音 这种声音怎么产生的 就是因为你磨手冲 它是比较大的 粗的颗粒 有可能会卡到刀盘的缝里 然后也有可能会有粗颗粒卡在了这个就是刀盘的这个螺丝的孔位里 都有可能就是卡到这个缝里或者螺丝孔位里 好大的颗粒卡住了 没出来 导致的这个声音类似于打刀的那种磨的声音 解决办法也非常简单 如果你能调转速 你就把转速度调到最高 然后启动 然后就这样转转拍 拍震震 调调刻度牌 还能不能把它拨出来 一般情况下 只要卡的不死的话 你调高转速 调粗研磨度 拍一拍 震一震 它就出来了 如果没出来 那就只能拆卸 把那个刀盘里的卡子的粉清出来啊 这就是呃一些小细节吧 有也有一些粉丝会经常遇到这个问题 一般就是从调粗的研磨度 比如手冲研磨度之后 再往意识调啊 就会出现这个问题 这不是一个个例啊 这是一个普遍现象 这也不是问题啊 就是都小概率事件啊 OK这就是本期的全部内容了 喜欢我的视频 别忘了点赞关注三连 咱们下期视频再见 拜拜 给个三连 你就会跟我一样帅</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi! Today I'm putting together a burr zero-point calibration tutorial for the Basten E6 Air or E6 grinder. I happen to be swapping out the burrs today, so I figured I'd film it for you all.<br><br>There are really only two situations where you'd need to calibrate your burr zero point. The first is when you replace the burrs — since every set of burrs has a different zero point, you'll need to find the zero point for your new burrs. The second situation is when your grinder is already dialed all the way down to zero and the grind is still too coarse to pull a proper espresso shot. That's when you need to recalibrate.<br><br>Take my original E6 L2, for example — I wasn't sure whether the burrs had been calibrated at the factory. Typically, the usable range ends up being a fairly broad set of numbers. On my previous E6 Air, it was grinding somewhere between setting 21 and 22 to hit the espresso range. After calibrating the zero point, it usually lands around setting 3 to 4 for a medium roast. So before calibration, if you were grinding a light roast at setting 1 or 2, you'd only have about five steps of adjustment room — which might not be enough. After calibrating the zero point, if medium roast was previously at 3 to 4, you'd now have about 15 steps of adjustment range. Alright, let's get started.<br><br>First, there's a small gear dial inside the grinder. Know that turning left increases the number, which makes the grind coarser, and turning right decreases the number, which makes it finer. If you have the E61, drop it to the lowest RPM setting. If you have the E162, you can't adjust the speed — but just listen carefully instead.<br><br>Since I just swapped the burrs and haven't calibrated yet, you can hear that at around setting 2, the burrs are already touching. That means we only have about ten steps of usable range. That said, once you finish calibrating, don't worry about those ten steps I mentioned — I was just getting a rough sense of where things stood after the burr swap.<br><br>Step one: remove the magnetic top cap. Step two: turn the outer ring one and a half rotations — this applies to both the E6 and E6 Air. After one and a half turns, the ring comes right off. Then remove the four screws underneath.<br><br>You can see that what we were adjusting earlier is this raised section here. Before removing the four screws, go ahead and reset this to zero first. Then take it off. You'll notice there's a small arrow on this piece — see it? That arrow corresponds to a small tactile switch point. There's also a hole above it, and that hole lines up with a corresponding point on the other piece. Let me take it apart to show you — this hole here aligns with the opening up top, and this arrow corresponds to this point here.<br><br>Let me set it aside for now — a bit tricky to hold with one hand. Let's go ahead and reassemble it the same way as before. You don't need to reinstall the top cap yet. Go ahead and put the outer dial ring back on — again, one and a half turns. On older versions, there's a notch marker to line things up. On newer versions, that marker isn't there, so just tighten it until it won't turn anymore.<br><br>At this point the grinder won't grind yet — you'll hear a low warning sound. That's because the top cap isn't installed. There's a small dot on the cap, and the grinder will only allow grinding once it's properly installed. If it's missing, the grinder assumes you're in burr-cleaning mode and prevents the burrs from spinning to protect your hands.<br><br>So how do we adjust without the top cap on? Simple — grab a toothpick or a small metal rod and poke it in to adjust the grind setting. Take your stick, press it against that small dot, and make your adjustments. Earlier we found that the burrs were touching at around ten-something steps, so we need to go coarser. Let's count: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Good. Now press the button again and start the grinder — see? The burrs aren't touching anymore.<br><br>Now let's slowly dial finer — turning right. There it is — burr contact. Back off one step. See that slight contact? That right there is your zero point. One step back from zero is the common working position, but for extra burr safety, back off two steps. So once you find the zero point, back off two clicks — that's your safe spot.<br><br>Now reassemble everything without moving the gear dial. Since we've already backed off two steps from zero, that gives the burrs a bit of extra clearance and keeps things safe. Put it all back together and tighten the screws.<br><br>As for whether brief burr contact causes any damage — we triggered it a few times just now during testing. As long as the RPM is low and you're not letting it grind away continuously, it's fine. Brief contact at low speed is okay. What would actually cause damage is something like this: say your zero point is touching, and instead of backing off, you force it five or even ten steps further into contact and keep running it. That would genuinely damage your burrs. A brief touch at low speed, stopped immediately, is perfectly fine.<br><br>Now, keep that dial right where it is — don't move it. Set the top cap back to zero, seat it back in place, reinstall the four screws, and you're done.<br><br>Once the screws are back in, it's straightforward from here — same as always. Place the hopper back on. This grinder is honestly one of the fastest to disassemble outside of something like the ZP1. Turn it about one and a half to two rotations to tighten, then snap the magnetic lid on.<br><br>Let's dial it out a bit coarser to test. We'll set it a bit higher — before calibration, the burrs were touching at setting 2. Let's check now: setting 2 — no contact. Setting 1 — no contact. Setting 0 — still no contact! That's because we shifted things by about ten-plus steps earlier. Where it used to contact at setting 2, now you have full freedom throughout the range. Your whole dialing range is now usable.<br><br>One last detail worth mentioning — this applies to this type of grinder, not just flat burr grinders specifically.</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

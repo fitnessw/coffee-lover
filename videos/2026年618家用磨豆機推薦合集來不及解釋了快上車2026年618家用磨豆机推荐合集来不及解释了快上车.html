@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello everyone, I'm Xiangzi, and I'm back! Yesterday I filmed a 618 espresso machine recommendations video and completel | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/GLBAk4q0dpI" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hello everyone, I'm Xiangzi, and I'm back! Yesterday I filmed a 618 espresso machine recommendations video and completel</div>
+  <div class="video-title-zh zh-only">2026年618家用磨豆機推薦合集，來不及解釋了快上車2026年618家用磨豆机推荐合集，来不及解释了快上车</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Grinders / 磨豆机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子来喽 我昨天拍618咖啡机推荐给我 累虚了 那咱们今天六磨豆机推荐 咱们简单一点好不 我就搬出了我自己手里啊 目前我自己留下的几台机器 或者是市场反馈关注度比较高 或者销量比较好的几个机器 首先老生常谈的问题 第一个就是你是选择单研磨磨豆机 还是连续研磨磨豆机 搞清楚自己的使用场景 什么是单次研磨 就是我进18 我出18 我我手里可能两三包豆是吧 今天喝这个 后天喝那个 我就要单次研磨啊 那你就选择这些单次研磨的磨豆机 那相反啊 如果说你最近是吧 细心的小伙伴应该发现 最近我经常用的是这个格米莱的9018 这属于连续研磨的磨豆机 咱们拿咖啡豆举例子啊 有的人比如说不管你是拿着这一包豆子 可能是下一包不一样了是吧 如果说你平常的喝豆习惯是什么呢 我把这一包和豆打开 我嘟我倒进豆腐汤里 我就喝这一包豆 喝完了之后哎 换下一包豆 就这样 就是你喝完一包豆 再换一包豆子 这样的使用场景我们可以称之为是连续研磨 那这样的话呃 9018就可以就这种连续磨磨豆机 它是调这个时间定量的啊 然后比较方便 就不需要你每次我撑在复称 就少了富称那么一个过程 当然如果说你像这种使用场景 单次研磨哈也能用啊 就是多一个复称 所以说你就看你平常的使用习惯 我是要就一称一杯出一杯的 还是说啊你比较懒 我就这一包豆子喝完了 我换下一包豆子啊 那这种你可以要这种连续研磨的磨豆机啊 当然啊除了这种 还有是一种商用啊 商用是什么样的呢 就是比如说我商用 我这是主力墨 是用连续研磨的磨豆机 或者你管它叫商用磨豆机 放这一种豆子啊 比如说这一个豆子出品深空异世是吧 然后哎我就想觉着我这个深红意识不太额 就是有的可能奶咖或者美式可能有点半啊 就不不balance不平衡 那我还需要再做一个黑咖啡的美式豆 那我要再出一个 比如说中烘啊 或者是这个终身 或者换一个品质更好一些的呃拼配豆 那这种豆子可能出品量并没有那么大 我倒到这一个豆仓里 倒满两斤豆 可能消耗不完就氧化了 那这样的话有的人啊就是小调啊 他会再配了一个连续研磨的魔术基 基础上我再配一个单次研磨 这样的话这个单词研磨可以出浅中深红色素的 这样豆子去做SOE也好 或者是做另外一个 比如说是区别于它的深烘的 另外一个豆子的美式豆啊也好啊 随便看你自己的使用场景 好的啊 接下来咱们开始磨斗力推荐 先说1000块钱以内的机器吧 看了看没啥区别呀 唯一多的是什么呢 就是你像这个魔家飓风的4.0 这个是一个追刀的一个版本 里面呢是一个平刀的 我看了一下现在的这个我购物车里的价格啊 平刀版本的话是773 然后魔牙飓风报名的九五折之后是734 然后63追到的版本的话 现在页面价格是898 报名的九五折之后是853啊 可能差个80块钱 频道和追悼的版本 这两台都是比较偏意式的磨豆机啊 看你自己对频道和追到的需求 另外一个啊就是千元以内的 还有一个就是这个卡瑞克的dc54 这个之前上过一段时间 后来下架了 因为我跟他说 你那个噪音太大了 然后使用质感差 立马就换了 新款的质感还是比较好的 电机的声音属于高速的一个追刀啊 54mm的一个追刀啊 54mm的一个追刀 有这个深色版本 也有这个银色版本的 根据你自己的需求选 我觉得如果银色版本那个质感会比较好 这个漆面是阳极氧化处理的 漆面有点像拉贡的那个质感吧 然后啊凯瑞克的话 他不是还有一个什么什么GF64 就也是这种带大豆仓的那个 然后他们千元以内的这个呃磨豆机买的话 现在618的活动是送一个咖啡杯啊 拿铁杯对啊 千元以内其实正经魔翼式的就没了 那什么叫不正经的呢 比如说这种低速追刀啊 这种是插电的 我有首充需求 或者说我这个高速平刀 我觉得风格我想换一下 我换成这个低速追刀啊 然后这个是便携低速追刀 这两个就是不是那么主流的产品 看你根据自己的需求当做副木啊来买的啊 一般不当做主目 好的啊 接下来呢1000到2000 1000到2000 我觉得这真的是呃啧各厂各个大厂吧 偏见厮杀的这个角逐的地方 首先第一个呃蓝旗亚的DF60 这个粉丝价现在是1390多 然后目前我看了页面价格加够了之后 发现他没有参加消费券啊 就只有粉丝价的优惠 因为跟客服报名字不是有粉丝价吗 他没有这个没有参加满减 然后60mm的平刀 相比于以前的DF54 首先电机升级了平呃 刀盘变大了 然后等离子的话放到了外置 所以说它相对于以前的五四来说价格低了 然后品质也比以前好了 所有细节包括这个进洞口非常大 这个我非常喜欢啊 有的进道口小容易掉出来豆 这个进豆口非常大 非常舒服 那如果说你关注这个机器 或者非常喜欢这个机器 你可以再等等等 等 他们说到618的时候 看是是否可以去参加这个消费券的满减活动啊 现在没有满减 另外一个就来到了我之前的挚爱啊 这个百胜图的E6air啊 在没有出现这些磨豆机之前 这就是我的心头肉啊 心头号我基本上用它用了一年半的时间 说这个磨豆机的优点啊 首先第一个研磨完自动停止 这个非常nice 现在众多磨豆机 很多单次研磨的都没有这个功能 研磨完三秒啊 就监测到没有就自动停止了 这个我对单次研磨 我觉得这个功能非常非常好用啊 另外一个就是等离子 外置等离子 在这个初粉通道的外侧设置的非常合理 基本上做个300杯左右吧 才需要拿小刷子刷一下就完事了啊 刷下粘人就行了 就基本上不需要清洁 但是你像以前的五四 因为现在这五四不是外置电针吗 以前的六零是外置电针 以前的五四是在这 包括魔家飓风 也是在这个出风口里面这个地方呃 有的人说哎刚开始用的时候挺好 用着用着就开始飞粉了啊 就不行了 其实他这个出粉通道电针在出粉通道内 他都有这个通病 就是我们落粉会经过这个通道对吧 就会经过电针 虽然说电针在上面啊 在这个地方上面 你别摸啊 摸着会扎住你 然后就是它经过电针之后糊住了粉 比如说你豆子粘 你可能二三十杯 就把那个粉 就把那个电针给糊住了 糊住就会影响放电效果 影响放电效果就会飞粉 因为它没有挡片啊 一会再说挡片是什么 所以说完全靠等离子来防飞粉的话 他这个等离子这个被糊住了 就会影响放电效果 就会飞粉 解决方法非常简单 就是随手拿一个小刷子啊 就是这样 从这个下边通进去 然后转一转啊 通通通转转转哎就没事了 你只要把电针周围的粉清掉就没事了 他至于你是二三十杯 二三十十杯清一次还是三五十杯清一次 取决于你豆子是否粘啊 烘焙度越深 你可能轻的越勤啊 就这点区别 所以说这是为什么 我当时喜欢用E六二E6air 因为它电池设计的位置非常合理 它在出粉通道的外侧 比如这是出风口 它在外侧也就是落粉是不经过电针的 那就不容易被糊住 不影不会影响到放电效果 所以说它的防飞粉效果还是比较好的 放到现在啊 百盛图162也值得推荐 为啥呢 因为我看了一下 他是目前为止这么多磨豆机 唯一一个粉有粉丝价 且粉丝优惠可以叠加消费券 且可以叠加国补的磨豆机哦 也就是粉丝优惠叠加国补再叠加消费券 目前现在三个都叠满 我的购物车里的价格是1526 值得推荐 如果说你没有叠满 它是1570多 什么叫叠满 有的人说哎我这个价格跟你的不一样 就比如说啊你叠到比如说2000 他不购物券有什么有四六百八减多少 什么2000减多少 5000减多少 对吧 你叠满了之后他就会比较多啊 就叠满之后的优惠 然后除了他以外啊 比如说他是高速平刀 还有一个梦想家的青春版 这个64平刀的话 粉丝价是1799 好像是优点呢 它是有一个出厂就配备了一个手柄支架啊 为什么手柄支架也被称之为优点了呢 因为呃就是你像E62没有是吧 像卡瑞克那也没有 我都自己三星打印的 关键是什么 梦想家自己的青春不是青春版 V3pro有两个版本 带接粉杯的 29999带支架的啊 这个是31999 就等于贵贵了200块钱 国家的支架板还收钱 所以说这个的话第一个优点是什么 就是我可以用手柄支架接粉啊 第二但是缺点也有 首先第一个只能用161的手柄 你看它就断不住 看到没有 这个耳朵都已经掉下来了 看到没有 因为同样是双耳手呃 双耳58双耳手柄啊 就因为你不同的手柄的耳朵的宽度不一样 还有一个它不能用接粉杯 因为我试过用接粉杯的话 虽然说它有磁吸啊 你看看见没有磁吸 但是它会吐 就这个出痕角度 你看他这个角度 你一拍就吐出来了啊 就非常的难受呃好的 接下来下一台啊 就是除了64频道以外 要高速平刀哎 就会有这个低速的追刀 这个是探索者的义乌pro啊 低速追刀55mm的低速追刀优点是什么呢 它换到了一个第三代了吧 换到pro这个瓷器出风口快拆 然后这是电针 看到没有 他在出粉通道上面一点点 基本上不会挡 第一个如果挡了 你稍微一刷也方便 有的人说就是刷电针 刷电针啥意思 就是电针糊住了之后 你拿着小刷子 你看哎给这电针刷刷牙就完事了啊 它就不会影响到分散效果 他的出粉状态也是非常不错的啊 然后这一台我看一下他的E55pro的价格 我现在加到购物车里啊 叠满消费券 我的购物车里价格是1283 相比于去年我觉得便宜了 去年我记得应该是一千四五的一个价格 还是一千三四呃 反正比去年好像是便宜了 另外一台为什么要说它啊 因为它是55的追踪 现在探索者上了一款新的 跟他长得一模一样 E64614的一个平刀就比他大一圈了嘛 因为要不然肯定放不下64平刀嘛 大一圈 但是造型他这个出分嘴所有东西都一模一样啊 就是换成64平刀了 那个现在预计粉丝价是1830块钱 但是现在还没给我样机 如果有的话 到时候有样机就给大家试试啊 到时候再给大家出视频再体验一下 然后呢其实啊来到了2000到3000这个档位 有很多磨豆机是我非常喜欢的 你看我留了好多都是这个价位区间的 OK然后咱们先说2000出头格米莱 9018</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi, and I'm back! Yesterday I filmed a 618 espresso machine recommendations video and completely wore myself out. So today, let's keep the grinder recommendations nice and simple, alright? I've pulled out the machines I personally own, along with some that have gotten a lot of market attention or strong sales numbers.<br><br>First, let's address the age-old question: should you go with a single-dose grinder or a continuous-feed grinder? You really need to figure out your own use case.<br><br>What is single-dose grinding? It means I put in 18 grams, I get 18 grams out. Maybe I have two or three bags of beans on hand — today I'm drinking this one, the day after tomorrow I'm drinking that one. That's when you want a single-dose grinder.<br><br>On the flip side — and sharp-eyed viewers have probably noticed — I've been using the Gemilai 9018 a lot lately. That's a continuous-feed grinder. Let me use coffee beans as an example. Some people, regardless of what bag they're on, might switch to a different bag next time. But if your normal habit is to open a bag, pour the whole thing into the hopper, drink through that entire bag, and then switch to the next one — that's what we'd call continuous-feed use. In that case, the 9018 works great. It's a continuous-feed grinder that uses a timed dosing system, which is really convenient — you don't need to weigh every single shot. It cuts out that extra step of re-weighing.<br><br>Of course, if your use case is single-dose, a continuous-feed grinder can still work — you'd just need to add that re-weighing step. So it really comes down to your habits: are you the type to weigh and pull one cup at a time, or are you more laid-back and just work through one bag before moving on to the next? If it's the latter, a continuous-feed grinder is the way to go.<br><br>Now, beyond home use, there's also the commercial side. What does that look like? In a commercial setting, your main workhorse grinder is typically a continuous-feed grinder — also called a commercial grinder — loaded with your primary bean. Say that bean is pulling a deep-roast espresso blend. But you find the balance isn't quite right for milk drinks or Americanos. So you want to run a separate bean for black coffee — maybe a medium roast or a higher-quality espresso blend. But since that second bean won't have as high a volume, if you fill a full hopper with two pounds, it might oxidize before you use it all.<br><br>In that kind of setup, some café owners — especially smaller operations — will pair their main continuous-feed grinder with a secondary single-dose grinder. That single-dose grinder can then handle lighter or medium roasts for SOE (single-origin espresso) shots, or serve as a dedicated grinder for a different bean — say, something that contrasts with the deep-roast blend, like an Americano-focused bean. It really just depends on your own workflow.<br><br>Alright, let's get into the actual grinder recommendations. We'll start with machines under 1,000 RMB.<br><br>Looking them over, there's honestly not a huge difference between options in this range. One thing worth noting is the Mojae Hurricane 4.0 — this version comes with a conical burr set. I checked my shopping cart and the flat burr version is currently 773 RMB. The Hurricane with the sign-up 5% discount comes to 734 RMB. The 63mm conical burr version is listed at 898 RMB, or 853 RMB after the sign-up discount — roughly an 80 RMB difference between the flat burr and conical burr versions. Both are grinders that lean toward espresso use, so choose based on whether you prefer flat or conical burrs.<br><br>Also under 1,000 RMB, there's the Karek DC54. This one was listed for a while, then pulled because I told them the noise level was too high and the build quality felt cheap. They immediately updated it. The new version has a much better feel — the motor sound is typical of a high-speed conical burr grinder, with 54mm conical burrs. It comes in a dark finish and a silver finish, depending on your preference. Personally, I think the silver version has a better look — the surface is anodized aluminum, kind of similar to the texture you'd find on a La Marzocco machine.<br><br>Karek also has something like a GF64 — one of those models with a large bean hopper. For their sub-1,000 RMB grinders during the 618 sale, they're throwing in a free coffee cup — a latte cup, that's right.<br><br>Under 1,000 RMB, that's really it for proper espresso-focused grinders. What counts as "less conventional" in this price range? Things like a low-speed conical burr grinder — plug-in style. Maybe you have a need to charge on the go, or you just want to change things up from a high-speed flat burr and try a low-speed conical. There's also a portable low-speed conical option. These two aren't really mainstream products — treat them as secondary or backup grinders rather than your main one.<br><br>Alright, now let's move into the 1,000 to 2,000 RMB range. This is genuinely where all the major brands are going head-to-head in a fierce battle.<br><br>First up: the Eureka DF60. Fan price is currently around 1,390 RMB. When I looked at the product page and added it to cart, I found it's not participating in the general voucher discounts — only the fan pricing applies when you give the customer service rep my name. No stacking with the spend-and-save promotions. That said, it's a 60mm flat burr grinder. Compared to the older DF54, the motor has been upgraded, the burr diameter is larger, and the static elimination needle has been moved to an external position. So relative to the 54, the price has actually come down while the quality has gone up. Every little detail is improved — including the bean intake port, which is really wide. I love that. Some grinders have such a narrow intake that beans can spill out. This one has a generously wide port, which is really comfortable to use.<br><br>If you've had your eye on this machine and really like it, you might want to</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

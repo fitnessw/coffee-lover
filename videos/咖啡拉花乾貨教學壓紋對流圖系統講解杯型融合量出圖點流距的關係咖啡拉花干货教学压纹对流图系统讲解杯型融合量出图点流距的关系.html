@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello everyone! For this Labor Day holiday, I'm dropping a new tutorial video. Over the past week or so, about three dif | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/nSu46rtkkB8" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hello everyone! For this Labor Day holiday, I'm dropping a new tutorial video. Over the past week or so, about three dif</div>
+  <div class="video-title-zh zh-only">咖啡拉花乾貨教學，壓紋（對流圖）系統講解，杯型融合量出圖點流距的關係！咖啡拉花干货教学，压纹（对流图）系统讲解，杯型融合量出图点流距的关系！</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Milk & Latte Art / 拉花奶泡</span> <span class="tag">Tutorials / 教程</span> <span class="tag">Accessories / 配件</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 哎五一假期给大家更新一条教学视频 嗯最近已经有大概一周内吧 有大概三个粉丝问过我不同的三个问题 但这三个问题呢 都可以汇总为一个理论的知识点 就是压文的理论知识点 比如说有的粉丝问我 哎我这个比如说为什么流动性啊 不是很好 没有 一般比如像我的或者大神的一些啊 呃对流图的流动性好 这是第一个问题 第二个问题 有的人问我 为什么我的树叶不满杯 怎么拉满杯的树叶 什么是不满杯啊 就比如说咱们这种杯子 就是你做完了树叶之后 你的底纹在这个位置啊 在一半嗯 但是他想拉这种满杯的树叶 就是底纹哎 回到了这个地方啊 当然这个没有好坏啊 这只是说比如说我想要什么样的结果 因为树叶有很多种风格 他想要比如说满杯的树叶 但是他拉不成 他就问我怎么能拉成满杯的树叶 哎还有一个粉丝会问我一个老生常谈的问题 为什么我用二奶咖啡渣的时候流动性比较好 但是我一用正常的咖啡和牛奶做的时候 流动性就没有二奶那么好了好了 这几个问题其实是一套系统的问题 那咱们今天非常系统的给大家讲一遍 这是在对流途中啊 首先一些新粉啊 如果没关注我的 点点关注 咱们右上角这个小破站的收藏夹里有系统的呃 咖啡拉花的教程 那咱们说一下什么是对流图 对流图或者有的地方呃 或者有的人喜欢称之为是压纹是什么呢 就是我们释放奶泡 奶泡冲出去 然后诶撞击到杯壁产生的回流图形 它会有一个回包的效果 那这样的开底的图形我们称之为是对流图 好的 我把手机架起来 因为咱们为什么放了这么多杯子啊 因为咱们不同的杯子 咱们对应了不同的融合量和出土点 咱们先回答第一个问题吧 就比如说啊 这个半杯的回报的树叶 跟满杯回报的树叶的区别在于哪 其实就在于你的融合量 还有出土点 我们首先先知道我们做压纹的时候 我们为什么要倾斜杯子去融合 那为什么不能直着你 我放在这儿 直直的放在这 我能不能压 能不能压弯 我能不能拉花 那肯定是能的 对不对 就比如说咱们这样倒倒上去之后 一样可以做出树叶来 就杯子不动啊 那这样做出来的树叶 它就是一个半包的一个树叶 顶多是底纹 是回到一半的位置 它是回不到满杯的 就是你不倾斜杯子 他是做不了满杯树叶的好 为什么 这其实就是那个粉丝问的那几个问题 咱们给他讲透啊 首先第一个融合量 咱们先说融合量啊 啊流距咱们一会再说 就是首先啊为什么这样只能做一个半包的数 也不能做满包的啊 不能做回到这的啊 因为什么 如果说咱们这么这么做的话 咱们什么时候能够出图呢 其实它已经涨到五六分满的时候 咱们才能出图 为什么 因为你看啊咱们这样释放奶泡的时候 他其实页面在下边嘟嘟嘟涨上来 大概距离你拉花缸 钢嘴2cm左右的时候才能出图 因为我们都知道融合要拉高 融合压低才能出土 什么时候流距变低 流距啊 就拉花缸的流距 牛奶的流距距距离浓缩液面的距离 什么时候流距才能呃变低 你页面涨起来了对吧 涨到五六分满流距才能变低 这时候才能出图 然后你才能拍摆 开始摆动 然后收尾结束 那那我们为什么要倾斜杯子呢 你看清晰杯子在一瞬间 泽田杯啊 在一瞬间就可以出土 这就是为什么我们要倾斜杯子 就是为了让拉花缸能够更早的 更及时的贴近页面去出图好 这就说到另外一个问题 融合量出土点跟杯型的关系 你看我这放了这么多杯型是比较有代表性的 首先第一个啊泽田杯 什么叫泽田杯 杯口大 杯口浅 他叫泽田杯 有的品牌咱不说哪个品牌啊 他做的杯口大 但他做的杯口深 这么老实 他也叫泽天美 我觉得那不叫啊 你看啊 正常的咱们则天杯 则天杯 则天杯 你看它的深度 看到没有 会比这个花剑杯要矮吧 正常的拿铁杯 那是二百五的爱陶乐的杯子 这是二百四二百五的泽田杯 你看见没有 是不是要浅 这叫泽田杯 好 咱们把手机架起来 首先泽田杯的优点是在于哪 我们可以更早的贴近牛奶液面去出图 所以泽田杯三分满就可以出图 咱们要知道那个粉丝问我为什么流动性会变差 因为融合量越少 流动性越强 融合量越多 流动性越差 然后咱们再说一下 这几个杯型对应的不同的融合量 还有出图点啊 首先说说呃融合量 这个杯子我们融合量可以做到三分满出图 比如说你想要做到全满包的树叶 什么是全满包的树叶 这个就是全满包的树叶穿梭时间的画面 的钟从反方向开始移动幕 回到当初爱你的时空 停格内容不重 密密麻麻 你给的梦出现 你想做成全满包的树叶 比如说泽田杯三分满出图 你的出土点要在B点诶 在B点看到没有就可以去进行出图了 好 那换一个杯子 正常的拿铁杯啊 咱们只说压纹啊 也就是对流图我们可以融合到 比如说四分满就可以出图了 你的出图点是在 C点啊 C点或者说B到C之间这么一个点位 你再拿铁杯四分满就可以出图了 好咱们再换一个杯子 比如说这个呃 家里也比较常见的 就是这种花溅杯或者猪口杯之类的这种小杯子 然后我们融合到五分满就可以出图了 我们可能会在地点左右出图啊 地点左右出图也就接近于中心点了 就出图好 你也可以在这是什么C到D之间啊 出土 你自己根据你自己的杯型 因为不同的这个杯型不太一样好 最特殊的一个杯子打包杯打包背的话 我们就要怎么着融合到 你看我在这个地方如果倒的话 你就可以明显的看到 如果我这个打包杯不倾斜的话啊 放到这你就会明显的看到看到没有 流距 嘎嘎高 这都几厘米了 你要这么放的话 这都这都这都都都10cm了 他是不可能出图的 什么时候才能出图啊 如果是打包杯 你不倾斜的话 它只能快满杯了 九分满才能出图 但是怎么能让打包杯早点出图呢 就要倾斜杯子诶 这样你就可以贴近牛奶页面了 打包杯一般会融合到六分满的时候 叶面涨起来了才能出土 打包围的出土点也基本上会在中心点D点左右 这就是不同的杯型出土点的不一样 出图点可能会在BCD对应的融合量也不一样 比如说三分满四分满五分满六分满 这只举了个大概的例子啊 你心里有个印象就行了 大家可以看到其实不同的融合量 咱们刚才说的什么融合量越多 流动性越差 所以说打包杯的难点就在于哪 你不能把奶泡打厚了 你比如说哪块打的稍微厚一点点且绵密 但是我们泽田杯三分满出图流动性就不会差 没毛病 但是如果说你打的稍微的厚一点点的情况下 你同样的奶包质量 你去拉打包杯流动性就变差了 这就是打包威为什么难一点点的原因 就是你的奶泡不能打的厚一点点 就这么点事 听懂掌声 听懂掌声 OK啊 这会再补充一下啊 就是关于这个呃出图点对于回报的 比如说拿则天杯举例子啊 咱们出土点越靠上 也就越靠近B点 那他这个你的融合量越少 它底纹回包越明显 反之如果说你的出土点越靠下 比如说哎你就要在E点出土 举个例子啊 那你的底纹回包就会越靠下 出突点越靠下 还有一个什么问题啊 也是那个粉丝问我的 就是因为你的出图点 比如说你靠近E点的话对吧 因为你的E点你的流距高 你不能贴近牛奶页面 什么时候你能够出图呢 还是那句话 你融合量起来了 你才能出图 那时候融合量起来了 你的流动性也就变差了 你的回报也会受影响 好了啊 最后再给大家进行一个复盘 就是压纹对流途中 就是咱们不同的杯型对应不同的出图点啊 出图点就比如说B点C点D点啊 不同的出土点 然后讲完这些 那能不能回答上次刚大家诶 你可以看到咱们这所有的问题漏了一个 对不对 我故故我故意放在后边啊 不是漏讲的 就是有粉丝问我诶 为什么我用这个二奶咖啡渣流动性很好 但是我用浓缩就不行了 首先常见的第一个问题就是浓缩 萃取的有问题啊 什么是浓缩萃取有问题 比如说你的浓缩啊 当然没豆子萃取有问题啊 豆子也不行 你的萃取比如参数也不行 就是20秒40克啊 翠了一大堆 20秒40克什么概念啊 浓缩是有体积的 它40克的浓缩 对应的基本上是50到60ml的体积 在这个杯子里就已经1/3满了 懂我什么意思吗 1/3满了 你你你你就已经说白了 但是你不融合又不行 因为你浓缩脆了那么多 所以说你稍微一融合 注意啊 就稍微画两圈 你就已经556分满了 那这时候你再出图哎 好流动性就差了 懂了吗 这是第一点 第二点 这就是为什么我们说你这个用咖啡渣没事 用咖啡渣啥 你就倒了个底儿 你就倒了个底儿 撒点咖啡粉 你基本上你不用融合 你就可以出图 你融合量少诶 你就出图了 哎你流动性就越强好吧 这个还有的说你浓缩萃取不好 浓缩是阻力 你浓缩萃取好了 浓缩是助力 所以说为什么我牙纹一般脆的 不浓缩不会很多啊 也就是20克左右啊 就是高浓低萃 比如40秒20克啊 或者35秒20克 是一个这样的瑞推特的一个研磨度 让它这个浓缩比较粘稠 对比度比较高 流动性比较强 这时候浓缩是助力啊 这就是融合量 然后杯型出图点对对流图的一个影响 基本上这期视频讲的很透啊 如果再有不明白的 在私信评论区留言吗 OK我是祥子 当然这期视频喜欢我的视频 别忘了点赞关注三连 咱们下期视频再见 拜拜 给个三连 你就会跟我一样帅</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone! For this Labor Day holiday, I'm dropping a new tutorial video. Over the past week or so, about three different followers have asked me three different questions — but all three of them can actually be summed up under one theoretical concept: the theory of texture patterns, or what we call "convection pours."<br><br>For example, one follower asked me why their milk flow isn't very fluid — why it doesn't have that smooth, dynamic movement you see in my pours or in other skilled baristas' convection designs. That was the first question.<br><br>The second question came from someone asking why their rosetta doesn't fill the full cup — how do you pull a full-cup rosetta? What does "not filling the cup" mean? Well, take a cup like this one — after you finish your rosetta, the base texture sits only about halfway up the cup. But what they want is a full-cup rosetta, where the base texture comes all the way back up to the rim. Now, neither result is inherently better than the other — it just depends on what you're going for, since rosettas come in many styles. They wanted that full-cup look but couldn't pull it off, so they asked me how to get there.<br><br>Then there's a third follower who brought up a classic question: why does the milk flow so smoothly when they practice with used espresso grounds, but once they switch to a proper shot with real espresso and milk, the flow just isn't as fluid as it was with the practice setup?<br><br>Now, all of these questions are actually part of the same system — they're all connected. So today, I'm going to walk you through all of it in a thorough, systematic way. Everything I'm covering applies specifically to convection pours.<br><br>First, a quick note for any new followers who haven't followed me yet — go ahead and hit that follow button. Up in the top right corner, in my Bilibili favorites collection, you'll find a full, organized series of latte art tutorials.<br><br>So let's talk about what a convection pour actually is. A convection pour — some people also call it a texture pattern or a "compressed design" — is what happens when you release a stream of frothed milk, it flows outward and hits the wall of the cup, then bounces back, creating a return-flow pattern. You get this wrapping-back effect. Any open-base design created this way is what we call a convection pour.<br><br>Alright, let me get my phone set up on the stand. Now, the reason I've got so many cups laid out here is because different cup shapes correspond to different pour volumes and different pour-start positions. Let's answer that first question — what's the difference between a half-wrap rosetta and a full-wrap rosetta?<br><br>It really comes down to two things: your pour volume at the start, and your pour-start position. First, let's understand why we tilt the cup when doing a textured pour. Why can't you just leave the cup flat on the surface and pour straight down? Could you still get texture? Could you still do latte art? Sure, technically you can. You pour into a flat cup and you can still produce a rosetta. But the rosetta you get that way will only be a half-wrap at best — the base texture will return to about the halfway point and no further. You simply cannot achieve a full-cup rosetta without tilting the cup. So why is that?<br><br>This is exactly what those followers were asking, so let me break it down properly.<br><br>First, let's talk about pour volume. We'll come back to flow distance in a moment.<br><br>So why does a flat, untilted cup only allow a half-wrap rosetta? Because when you're pouring into a flat cup, you can't begin introducing your design until the cup is about five or six tenths full. Why? Think about it — when you're releasing frothed milk into a flat cup, the liquid level rises from the bottom, gradually climbing up. You can only begin your pour design when the milk surface gets to roughly 2 cm below the spout of your pitcher. We know that you hold the pitcher high for blending and bring it low to start pouring the design. So when does that flow distance — the distance between your pitcher spout and the espresso surface — get short enough to begin pouring? Only when the liquid level has risen to about five or six tenths full. At that point the surface is finally close enough to the spout. Then you start your design, do your wiggle motion, and finish with the pull-through.<br><br>So why do we tilt the cup? Look at this — the moment you tilt the cup, the liquid surface immediately rises on one side, and you can begin your design almost instantly. That's why we tilt the cup — so that the pitcher spout can get close to the milk surface much sooner, much more quickly, allowing you to start the design earlier.<br><br>And this brings us to the next issue: the relationship between pour volume, pour-start position, and cup shape.<br><br>You can see I've set out a range of cups here — each one is fairly representative of its type.<br><br>First up: the shallow wide-mouth cup, sometimes called a "zeitan" or wide tulip-style cup. What defines it? Wide opening, shallow depth. Some brands make cups that are wide at the mouth but much deeper — those might look similar, but in my opinion, they're a different beast. Look at a proper shallow wide cup compared to a standard latte cup — the iittala or similar 240–250ml latte cup. See how much shallower it is? That's what we're talking about.<br><br>Alright, let me get the phone repositioned.<br><br>So what's the advantage of a shallow wide cup? You can get close to the milk surface much earlier in the pour. With this type of cup, you can begin your design at just three-tenths full.<br><br>Now let's come back to why that follower's milk flow felt sluggish — here's the key principle: the less milk you've poured before starting your design, the more fluid and dynamic the flow will be. The more milk you've poured in, the less fluid it becomes.<br><br>Now let's go through each cup type and the corresponding pour volume and pour-start positions.<br><br>Starting with the shallow wide cup: you can begin your design at three-tenths full. If you want a full-wrap rosetta — and by that I mean a complete, fully enveloped design — with this cup, at three-tenths full, your pour-start position should be at Point B. Right at Point B, and you're ready to begin.<br><br>Moving to the next cup — a standard latte cup. We're staying focused on textured convection pours here. With a standard latte cup, you'd pour to about four-tenths full before starting your design</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

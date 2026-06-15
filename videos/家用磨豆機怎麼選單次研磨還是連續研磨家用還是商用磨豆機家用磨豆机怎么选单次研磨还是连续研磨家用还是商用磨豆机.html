@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey everyone, I'm Xiangzi. Here we go — *sizzle* — you really do learn something new every time you revisit a topic. Tod | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Sx-Z0dnEh1E" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hey everyone, I'm Xiangzi. Here we go — *sizzle* — you really do learn something new every time you revisit a topic. Tod</div>
+  <div class="video-title-zh zh-only">家用磨豆機怎麼選，單次研磨還是連續研磨？家用還是商用磨豆機？家用磨豆机怎么选，单次研磨还是连续研磨？家用还是商用磨豆机？</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Grinders / 磨豆机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿大家好 我是祥子哈 来喽嘶嘶真是温故而知新呢 咱们今天聊一下 就是家用磨豆机 你是选这种单次研磨的 还是选这种连续研磨的 或者说有人管它叫商用磨豆机 其实我之前挺排斥这种连续研磨的磨豆机 放在家里的 为什么可能跟我自己的固有观念有关系 你像5年前我没有做咖啡博主的时候 老粉应该知道我家里两台磨豆机 一台安菲母 一台mother 这两台都是商用的 连续也磨磨豆机 为什么我不喜欢用呢 安菲姆那个如果说你翻看 我应该是第二条或者第三条还是第五条 反正五条之内的视频啊 我考古很久以前的视频 那个磨豆机我有个拆开清理的视频 就是他这边有个这么宽的通道 大概这么长吧 你得把粉从那堆堆堆推出来 才能是新的粉 要不然这一截儿咱别说有10克吧 8克粉也有 他基本上都是旧的粉 所以我如果我每天我做一杯的话 那我出来18克粉 其实有8克都是昨天晚上的啊 昨天的粉就很恶心 所以他就不适合加利用 这是第一点 然后第二个就是我之前那个mother啊 他是手剥墨 就是这样 这有个有个粉仓吧 拉吧拉吧拉吧拉这个为什么选这个 因为便宜 因为我当时那个mother买的是二手的新的 我记得啊 首播的应该是三四千块钱 当年哎呦 很久远了 快10年了吧 然后当年的电控八字应该是五六千块钱 差了2000块钱 所以说你想要有有这种电控的话还是比较贵的 所以说啊我们本地的战神老哥 在那年 他们自己做的那个就是首播mother改电控的 那时候其实挺火的 就是首播墨改电控之书啊 当时很多人改 不过那个现在的人应该不太了解了啊 然后后来呢我做了咖啡博主之后 大部分厂商啊 咱别管是什么 你像格美莱的9010 后来出来的磨豆机 包括百胜图的E6啊 E 6air 包括这个蓝旗亚啊 包括后来的这个卡瑞克 还有那个啊对对对 那个探索者这些所有的就是面向家用的磨豆机 出的 全都是单次研磨的磨豆机哦 还有惠佳惠佳 基本上你像惠佳ZP1 全都是单次研磨的磨豆机 包括你看我不管是去年也好 还是前年也好的双11的磨豆机 推荐我自己留下来的 手里也都是单次研磨的磨豆机 因为我的固有印象 就是它更符合家用的使用场景 好的 我把手机架起来 前面叠一下Buff 为什么扯这么多废话 因为我从很多年前78年前吧 用了这个连续研磨模拟机之后 我就没有再用过了 在家里 因为我觉得家用这种单次研磨的 会更适合目前的使用场景 但是我大家也都知道我过年期间啊 结果半个月我都用了这台磨豆机 我对连续研磨的磨豆机或者商用磨豆机 放到家里 我又有了新的认知 所以跟大家分享一下 我把这两个磨豆机的优缺点说出来 看下大家更适合于什么样的 才能买到适合自己的磨豆机 咱们先说这个的优点 连续夜磨磨豆机的优点 比如说这个他有电控 我们设置好了之后 对应好了研磨度 基本上比如说进18 咱们都能正-0.2克 如果稳定的话 基本上正-0.1克 就比如说基本上这个对应的18克的话 这个时间啊对应的18克出来的话 就17.9甚至18.1 我之前试过啊 误差比较小 但是我也会去用接粉杯去复称 如果说你不用接粉杯复称 你就直接拿手柄支架接粉就可以了 它非常的方便 就在于这儿 因为过两天要测这个啊 这是卡瑞克的DF54新出的改款 因为之前那个我一句话带过了 声音不好听 质感比较差 还没有他们家入门的799那个64平刀 性价比高呢 呃所以当时没怎么推荐 然后来品牌方听了建议要改啊 你说声音不好 完改咱们改电机 这就是这个怎么说 听话你看现在这声音听一下 然后叫狠多了啊 所以最近在测它 我又把它拿出来了 哎我从这个磨豆机跳到这 我发现哎就是他会多一个步骤 就比如咱们正常是这样 我一摁就出稳了 一摁就出稳了 但是这个就不是这个的话 哎我需要把豆拿出来撕开豆豆是吧 然后放上来把秤打开 然后拿勺子蒯豆蒯一份放进去 然后磨出来再复称 然后称完了之后再把豆这么一封 因为平常大家都知道我做两杯一杯美式 一杯拿铁 美式我老婆喝拿铁我喝 所以说诶这种连续磨的磨豆机 我就没有需要在什么打开豆袋称豆 再封上豆袋 这个环节就方便到这儿 就是连续研磨磨豆机的优点 就是我没有这个繁琐的这个过程 我出品非相对比较快速 一摁嘟出了啪一扣 一按嘟噜出了 咔一扣好 这就是优点出品快速 缺点是什么呢 就是因为这个里面基本上不管是放这个 一包豆还是两包豆啊 这个豆仓里面的密封效果和保鲜期肯定是没有 这样豆袋放进去 咱把豆袋一拉 空气一排 这个保鲜期保鲜的久的啊 所以说他就对你的出杯速度 它为什么叫商用磨豆机啊 或者连续磨的磨 延续研磨的磨豆机有一定的要求 因为早些年间我家里还是有两台mod 就是一台连续研磨的磨豆机 一台单次研磨 单次研磨的话 我自己喝连续研磨磨豆机 我自己放的是练习豆 之前我练习拉花嘛 我买了一个非常便宜的连续研磨的磨豆机 带大豆仓的 叫什么品牌 我忘了啊 八九百块钱飞马不是国产飞马西科马 哎呦我记不清了 造型类似于900N啊 还是600N呢 唉我记不清了 反正就那个玩意儿呃 买的那个练习一个连续性磨磨豆机 只用来磨练习豆哈 我当时留下一个那个 因为这个磨豆机就跨 直接一次性倒入所有的豆子呃 为什么要说这个 因为那个练习豆啊 我放到里面大概15~20天的情况下 我没有去调过研磨度 所以说说这一点的要求 就是有人问我 他大概不放到豆袋里 放到这个里面 它的保鲜期有多长时间 反正如果是深烘焙或者终身烘焙的话 我基本上15~20天是没问题的 所以说如果说你一包豆子放进去 你15~20天能够把它喝完就是OK的 那么连续用研磨磨豆机有这么多的优点 缺点啊 也如你所见 就是他第一个他不能磨手冲 哎 这个地方我必须说一下啊 因为很多人觉得这种磨豆机是能磨手冲的 他妈不能啊 这就是一个意式磨豆机 里边不管放的全刀刀盘也好 还是意式刀盘也好 他不能摸手冲啊 有的时候甚至他调到最粗 他的笔会比手冲的研磨度颗粒度大 这是第一点啊 甚至有的磨豆机 它的手冲根本就没有在第一圈 就有的它你有的他可能拧好几圈 他的手冲研磨度的那个颗粒度他就没在第一圈 所以加上他有通道啊 乱七八糟的 它就不能磨啊 但是咱们单剂量的磨豆机 甭管是这个还是这个 有的一些家用的选手使用场景里 它会覆盖一部分首冲呃的使用场景 所以说单次研磨它不光能磨意式 有的还会有首充的需求 所以说这就是第二个他这个对比的区别啊 就是一个是保鲜期放到袋里的 保鲜期会长一点 另外一个就是它不能磨手冲 那么第三个区别 咱们上一期视频说了 你比如说咱们家用的场景 它更适合于什么呀 就是咱们比如说啊咱买了一大包豆 我拿一个啊 咱买了一大包豆 它这种一斤装的 我觉得我喝时间长了啊 这品牌我比较喜欢是吧 也比较信赖 直接倒进去 我这一个月啊 或者只有半个月 我就喝这一包了啊 咱不变口味比较恒定 那这种单次研磨的就适合说 哎我今天喝这个是吧 明天哎我又我又喝这个了 然后后天咱咱又换了是吧 咱又咱又换了 然后咱们今天喝了意式了是吧 明天我要喝手冲 我要整一些首冲啊 咱们整一堆豆子 那他肯定是选这个单次研磨的磨豆机 所以说根据大家的这个使用情况 如果说你经常不换豆子 就是我就买一包豆子 我就喝完了之后 我再去换下一包豆子 再喝完之后我再回换下一包豆子 那这种的话你不管是用单次研磨 连续研磨它都是可以的 那这种情况用连续研磨的磨豆机会更方便一些 因为你不需要每天的拆了豆称豆 然后再封痘 没有这个步骤会更舒服一些 那如果说你每天我今天喝这个 我想试试 明天呢我又说这个我再想试试 哎后天你朋友再给你介绍这个 你又想试 大 后天你又喝手冲了啊 你就巴拉巴拉 你这一堆豆子来回换着喝 那肯定是需要一个单次研磨的磨豆机 这两个磨豆机啊真的是各有千秋 我用了半个月之后 我对这种连续研磨磨豆机在家里使用 又有自己的新的观点 我觉得他我一切换过来 甚至还有点不适应 有点不习惯 我还挺蛮喜欢这半个月的 跟他的相处还是挺挺喜欢的啊 以上说了这么多啊 就是再再有大家在问 比如说我这个单次研磨和连续研磨的磨豆机 怎么选 主要还是看你自己的 我以上说的那些使用场景 看你自己更适符合哪种使用场景 然后去选择对应的磨豆机就好了 然后再说一遍啊 这种连续研磨的磨豆机 尽量大家就不要单次研磨了 我要强调一下 或者展开说一下 因为你像比如我之前那个安菲母是吧 他有这么长的通道 这么这么长的通道这么宽 他肯定是没法单次研磨的 这是第一点 然后第二点有的一些商用磨豆机啊 连续研磨它是需要有稳定的仓压 比如说半仓以上的仓压才能够达到第一个时间 相对时间内出来的粉重是一样的 研磨稳定 第二个粒径分布稳定 你比如说像这种 他即便给你配了这种单次研磨的气吹 我也是不建议用的 因为第一个他没有仓压 就是它的研磨效率是不一样的 比如说之前咱们11.8秒有仓鸭 你能磨18克 但是如果说你没有仓压 你11.8秒他肯定磨不了18克 它来回蹦吧 这个豆子在里面举一个不恰当的例子 就是比如说咱们压面条都见过吗 面条机一个手摇面条往里一塞 嘟出来了 压面条的机器 如果说你摇的时间是固定的 但是你这个面你放进去之后 它是一出来是均匀的 但是啊如果说你比如说你你压面条 你的面条这样放进去之后 诶诶诶诶就是你老动那个面条是吧 那个面团 那它出来的面条 肯定也是不是像之前那么均匀了 可能粗一点 细一点 甚至面条都会断 这个例子可能不恰当啊 就是如果说因为这样的话 就会影响到换到咱们这 就有可能会影响到粒径分布 就是你没有防跳逗的装置 你肯定第一个羊毛效率不一样 第二个理性分布不一样 这有什么会有影响的 之前我那个机器啊 我那个磨豆机 咱们说一下 就是你到手之后 怎么能判断你这个摩托机到底能能否单次研磨 首先第一点萃取是否稳定 比如说我之前那个机子安菲母 如果</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey everyone, I'm Xiangzi. Here we go — *sizzle* — you really do learn something new every time you revisit a topic. Today we're going to talk about home grinders — should you go with a single-dose grinder, or a continuous-feed grinder, also known by some people as a commercial grinder?<br><br>Honestly, I used to be pretty against using continuous-feed grinders at home. That probably had a lot to do with my own preconceived notions. Like, five years ago, before I became a coffee content creator, longtime followers might remember I had two grinders at home — an Anfim and a Mythos. Both were commercial continuous-feed grinders. So why didn't I like using them?<br><br>With the Anfim — if you go back and dig up one of my early videos, I think it was the second, third, or fifth video I ever posted, something within the first five anyway — I had a video where I took it apart and cleaned it. The thing is, it has this wide channel running through it, maybe this long, and you have to push all the old grounds through before you get fresh ones. That section alone holds maybe 8 grams of coffee, not even 10. So basically, if I'm only making one cup a day, and I'm grinding 18 grams, about 8 of those grams are from the night before. Day-old grounds — that's just nasty. So it's not well-suited for light home use. That's point one.<br><br>Then point two — my old Mythos had a manual doser, one of those pull-lever types. You know, with the grounds chamber, and you go *click-click-click* to dispense. The reason I got that one was because it was cheaper. I bought it secondhand — if I remember right, the brand-new price at the time was around three or four thousand yuan. That was a long time ago, almost ten years now. And back then, the electronic version was around five or six thousand, so there was a two-thousand-yuan gap. So getting the electronic doser meant spending quite a bit more. Because of that, around that time, a guy we called the local "Battle God" was doing DIY conversions — modifying the manual Mythos doser to electronic control. That was actually pretty popular back then, a lot of people were doing it. Though I doubt many people today would know about that.<br><br>Anyway, after I became a coffee content creator, most of the brands I worked with — whether it was Eureka's 9010, the grinders that came out later, Baratza's E6, the E6 Air, Lelit, then Acaia, the Explorer series — all the grinders aimed at the home market that came out — every single one of them was a single-dose grinder. And Wilfa too — like the Wilfa ZP1 — all single-dose. And if you look at my Double 11 grinder recommendations from last year or the year before, every grinder I kept for myself was a single-dose grinder. Because my gut feeling was always that single-dose grinders better fit the home use scenario.<br><br>Alright, let me set my phone up on a stand. Let me recap quickly — why have I been rambling on so much about this? Because after using those continuous-feed grinders seven or eight years ago, I never went back to one at home. I always felt single-dose was more appropriate for home use. But as most of you know, over the Lunar New Year holiday, I ended up using a continuous-feed grinder for about two weeks straight. And that experience gave me a whole new perspective on putting a continuous-feed, or commercial-style, grinder in a home setting. So I want to share that with you — I'll go through the pros and cons of both types so you can figure out which one actually suits your needs.<br><br>Let's start with the pros of the continuous-feed grinder. For one thing, it has electronic dosing control. Once you've dialed in your settings and matched the grind size, you can set it to, say, 18 grams, and it'll consistently hit plus or minus 0.2 grams — sometimes plus or minus 0.1 grams if it's running well. So if you've set it for 18 grams, you're getting 17.9 or maybe 18.1. I've tested it myself — the variance is pretty small. I still weigh the output using a dosing cup just to double-check. But if you don't want to bother with that, you can just place your portafilter holder directly under the chute and let it go. It's incredibly convenient, and that's really the key point here.<br><br>Oh, and I should mention — I'll be testing this unit in a couple of days. This is the newly updated Acaia DF54. The previous version, I kind of glossed over in a video — the sound was unpleasant, the build feel was underwhelming, and honestly the value-for-money wasn't even as good as their entry-level 799 yuan flat burr model. So I didn't really recommend it at the time. But the brand listened to the feedback, decided to make changes — "you said the sound was bad, fine, we'll swap out the motor" — and I have to say, that's what you call being receptive. Listen to it now. Much more satisfying, right? So I've been testing it again recently, which is why I pulled it out.<br><br>So here's what I noticed jumping between these two grinders: the continuous-feed machine adds one less step. With a single-dose grinder, I press a button, it grinds, done. Press again, done. But with a continuous-feed machine? No, wait — with the single-dose machine, what I actually have to do is take out my bag of beans, tear it open, put it on the scale, scoop out a portion with a spoon, load it in, grind it, then weigh the output, then reseal the bag. Now, as most of you know, I typically make two drinks — an Americano for my wife and a latte for me. With a continuous-feed grinder, there's none of that — no opening the bag, no weighing the beans, no resealing. That's where the convenience comes in. The workflow is just: press button, *whirr*, grounds come out, *click*, lock in the portafilter. Done. That's the advantage — speed and simplicity.<br><br>Now, what are the downsides? Well, whether you load one bag of beans or two into that hopper, the seal and freshness preservation is simply not going to match keeping your beans</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

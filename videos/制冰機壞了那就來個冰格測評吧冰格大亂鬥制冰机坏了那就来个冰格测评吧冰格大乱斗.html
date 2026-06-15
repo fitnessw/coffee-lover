@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello everyone, I'm Xiangzi! Welcome back. Today I'm doing an ice tray review — and the reason why is because my ice mak | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/HPVnTIMIVJo" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hello everyone, I'm Xiangzi! Welcome back. Today I'm doing an ice tray review — and the reason why is because my ice mak</div>
+  <div class="video-title-zh zh-only">制冰機壞了那就來個冰格測評吧！冰格大亂鬥！制冰机坏了那就来个冰格测评吧！冰格大乱斗！</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子哈来咯 今天给大家来一期冰格测评 为啥呢 因为前两天我这个制冰机坏了 好多粉丝在评论区给我留言 说是让我来期制冰机测评 这个东西我都坏了 还怎么测评啊 但是我又是一个离不开冰饮的人 不管是喝冰水也好 还是冰饮料也好 我家的之前的制冰机都24小时常开的 所以累坏了啊 所以说我又回归到了我的宾格 因为宾格之前我没有制冰机之前 我我都是在动宾格 所以我宾格买了很多就要有的人就要说了 这冰格有什么可测评的 哎这非常的有说道 因为我买了这么多宾格 我会发现有的宾格比如说倒水方便是吧 但是脱模不方便 有的是脱模方便呃 这个不脱模不方便 倒水也不方便 有的是什么呀 倒水不方便 但是脱模方便 所以说咱们从以下三个方面进行测评 第一个就是脱模 你可以看到我冰哥没有拿过来 因为如果拿过来之后提前化冻了 会影响到我们的计时 脱模我会进行一个计时 另外一个就是放水 因为脱完膜之后 咱们要重新动起来 我们需要做一个放水的计时 还有一个是什么 就是重量 就是这一个宾格能够放多少的冰 比如说这种小的 可能你冻完一板做一杯就结束了啊 所以说咱们有一个对冰格水的重量的一个测试 这样的话最后再给大家做一个总结 就是我用下来我个人最喜欢用的冰格是哪个 OK咱们一个一个来好的 第一位参赛选手 这是我比较平常比较喜欢用的冰格啊 第一个比较大 第二个脱模方便好 咱们啊从拉开开始吧 就是启动拉开反过来一拧 全部脱模为止啊 全部脱模结束 基本上是呃六秒就结束了 其实他很快啊 就是为什么我喜欢用这个 就是一撕了 一拧啪全掉下来了 很快啊 很快好了 又拿出来一个2号选手 好 开始哎 刚拿出来的嘎嘎硬 这是硅胶的 它是上下 我咳噗噗噗两层了 哎呀完了 这个水不是这个水了 这个没搁满水 还是他跑了别的地儿吧 OK呃哇1分10秒扣完之后 我那个手啊都冻得冰凉了 但是该说不说他这个小方块冰啊 实心的这个小方块冰看着还是非常的治愈的哦 哈好了 这是第三位选手 第三位选手我买了很多个啊 买了很多个 因为可能一起买便宜哦 然后咱们复位好 咱们就拿一个啊一个来做测试好 启动开盖结束 三秒跟这个一样快啊 这个为什么我买了这么多 因为它很快好 咱们再来一次啊 还有嘞你看好咱们没没开啊 你看都冻着呢 好咱们启动啊 这个粘住了 但是他也很快 基本上你一扒拉就掉了 很快的 基本上都是十秒内的选手啊 这就是为什么这个玩意我挺喜欢用的一个原因 然后这个冰啊还有一个什么好处啊 就他瘦长 你知道吧 就是比如说你一些饮品那种可乐杯口这么小 可以直接放进去 非常nice 然后这是第四位选手了吧 第四位选手的话 这个我在淘宝上买的时候 看他那个一摁夸就冰就下来了 非常的非常的治愈啊 咱们快点一会儿化了 然后他是这样的一个结构 但是我下巴搁的水比较多啊 没看就是它冻住了 它是两层的 能看到吗 好咱们从头开始啊 好让我们从头开始好 开始计时拿出来 它是两层的一个结构 把哇都会粘住啊 都会粘住 然后他那个上面就是往这上面一扣 然后把这个盖怼起来 哎呀呀呀呀呀呀呀呀 不好意思啊 这个扣扣扣扣扣扣扣两秒扣五秒钟好 然后把这个一摁 看一下哇塞就是很干净啊 就是呃就剩这一个了 磕一下就下去了 好咱们再来第二把 有点碎啊 问题问题不大 看一下哦 差不多剩了几个啊 咱把它掰干净 哎呀这边上哎这个哎好 这还有俩啊 好1分10秒 那么扣几秒 大概一分钟左右吧 能扣全 这个我也不知道为什么 比如冻了两层 有一层就可以像刚才那样 就是一摁咔就下来了 但另外一层它可能就就那个啥 可能需要有几个再下来 但是总体来说脱模还是比较方便的啊 这种塑料的一般来说你像这是塑料的 这是塑料的 这是塑料的 你发现了吗 塑料的一般脱模都比较快 这个冰就比较小啊 化的比较快好 咱们有请下一位选手好了 然后诶呃停止停止 然后咱们这几个好像都差不多 分别是小圆球 小小圆球和小小小圆球 那咱们从白色开始吧 好录上了啊 开开启动 好结束 基本上六七秒钟就结束了 塑料的还是好脱模啊 然后是小圆球复位启动 哎 哇哦四秒钟结束 还是那句话啊 塑料的它就是好脱模 然后是这个最小的这个圆球 好的 咱们复位好启动哇 哎诶怎么还哇这个板儿大了之后哇 这粘了个哎 就是没有那个拖得快啊 好结束15秒啊 哎剩俩不用 不重要 15秒 然后呃这个我感觉就没有这个拖得快 可能是哎这板后边还有可能就是这个 它这样比较的容易窝吧 容易有造型 你像这个 他就是面积大 没有这种好涂哎 这还剩一个再试试这个哎 掰不开了 好 一般就是这么一拧 然后这个反面也一拧 你看就能下来 这种塑料的还是好脱模啊 最后几个选手我就一起拿出来了 这个是百胜图全自动送的 那个跟咖啡豆一样的硅胶的 然后这是大圆球 还有一个啊冰袋冻的好的啊 咱们一个一个来 先来这个百胜图这个吧 好的啊 咱们启动哎哎呀 这种硅胶的 我觉得哇靠他更适合去做巧克力模具 因为它脱模的话 他得他得一个一个抠啊 走啊停啊 20秒啊 这个硅胶的这个脱模用了20秒钟 你看就这种他需要你看 如果说你像跟那个一样 你这样去拧 这样跟那个塑料的 它是纹丝不动的 看到没有 所以说这硅胶的话拧的话没有用 你只能哎一个一个去摁 所以说这种硅胶的我觉得做宾格来说 脱模并没有像塑料是那么好 这种还是做烘焙啊 或者做巧克力 我去硅胶的会好一些啊 然后这个是大圆球 好的 咱们复位啊 启动 我天冻住了冻住了哈 我掰不开 掰不开哇 别掰碎了哟 我要翻车啊啊大圆球要翻车啊 真的动了 掰不开那个 我只能从这边摆哦 好哇开了 然后哇哇下不来 就是你看我给你拧成这个样子了 下不来 磕一磕啊 哎呀妈呀 看下几个哇 好漂亮 跟龙珠一样 两个 好哇1分50秒 终于把这个大烟头拖没了啊 还有好几个类似于冻这种大冰球的模具 像这种的这种冻完了之后 其实拖的也比较的慢啊 但是我为什么后来不用了 因为这个一次性可以冻六个 这个一次性只能动一个 就喝一杯嘛 但这个你看拿起来一个跟龙珠一样晶莹剔透的 还是非常的美妙的 好的哦 最后一个被网友称之为神中神 就是食品袋 然后冻冰 然后敲碎了 但是我这个有点翻车了 我第一次动动的有点有点有点大 我感觉咱们试试啊 然后复位启动敲碎 我天这真的能敲碎吗 我感觉把我台面也会敲碎了 翻车了啊 兄弟们 这不能不能冻的太厚 冻薄一点 大概动一指一厘米吧 你就可以这样 我看网上这啪啪啪啪就敲碎了 然后敲碎了之后 你看现在里面已经碎了 然后就可以把那个小块小块的冰拿出来 放到杯子里 它是就可以就可以用了啊 你看就这种哎哎哎你看我这个冻的太厚了 你看有多厚啊 所以说哎你看这种大的你就可以弄下来了啊 其实还是可以的哦 呦呦呦不到一分钟哦 呦掉掉掉掉掉掉掉掉掉掉掉掉 OK最后做个总结啊 你可以看根据你自己的杯型去选择 比如说如果说你要喝威士忌啊 或者说喝啤酒 就是稀释了之后 这个口感就变差了 你可以动这种大块的这种球 或者是像这种呃大圆球 或者是这种大冰袋啊 这种都比较实在 画的比较慢 你像这种这种小方块的 就是刚才咱们这个这个格的 它比较小化的就比较快 包括这种画的也比较快 因为他比较的瘦呃 所以说在冻冰格的不算制冰机里啊 所以说根据你自己的饮品选择 比如说我要喝冰美式这种的呃 或者是做茶饮无所谓 因为那个东西就是加冰水加水 所以说你不管你是稀释或者不稀释 做完了之后都不太会影响口感 比冰美式的就是加冰 就是稀释用的 所以说那种就无所谓 对你的冰就没有要求好干 把它放起来啊 OK啊 然后我叫什么来着 我在要把洞放回去的时候 我又看见两个神奇的东西 我称之为是拉中拉啊 首先第一个 就前几年就在咖啡圈特别火的这个冰球啊 这个冰球就是萃浓缩的时候 可以让它变成这个呃 叫什么哦 变成那个那那那个那个那个冰的啊 就是冰浓缩萃取用的 冻好了之后可以一直用反复的用 然后还有一个更奇葩的是这个我靠跟他一样啊 就是你如果说这个竟然是败家之眼的啊 这不是广告 这是我老婆买的 非常的败家呃 我的评价是拉拉完了啊 把这个八个冰球 八个冰块全部放进去之后 我那个水能从30度变到15度啊 撑死了 就是他可以喝一杯不那么热的水就结束了 所以我觉得这个那个玩意全是用来萃取 浓缩用的啊 咱喝饮品用不了 这个玩意全是用来喝 你觉得我喝不了常温的水 又喝不了冰水的人准备的啊 拉完了 除非说你你你你想喝喝喝啤酒是吧 想喝凉的 但是你又不想让冰块去稀释它一点点浓度的人 准备的啊 拜拜OK啊 最后一个环节加水时间和重量的话 你自己做一个参考 比如说你大概觉得这些冰能够喝几杯饮品啊 还有就是一个加水的时间 还有一个大概的一个哦重量 加水的一个速度好吧 然后咱们先来第一个吧 哎算了 咱们按照顺序来吧 啊啊咱们第一个拆了它 那咱们第一个也做汤好 预备启动 然后开始加水 这个加水的话就只能一格一格的加 加满了之后 咱们自动去到下一格 倒出去点也无所谓啊 因为旁边的话也会变成冰都能喝 因为我这都是直饮水 好结束25秒 然后它的重量是339 就算340克吧 哦第二个选手啊 这个选手比较的特别就是什么 它是双层硅胶结构 然后但是呢它下边这层你看它有小棱棱 就小沟壑 也就是你倒完了之后 即便不平 你一晃它水也能给你走到持平 所以说底层放的时候会舒服一些 但是上层呢就不是就不是这样的结构了 就非常奇怪啊 两层设计的不一样 然后咱们进行一个归零 好的啊 咱们看一下它的加水时间 好启动开始第一层会倒的随意一些啊 因为他有那个小愣了 就是即便你倒的不平均 他们也会大概稍微一晃就走到平均了 然后这是第二层 第二层倒的时候就得稍微的慢点 因为如果这个漏出来 它就真的漏出来了 哎呀拉花缸里没水了 扣三秒啊 39秒 那么扣三秒就算35秒吧 他倒完了 你可以看到他基</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi! Welcome back. Today I'm doing an ice tray review — and the reason why is because my ice maker broke down a couple of days ago. A lot of you left comments asking me to do an ice maker review, but the thing already broke, so how am I supposed to review it? The thing is, I'm someone who absolutely cannot live without cold drinks — whether it's ice water or iced beverages. My ice maker used to run 24 hours a day, so it just wore itself out. So I've gone back to my ice trays. Before I had an ice maker, I was always using ice trays, so I've accumulated quite a few of them. Now some of you might be wondering — what's there even to review about an ice tray? Well, actually there's quite a bit to talk about. Having bought so many trays, I've noticed that some are easy to fill with water but a pain to unmold, some are easy to unmold but awkward to fill, and some are both hard to fill and hard to unmold. So we're going to evaluate them across three categories.<br><br>The first is unmolding. You'll notice I haven't brought the trays over yet — if I did, they'd start thawing early and throw off our timing. I'll be timing how long each one takes to unmold. The second category is filling with water, since after unmolding we need to refill them, and I'll be timing that too. The third is capacity — how much ice each tray actually produces. A smaller tray, for example, might only make enough ice for one drink per batch. So we'll also be measuring the weight of water each tray holds. At the end, I'll wrap everything up and tell you which ice tray is personally my favorite to use.<br><br>Alright, let's go through them one by one!<br><br>First up is a tray I use pretty regularly and genuinely like — it's on the larger side, and it unmolds really easily. Let's start the timer from when I pull it out, flip it over, and give it a twist until all the ice comes out. Done — basically six seconds. It's really fast! That's exactly why I like this one. You just pull, twist, and everything falls right out. Super quick.<br><br>Alright, here's contestant number two. Just pulled it out — rock solid. This one's silicone, and it has a top and bottom layer. Oh no — splash, splash, splash — two layers... oh great. Either it wasn't completely full of water, or it leaked somewhere. OK, wow — 1 minute and 10 seconds to get it all out. My hands are completely frozen. But I have to say, those little square ice cubes are really satisfying to look at — solid little cubes, very pleasing.<br><br>Alright, here's contestant number three. I actually bought a bunch of these — probably because buying in bulk was cheaper. Let me reset it... we'll just test one tray. Start the timer — open the lid — done. Three seconds, just as fast as the first one! The reason I bought so many of these is exactly that — they're so quick. Let's do it again. See, this one's still frozen shut. Ready, go — it stuck a little, but it still comes off fast. One swipe and it all falls out. Basically all within ten seconds. That's a big reason why I like this one too. And another great thing about this shape — the ice is long and narrow, so it can fit into those small openings on cups like cola cups. Really handy.<br><br>Now for contestant number four. When I bought this one on Taobao, the listing showed you just press it and the ice pops right out — looked super satisfying. Let's hurry before it melts. It's a two-layer structure, but I put quite a bit of water in it, so it's frozen solid. Can you see? It's two layers. Let's start from scratch. OK, starting the timer — take it out. It's a two-layer design. Oh, everything's sticking. It's all sticking together. You press the top layer down onto the bottom, and push the lid up — ow ow ow ow! Sorry about that. Press, press, press — about five seconds for that part. Then you press here — wow, that's really clean. There's only one left — just tap it and it drops right down. Let's do the second half. A few broke, but no big deal. Let's check... a few left. Let me push those out cleanly. There are still two on this side. OK — 1 minute and 10 seconds total, so roughly about a minute to get them all out. I'm not sure why, but with the two layers, one layer will pop out cleanly like that with a single press, while the other layer might need a bit more work for a few cubes. But overall the unmolding is still fairly manageable. Generally speaking, plastic trays tend to unmold quickly — and this one's plastic, and so is that one, and that one. Did you notice? Plastic trays almost always unmold fast. The ice from this one is smaller though, so it melts faster.<br><br>Alright, let's welcome the next contestants! Actually — hold on, stop the timer — these next few all look pretty similar. We've got small round balls, smaller round balls, and even smaller round balls. Let's start with the white one. Recording — ready, go. Done! About six or seven seconds. Plastic really does unmold well. Next up, the medium round ball — reset — go. Wow, four seconds! Same story — plastic just unmolds so easily. Now for the smallest round ball. Reset — go. Wait, how is it... wow, this one has a bigger panel, which means... it's sticking. It's not coming off as fast. Done — 15 seconds. Two cubes left but that's fine. 15 seconds. I feel like this one doesn't come out as smoothly. Maybe because the tray is larger and more prone to bending or warping. With a bigger surface area, it's harder to pop out compared to the narrower ones. There's still one stuck — let me try again. Usually you twist it once, then twist the back side too, and then it comes down. Plastic still unmolds well overall.<br><br>For the last few contestants, I've brought them all out together. This one came with the Baishengtu fully automatic machine — it's silicone shaped like coffee beans. Then there's the large round ball mold, and finally what some viewers have called the ultimate hack — a freezer bag. Let's go through them one at a time. Starting with the Baishengtu one. Ready, go — oh wow.</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

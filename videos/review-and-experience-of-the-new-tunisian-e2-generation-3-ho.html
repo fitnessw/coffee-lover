@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review and Experience of the New Tunisian e2 Generation 3 Home Coffee Maker | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/pf-SbW2mxu0" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Review and Experience of the New Tunisian e2 Generation 3 Home Coffee Maker</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial Video] Review and Experience of the New Tunisian e2 Generation 3 Home Coffee Maker</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Milk & Latte Art / 拉花奶泡</span> <span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽嘿嘿大家好 我是祥子嗯 来喽 今天啊我手上这台机子是突尼E2的三代机型 咱们之前测评过他们家第一台突尼E2 那台还挺有新意的啊 当时给我感觉就是哎就是入门 当时卖多少钱 1000出头吧 记不清了啊 这是一个当时第一台串联的双加热块 单泵的机器 也就是萃取完了之后 可以立刻切换蒸汽进行打奶泡 不需要切换哦 我当时觉得挺挺新颖的 就是因为有的一些单泵单架这块的 他不是需要切换吗 它是双加热块串联到一起的 但是单泵所以说不能同食 但是萃取完之后可以立刻打奶泡 哎我觉得挺新颖的 当时是一代机型 然后后来又咱们又测评了二代 二代就多了那个冷萃 还有泄压 这个是三代 三代的话外观就不一样了 因为二代的话是中间是块黑 是触摸的按键 这个就全部都是实体按键了 讲真啊 我会更喜欢实体按键一点 因为会有一些这个力反馈 然后也有了这个这叫什么啊 这个泄压系统啊 然后你说跟二代除了外观的不一样 我个人觉得有一个史诗级的改进啊 算不上史诗级吧 但是我觉得挺好的 改进就是之前的E2是58的三耳手柄 现在换到了58的双耳手柄 就是这个 也变成了这个金属的一个卡扣 看到没有 他为什么变成金属的卡扣了 一个是为了更耐用啊 最重要的就是它现在这个重组头 这个加热块就蹲在了重组头上啊 是一个复合式的一个重组头 这样的话减少了管道的一个室温 让萃取的温度会更稳定 因为变成了58的双耳的手柄 那他这个对手柄的适配率就比较的高 那咱们这个比如说E61的手柄的这个叫什么 测温手柄也是可以用的 包括咱们前两天这个新的手柄也是 可以用的哎 这就非常的nice 然后呢他还是有保留的这个冷却的功能 你就长按这个开机键三秒钟 123滴一声 你看他现在是个蓝灯 看到没有 哎 这个现在就是冷萃 如果说咱们正常开机按一下哎 这就是热脆 正常开机的话 他肯定是加热块就开始加热了 等这个什么都不闪的时候 这个萃取的加热块就加热完毕了 然后咱们可以上咱们这个测温手柄看一下 因为现在室温的话是24~25度吧 哎他这个还挺快啊 加热完毕了 不闪了 然后咱们上上篮 你看看到没有 这个就是复合式的冲煮头 因为它这个地方本身刚开机嘛 他现在是温热的一个温热的一个状态啊 他这个开时间开机时间长了之后 因为这个加热块就蹲在了这个窗户头上面 他这个分水网也会进行一个 包括这个卡扣也会进行一个预热好的 咱把手机架起来吧 这样方便说一点 就是呃除了冲煮头的改进 变成双耳的手柄 然后金属的卡扣 然后充组的加热块是蹲在了一个上面 一个复合式的充电头 然后有了更短的这个路径 可以让萃取温度更稳定 然后也可以预热 达到一个比较好的一个萃取效果 然后另外一点就是你看他有了预热之后 手柄分身网都是包括粉碗啊 这个卡扣都是可以有一个预热的状态 这是萃取的一个改进 你要说蒸汽的话 蒸汽他现在换到了一个三孔的一个蒸汽头 然后他这个诶我他还拿下来 这这看看这个地方有一个普通蒸汽 就是有一个super蒸汽 然后我都进行了一个测试 就是如果是你是单机状态 它是普通蒸汽 可以看一下 在加热块里吧 其实还是挺猛的 我测过时间 打180的奶基本上是30秒左右吧 然后如果是你双击啊 它是蓝色的灯 白色的蒸汽是瞬间切换的 也就是说你萃取完之后 摁到白色马上就可以打奶泡 但是如果是超级蒸汽 你看可以看到刚才闪了个三五秒吧 也挺快的 也不是很长时间 然后这是超级蒸汽嘶 我不知道你们能不能听见嘣的声音啊 嘶就是普通蒸汽和超越蒸汽 它的泵的输出的速率是不一样的 普通蒸汽是咚咚咚咚咚咚咚 如果是超级蒸汽是嘣嘣嘣嘣嘣嘣嘣嘣嘣啊 呃这个震动泵的工作的频率不一样 然后我测试过 我给大家直接说结果吧 就是基本上时间差不了两秒左右啊 但是呃干燥度会有变化 他们官网上上面写了一个什么叫零冷水 我不知道是是什么意思啊 我买燃气热水器 我听过零冷水 后来我才发现是什么意思呢 就是普通的咱们这个 比如说咱们蒸汽锅炉的一些机器 咱们在叫什么打奶泡之前 都需要空喷一下这个蒸汽棒里的蒸汽是吧 他这个技术是不需要空喷 你直接做 我拿我之前的二奶做过一些测试 就是我空喷蒸汽和固不空喷蒸汽 它的干燥度基本上打180克奶 都是20克左右的一个干燥度啊 没区别 就是我空喷和不空喷 基本上都是20克左右的一个增重情况 这个是普通蒸汽 如果是超级蒸汽的话 可能会在26克到27克左右 因为加热块它速率变猛了啊 它的这个功率上来了 漩涡也非常的猛啊 你这个小奶缸哎 不是我打我打奶缸呢 这个小奶缸我打180~190的奶 一般蒸汽锅炉都不会吐 但是如果是超级蒸汽的话 它会非常的猛 它就还漩涡特别大 有可能会吐 所以说如果是家用的话 我个人就是建议你就用普通蒸汽就可以了 好的啊 咱们说话的间隙啊 他已经这个手柄已经预热了 快到了50度了 我现在摸着这个地方嘶还挺烫的 那咱们放放水 正好测测温啊 先预热一下手柄 他这个开机电控键 手控键 还有蒸汽切换键 好的啊 咱们先预热一下侧面烧饼 因为侧面烧饼的水是比较多的 预热完之后 咱们看一下他的温度情况 现在这个手柄已经待机温度 刚才水过完之后已经到了90度了 能看到吗啊 能看到 我这怕反光 基本是一个90~92度的样子吧 再来一杯连着脆啊 手控也是有预浸泡的 还行温度没有飞哦 因为有的加热块的话 它温度有可能会飞 它降下来了哈 就是应该还是可以的 这个PID能降下来就不容易对加热块来说 哼好的 预热完之后啊 第二把就可以在93度左右 基本上0.1度 0.1度的坡度嘛还是可以的啊 对于这个加热块来说 OK好了 咱们做测完温度之后 我们老规矩啊 咱们一镜到底给大家整一杯 然后豆子的话用的是野刺猬的大力打铁 然后这个磨豆机啊是他们家的突尼G2 搭配这个这叫什么咖啡机 一体的是一个小锥刀的磨刀机 然后咱们称了18.1的粉 他是可以把这个放上之后用手柄支架的啊 因为咱们为了复称 咱们就拿他这个接粉杯了 他这接粉杯下边有个磁吸 然后有单杯双杯的电控 可以选少追刀啊 看下研磨效率 粗粉还是挺顺畅 它的电控是24秒 基本上在20秒左右吧 那就摸完了哎 18.18点啊 对咱们进了18.1 出了18.1 没有拍的情况下 可以看下它这个落粉效果 它有等离子的啊 还是比较舒服的 这落粉效果好的啊 咱们把奶称了一袋180克 就不用他这个手柄了啊 用咱们自己的手柄 这样的话可以看到他的萃取状态 因为他正好是58的双耳嘛 跟这种161的手柄也是通用的 萃取压力表正好在中间的位置 12点过一点点吧 诶能看到吧啊差不多拉花啊 少推点就行了 然后切换蒸汽 然后归零 然后咱也一样啊 不放这个冷凝水了 直接打 开打计时 这次用的普通蒸汽啊 普通蒸汽 很多蒸汽的话跟超级蒸汽 它的后期的旋涡是不一样的 超级蒸汽后期的漩涡会非常的大 好了完活打了三十三四秒吧 然后180克奶增重是22克 这是普通重器 就是没有就是打之前啊 没有 没有释放冷凝水的 有些泡震一下 问题不大 好拉个小发发 OK哎呀 没对焦 对个焦是一个死路 凯迪的小天鹅怎么样 还行不 对个焦小尝一口 哦好烫还打烫了 这奶还打烫了 你受得了吗 OK啊最后我们做完了之后简单做个总结 这个现在这个套餐啊 我看一下官网多少钱 2000出头吧 就是咖啡机搭配磨豆机的套餐 它是一个单泵双加热块啊 一个串联的加热块 就是他虽然是单泵 不能萃取和打奶同时进行 但是由于它是两个加热块嘛 就是他萃取完了之后 你可以立刻切换到中自己打奶泡 然后可以看那个奶泡质量还可以吧 对不对 做这个slow开底的小天鹅 就二代来说 我觉得会更好看了吧 这种简比较简约的设计啊 因为黑那个二代是中间是有一条黑的 然后还是这个触摸按键 现在都是这个金属机身了 你可以贴上你自己喜欢的这个冰箱贴 甭管是贴到哪啊 正面侧面啊啊都是可以贴的 然后萃取的升级 就是这个变成了58的双耳手柄 所以说咱们将来换手柄啊 换这个无底手柄啊 那非常方便 刚刚咱们萃取用的自己的手柄 因为用了无底的话 咱们可以还可以观察到萃取的状态 这样的话这个使用寿命会更长 然后因为是蹲到上面这个加热块嘛 复合式的加热块 它放上去之后还可以起到一定的预热效果 不管预热手柄啊 分水网啊 粉碗啊 这个二次分水网啊都是可以的 优点啊 减少了管路的带来的温度损失 单次萃取和连续出杯的温度会更有保证 反而相比于以前的E2的萃取肯定是有了提升 然后蒸汽呢加入了一个超级蒸汽 原厂是一个三孔的蒸汽头 咱们刚那个普通蒸汽的话 基本上打了哎 完了过没 这个到时间自己关了33秒左右吧 这么一个情况 对于加热块来说已经算是比较快的了 OK这就是这个本期突尼123代的一个测评 福体验了 OK我是祥子 喜欢我的视频播放的 咱们下期视频再见 拜拜 so5赞是免费的 不信你点点看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello hello everyone, I'm Xiangzi. Alright, so the machine I have in my hands today is the third generation of the Tunisian e2. We've previously reviewed their very first Tunisian e2 — that one was actually quite innovative. My impression at the time was that it was a solid entry-level machine. What was the price back then? Just over 1,000 yuan, I can't quite remember exactly. That first machine was a single-pump unit with two heating blocks connected in series — meaning right after pulling your espresso shot, you could immediately switch over to steaming milk without any waiting. I thought that was pretty clever at the time, because some single-pump, single-boiler machines do require you to wait and switch modes, right? Since this one had dual heating blocks wired in series — even though it's still a single pump and can't do both simultaneously — you could jump straight into steaming right after extraction. I thought that was really neat. That was the first generation. Then we reviewed the second generation, which added cold brew functionality and a pressure relief system. Now this is the third generation. The third gen looks noticeably different — the second gen had a black panel in the middle with touch-sensitive buttons, whereas this one uses all physical buttons. Honestly, I actually prefer physical buttons because you get that tactile feedback. And it also has this — what do you call it — the pressure relief system. Now beyond the cosmetic differences from the second gen, there's one improvement I personally consider pretty significant — I wouldn't quite call it "epic," but I do think it's a great change. The previous e2 used a 58mm three-ear portafilter, and now they've switched to a 58mm two-ear portafilter. Like this one here. The locking mechanism has also been upgraded to metal. See that? The reason they went with a metal locking mechanism is partly for durability, but more importantly, the brew group head has been redesigned — the heating block now sits directly on top of the brew head, making it a composite brew group. This shortens the fluid path, which reduces heat loss at ambient temperature and leads to more stable extraction temperatures. And because it now uses a standard 58mm two-ear portafilter, compatibility with other portafilters is much better. For example, a temperature-measuring portafilter like the ones used on E61 machines — that works here too. Including the new portafilter we were just looking at the other day — that fits as well. That's really nice. They've also kept the cold brew cooling function. You just hold down the power button for three seconds — one, two, three — and it beeps. See, the light is now blue. That means it's in cold brew mode. If you just press it once normally, that's the hot extraction mode. In normal startup, the heating block starts heating up right away. Once nothing is flashing anymore, the extraction heating block has finished heating up. Let's go ahead and attach our temperature-measuring portafilter to take a look. Room temperature right now is around 24 to 25 degrees Celsius. Oh, it heated up pretty fast — it's done already. No more flashing. Now let's put in the basket. See that? This is the composite brew group. Since we just turned it on, it's still in a warming-up state. But the longer the machine has been running, the more the heating block — sitting right on top of the brew head — will preheat the shower screen and even the locking mechanism. Let me prop my phone up, it'll be easier to talk this way. So, to recap the improvements: the brew head is now a composite design with the heating block mounted directly on it, there's a shorter fluid path for more stable extraction temperature and better preheating, and the two-ear portafilter design means the portafilter, basket, shower screen, and locking mechanism can all be properly preheated for better extraction results. As for the steam side of things, they've upgraded to a three-hole steam tip. And I noticed — let me take this off and show you — there's a regular steam mode and a super steam mode. I've tested both. In single-press mode, you get regular steam. And honestly, even for a thermoblock machine, it's quite powerful. I timed it — steaming 180g of milk takes about 30 seconds. If you double-press, the indicator light turns blue. White steam mode switches instantly — meaning right after pulling a shot, you can press the white steam button and start steaming immediately. But for super steam mode, as you can see, it flashed for maybe three to five seconds — not long at all. Now this is super steam — hiss — I'm not sure if you can hear the difference in the sound. It's like — regular steam is a steady "thump-thump-thump," while super steam is more of a sharp "bang-bang-bang." It's the same vibratory pump working at a different frequency. I tested both and I'll just give you the results directly: the time difference is only about two seconds, but the dryness of the milk foam does change. On their official website, they mention something called "zero cold water" technology. I wasn't sure what that meant at first — I'd only heard the term in the context of gas water heaters. But then I figured it out: with a traditional steam boiler machine, you always need to purge the steam wand before steaming milk, right? This technology eliminates that step — you just go straight into steaming. I did some tests on my secondary machine comparing purged versus unpurged steam, and for 180g of milk, the weight gain from condensation was about 20g either way. No real difference — whether I purged or not, the milk gained around 20g. That's for regular steam. With super steam, the weight gain goes up to around 26 to 27g, because the heating block is running harder — more power output — and the vortex in the pitcher is really intense. When I was steaming 180 to 190g of milk in my small pitcher, a regular steam boiler machine normally won't overflow, but with super steam it's so powerful — the vortex is massive — and it can actually overflow. So for home use, my personal recommendation is to just stick with regular steam — that's perfectly sufficient. Alright, while we've been talking, the portafilter has already preheated — it's nearly up to 50 degrees. I can feel the heat when I touch it right here. Let's flush some water through and check the temperature at the same time — also a good way to preheat the portafilter. So we have the power button, the manual brew button, and the steam toggle. Let's go ahead and do a pre</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

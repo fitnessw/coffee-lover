@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gemiley White Whale Mini e61 is here! The Gemiley White Whale Mini e61 ... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/wuWjMTrN1M0" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">The Gemiley White Whale Mini e61 is here! The Gemiley White Whale Mini e61 ...</div>
+  <div class="video-title-zh zh-only">[Coffee Making Video] The Gemiley White Whale Mini e61 is here! The Gemiley White Whale Mini e61 ...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿哈喽大家好 我是强子 然后这我现在啊手上左边这台是格米莱 4月份之前不是发布预告吗 格米莱四到5月份会上三个新品 一个是我期待已久和大家期待已久的那个家用旗舰变压机3131D 然后另外一个就是我手上这台这个是白鲸的mini 型号是3038A 然后当然还有一台是一体机啊 哈哈一体机 那今天这个手上这个白鲸的mini啊 你可以看我特意的费了九牛二虎之力 把他大哥3135啊搬出来了 大家可以做一个先看一下大概的一个体型的一个对比啊 就是从高度宽度到纵深都进行了一个缩小 然后啊咱们把这个这两个机器的尺寸图贴到屏幕上 然后再给大家说一些大家比较就是查不到的一些信息 因为尺寸图大家在官网上都能查到 有一些信息是粉丝让我专门给大家量过的 我把手机架起来给大家量一下啊 首先第一个就是机角诶 这个机器的角可以看到吗 这个底部这个角它是一个比较需要量的一个尺寸 因为有的粉丝买了机器回家之后发现呃 因为它是餐边柜啊 或者说这个机器放的位置的深度有限 它不确定它能不能放下 因为你从后到前这个极限尺寸跟这个犄角尺寸是不一样的 你看这个犄角诶 等会看不见了 池子挡住了 看到没有 他在这这个地方有粉丝买到了机器之后 突然发现家里的餐冰柜放不下 那怎么办 只能延出来一截 这就非常的尴尬 还有的粉丝就是想餐边柜的尺寸比较小 比较矮 他想让我量一下它的机脚是否能够放下 因为他明显已经知道这个尺寸它是放不下的 但他确定想确定一下他的脚能不能放下 凸出来一点也是无所谓的 那咱们量一下这个犄角的尺寸啊 OK咱们先看深度啊 这个正常的白鲸的深度是44点多 不到45吧 44445这么一个深度 然后犄角的深度大概是在47哦 不37啊 37这个脚丫子在这是37的一个深度 然后白金mini的这个深度是42 然后他的机脚的尺寸 我低头看了一眼 大概是在30左右 我在低头看一眼啊 都放到了这边 低头看了一眼 大概是30呃 对30.5啊 30.5说 相比他大哥的犄角深度啊 他要短了7cm 大哥的这个近身是44.5 机角深度是37 然后这个的近身深度是42 犄角深度是30啊 然后还有一个大家比较关心的啊 这个缩小了多少 然后大哥的话是37点多 38吧啊不20吧 20吧 然后它的尺寸是22 等于直接少了6cm啊 宽度少了6cm 然后高度方面啊 这个是40的高度 这个是35 因为有的真的是餐边柜 他那个比如说你像我这边柜子高啊 有的餐边柜他放那个31483048不更高吗 高完之后他们加水上面 水箱在上面诶 加水发现不方便了 所以说这个机身的高度也需要做个参考 然后说完这个尺寸啊 它低了之后啊 它少了什么 你看首先第一个这个接水盘它为什么做高啊 因为他有这个下水啊 就是咱们商用的话主动的下水 然后抬高 还是因为这个地方可以放上水啊 这个地方可以加上水 那个进水管看到没有 但是这个就没了啊 也就是说首先它没有了上水 变成家用的迷你之后 它只有水箱上水 在这儿啊 在背后一个水箱上水 然后接水盘诶 也没有下水了 但是有一点我必须给好评 就是这个接水网分水网它不容易那个啥溅水 你看我非要放水 看到没有 它就直接下去了 我比较喜欢这种格格的这个分水网哦 而且呃呃不是下水网 然后这个分水网这个格米莱是从咱们之前不是给大家换过一个 格米莱的新的分水网吗 后来出来的所有的161机器都已经换上了新的分水网 然后据群友啊 也粉丝已经买过的这个老用户格米莱也进行了一个免费的补发 反正我粉丝群里有一个人收到了免费的 我这个还是值得点赞的啊 缤纷水网啊 这个落水效果还是YYDS的啊 你看即便是开锅状态 它也可以达到非常的 舒适的一个落水情况啊 这个分数网新分数网YYDS 然后配置和功能啊 震动泵子母锅炉161手动拨杆 因为E61也有电控的啊 这是唯一一个手动结构了 不还有一个机械结构是这161必须得有的开关机 因为E61的话预热时间比较长对吧 所以说这个机械开关有的人用那个定时的那个插排啊 或者是这个智能的这个家电联动的时候 它必须得有机械开关才能进行一个提前的一个预热 所以这个机械开关是必须的 除了萃取以外就变成电控了 因为你像咱们他大哥 这是机械的蒸汽拨杆是吧 热水拨杆哎你看他没有了 在家用很少会出现的那个热水拨杆 所以它做窄了 然后蒸汽也变成电控 嘶唯一多了一个就是非常有用的这个O外置的OPV阀门 可以最控制最大和最小的峰值萃取压力 外置OPV阀门是我个人认为最好的 这也没什么了嘛 性能回头再给大家测吧 比如说温度了 蒸汽了 因为现在放的两台机子 我就那个主要是看尺寸 我放不了磨豆机了 然后还有一点啊 就是我觉得这个灯啊它变亮了 你看我给你开一下这个 哎你看是不是明显的会感觉这个灯会亮一些 甚至有一点刺眼 是不是 然后啊 然后虽然说这个机器啊上面小 但是你可以看到我基本上放四个杯子哎 常用的四个杯子家用也是完全没有问题的 而且给个好评啊 就是他虽然机子做小了 但是你看旁边有护栏哎 这个非常好 因为如果没有护栏的话 你有时候放杯子觉得哎呀我这杯子会不会掉啊 那有了护栏就会觉得哎安全很多啊 额OK额 这就是这个白金mini的啊 一个这个外观啊 包括尺寸啊 功能的一个简单的介绍了 如果后期大家还有什么想问的 比如说温度测试啊 比如多少温度对应多少温度啊 包括蒸汽力度啊 看它的蒸汽力度是偏家用的还是呃怎么样 因为如果说偏家用的 基本上咱们E61的机器啊会设置到130度 就现在我现在设置这个温度 如果125度的话 可能会比较的疲软 因为E61子母锅炉如果说你设置到135度 那萃取温度也会上去啊 所以说130度 128~130度是一个比较的额 容错率比较高的一个蒸汽锅炉 温度在家用调教方面的啊 OK有不明白的 或者还有想问的 在评论区再问我吧 后期再给大家呃 我再用几天 我再来给大家 后续再给大家分享一些关于他别的啊 所以我觉得mini还是比较可可爱的啊 补全了 这算是怎么说 这个白鲸家族已经非常的全面了啊 这又是补全了他们白鲸家族的一块拼图这一块产品啊 如果对这种小尺寸比较精致的161 还有什么对喜欢的可以看看哦 对了一说就想起来了 他还有一个白色版本 是之前白鲸没有的 白色版本比较居家 然后这个皮套也就换成白色的了啊 白色的版本除了这个不锈钢 还有个白色版本 OK这次真的没了 拜拜咱们下期视频再见 片尾彩蛋啊 你看咱们把这个倒是通用的 你把这个东西从这上面拿下来 哎 放到这上面哎 这是不是一下就对味了 再把这个把手手柄往上一拧哦 新机型对不太准 哎是不是对味了啊 我把3135搬走之后 片尾最后一个彩蛋 他俩都挺沉的 然后我看了一下啊 3135是26kg 这个机子别看小 他是19kg 也是比较沉的啊 但是咱们取消了上下水 然后还有这个热水拨杆 不是不热水口的话 我不知道这个价格是多少 反正肯定是有粉丝价的 跟米兰要报 基本上跟客服报报个名字啊 都有能减个100到200块钱 粉丝价也是可以叠加国补和消费券 因为我拿到这个机器的时候还不知道价格 如果将来出了价格 他叠加完之后到手价应该会是一个比较有惊喜的价格 因为他毕竟砍掉了这么多东西是吧 价格上得来点实惠吧 OK价格咱们期待一下 这次真的没了 拜拜 暂时免费的 不信你点点看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey, what's up everyone! I'm Qiangzi. So, the machine on my left here is from Gemiley — you might remember back in April they announced they'd be releasing three new products between April and May. One of them is the home flagship variable pressure machine, the 3131D, which both you and I have been eagerly waiting for. Then there's this one I'm holding right now — this is the White Whale Mini, model number 3038A. And of course, there's also an all-in-one machine. Haha, an all-in-one!<br><br>So today, with the White Whale Mini in hand, you can see I went through a whole lot of effort to drag out its big brother, the 3135, so we can do a quick size comparison. You can see it's been scaled down in height, width, and depth. I'll put the dimension diagrams for both machines up on screen, and then I'll share some info that you won't easily find elsewhere — because the dimensions themselves are already on the official website. Some of this info is stuff fans specifically asked me to measure, so let me prop up my phone and go through it.<br><br>First up: the machine's feet. Can you see the feet on this machine? The bottom feet are actually a dimension worth measuring carefully, because some fans have bought the machine, brought it home, and discovered that — since they're placing it in a sideboard cabinet or somewhere with limited depth — they weren't sure it would fit. The maximum depth of the machine itself is different from the depth including the feet sticking out. Look at the feet here — hold on, they're blocked by the drip tray. See them? Right there. Some fans bought the machine and suddenly realized their sideboard or kitchen cabinet couldn't fit it, so they had to let it hang out over the edge — which is really awkward. Other fans have smaller, shallower cabinets and wanted me to measure whether just the feet would fit, because they already knew the full machine wouldn't, but they wanted to confirm whether the feet alone could sit inside — even sticking out a little would be acceptable.<br><br>So let's measure the feet dimensions. OK, let's start with the depth. The standard White Whale's body depth is just over 44cm — let's call it under 45, so around 44 to 45cm. Then the depth including the feet is about 47 — wait, no, 37 — yeah, 37cm. So with the feet, the depth is 37cm. The White Whale Mini's body depth is 42cm, and the feet dimension — let me look down quickly — looks to be around 30cm. Let me look again... yeah, about 30 — actually 30.5cm. So compared to the big brother's foot depth, it's 7cm shorter. The big brother's body depth is 44.5cm and foot depth is 37cm, while this one's body depth is 42cm and foot depth is 30cm.<br><br>Another thing people are curious about is the width. The big brother is 37-something... 38? No wait — 28? Yeah, 28cm. And this one is 22cm, so that's a direct reduction of 6cm in width. As for height, the big brother is 40cm and this one is 35cm. This matters because some people really do use sideboard cabinets — like some of those 3148 or 3048 style units, which are quite tall. Once you factor in the water tank on top, people find it becomes inconvenient to refill the water. So the machine's height is definitely something to factor in.<br><br>Now, after going over the dimensions, let's talk about what this smaller size means in terms of what's been removed. First, look at the drip tray — the reason the big brother's drip tray sits higher is because it supports active drain plumbing, like you'd find on a commercial machine. It's also raised to allow a water inlet connection from below — you see that water inlet pipe? Well, this one doesn't have that. In other words, first of all, it no longer supports plumbed-in water supply. As a home-use mini machine, it only has a water tank, located here at the back. And the drip tray no longer has a drain outlet either.<br><br>But there's one thing I absolutely have to give credit for: the drip tray grid and shower screen — they don't splash water easily. Watch, I'm going to deliberately run some water — see that? It just goes straight down. I really like this kind of grid-style drip tray screen. And actually, this is the updated drip screen that Gemiley rolled out — we covered the new Gemiley drip screen in a previous video, and since then all the new E61 machines coming out have been fitted with the updated screen. Apparently, according to community members and existing customers, Gemiley has also been sending out free replacement screens to existing users. I know at least one person in my fan group received one for free — that's genuinely worth praising. The new drip screen is absolutely top-tier. The water drainage is just *chef's kiss* — even when the boiler is fully up to temperature, the drip behavior is super clean and controlled. New drip screen — forever the GOAT.<br><br>Now let's talk about specs and features: vibration pump, dual boiler, E61 group head, manual lever. Worth noting — E61 machines can also come with electronic controls, but this one uses a manual lever, which is the only manual mechanism here. There's one more mechanical element that's essential on an E61: the physical power switch. Because E61 machines have longer warm-up times, people who use timer plugs or smart home automation need a physical switch to allow the machine to pre-heat on a schedule. So the physical power switch is a must. Everything else outside of extraction has been moved to electronic controls. For example, look at the big brother — it has a mechanical steam lever and a mechanical hot water lever. On the Mini, the hot water lever is gone, which makes sense since it's rarely used at home, and that's part of how they slimmed down the width. Steam control has also been moved to electronic.<br><br>The one meaningful addition — and it's a very useful one — is the externally accessible OPV valve. This lets you adjust and control the peak extraction pressure, both maximum and minimum. An external OPV valve is, in my personal opinion, the best feature to have. Other than that, there's not much else to cover here — I'll do a full performance test for you guys later, covering things like temperature stability and steam power, since right now I have two machines on the table and I don't have room for the grinder.<br><br>Oh, one more thing</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How about learning about the PBONE Home Advanced Dual Boiler Rotary Pump ... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/E7ZGPPHjd-k" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">How about learning about the PBONE Home Advanced Dual Boiler Rotary Pump ...</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial Video] How about learning about the PBONE Home Advanced Dual Boiler Rotary Pump ...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子 来喽吼 今天我手上这台是咱们的一个老朋友啊 百胜图的pb one 咱们最早他刚上的时候 拿过他们家的那个奶白色的吧 这个机子一共有三个颜色 一个是纯白色 奶白色啊 还有就现在我手上这个台黑色啊 为什么又把它寄过来呢 因为啊这个他终于上天猫旗舰店了 因为之前啊都是在这个狗东上卖啊 现在这个终于啊上了天猫旗舰店了 咱们这个先说价格啊 粉丝价的话没有变化 还是7999啊 叠加完粉丝价和国补之后到手7999 然后套餐里那个如果说你没有用过E6L 或者说你想感受一下一六艾尔的 我个人建议还是拍套餐 套餐的话加1000块钱 8999就是这个咖啡机加磨豆机的一个套餐 因为162现在是1999叠 加完粉丝价和消费券和国补逼都在的时候 还得一千五六呢啊 如果说少一个 比如少一个国补 他可能就会稍微1000大几 所以说他的这个只需要加1000块钱就可以买到 E 6l l 他的套餐性价比还是比较高的 黑色我真的非常中意 因为刚开始我就想要黑色 但他没有 他给了我个白色 现在已经不是当年给我的呃 怎么说样机了 现在已经是大货的版本了 我可以明显的感觉到什么 就是它的细节打磨会更好了 你包括这个小拨杆 你看之前有人说它拨杆松动 你看我现在碰它是不是很紧实 往下一拨是清洗 清洗个两三秒 这个还是比较实用的啊 我个人比较喜欢 然后你看一下这机身整体的这个配色 所有的东西啊 就是包括这儿 然后这儿这儿蒸汽头拨杆所有东西 甚至连这个旁边这个钮 都进行了一个镀铬的黑化处理 细节处理还是非常不错的 首先这个颜值真的很拿捏 我因为我已经用了额 最近拿拿到这台机子已经做了18杯了吧 那会我看了一眼 这能显示你用了多少杯啊 18杯 然后做了这些 我觉得情绪价值还是给到位的 因为他的颜值真的非常好看 我觉得非常好看啊 这个造型感非常酷啊 咱们先说一些跟以前一样的 我怕我之前粉丝没有看过我之前那个视频 首先配置呢双锅炉旋转泵 萃取锅炉500ml 蒸汽锅炉一升是一个弗利德的一个旋转泵啊 双锅炉旋转泵的一个配置 然后带一个T3的出冲煮头 电加热冲煮头 这个电加热冲头 可以让它的开机预热时间非常的快 他们家这个电加热冲动头啊 做温度补偿 这个有点说法 首先第一个啊嗯你看这个系统里啊 他可以这个三个按键嘛 你可以去单独的调节 因为它有温度补偿嘛 温度啊 包括他有三段压力嘛 就是这个可以按手动模式 低压高压 低压高压 它是可以调节的啊 就是你看刚才这个不是手动模式92度吗 然后这个第二个按键 就是你每一个按键 你比如说啊有的人商用啊 你就是小商用 你可以用很多豆子啊 比如说啊不管是出品主流意式深烘 然后我还要出品一个中烘 或者再有浅烘 它可以设置三个不同的温度啊 如果说你在家用 我个人常用的是这个手控按键 可以用低压预浸泡 然后再起压 可以根据你的萃取状态是降压还是停啊 都可以 因为有的一些机器啊 咱们之前测评过的很多 包括比如说预热比较时间长的E61的机器 预热 非得需要到二三十分钟才能预热到巅峰状态 这个电压二充能说功率应该是比较大的 它锅炉3分钟就加热好了 但是有的呢需要预热 再往后数15分钟 它不是它加热好了之后 这个地方就已经是烫手了 下边你可以摸啊 就什么时候我们说预热到颠 预热到可以用了 就是你摸这个下巴轻轻的啊 烫手了 你稍微一放水温度就已经非常稳定了 它的开机预热时间到巅峰的工作状态非常快啊 YYDS说完配置再说一下跟之前不同的点 这个机子现在到手啊 它是一个三孔的蒸汽头 以前我那个工程样机是一个四孔的蒸汽头 这个蒸汽啊 你看左边是热水 然后右边是蒸汽 往上是点 按 往下长按 然后三孔的这个数据啊 咱们打200的奶30秒 然后干燥度是17.6啊 这是30秒 是那个啥啊 130度的蒸汽锅炉温度 我我忘了写了 24秒是135度的蒸汽锅炉温度 打24秒 干燥度15.7 我一个手不方便 然后我回看了下之前的180克奶的 125 130度和135度 分别的对应的是二十九二十七和21秒啊 干燥度也都是10%以内 然后之前是四孔的啊 然后三孔的话明显会感觉比他要慢了对吧 但是奶泡质量非常好 呃 这个机器啊我用下来之后 如果说你是小杯量的 比如说这种杯子 就是这个220以内的杯子 你可以用到130度 但如果说你打的奶超过200ml 我个人建议你就直接用到135度 也就现在我的135度的话 蒸汽锅炉压力是2.4磅 因为他这个一升的这个蒸汽锅炉啊 调教的还是偏家用的 咱们之前有的别的机器 一升的蒸汽锅炉 同样是一升的啊 同样大小它是可以调教到 比如说非常猛的 也就是说十秒钟打完 其实那个不利于家用 因为你进气啊 打棉啊 包括你修正啊 都是需要时间的 这个135度 20多秒 20秒出头吧 打的奶泡质量非常绵密 非常绵密 呃 我为这个结果负责 因为我对蒸汽奶泡质量有了自己 有有一点点的执念的强迫症的追求 就是我我可以非常负责任的说 我用过很多蒸汽锅炉的机器 有的蒸汽锅炉非常难用 打奶泡非常的粗糙 收的时候卒吐一堆泡泡 哎呦恶心坏了 有的呢加热块的好用的不好用的 我都用过 蒸汽锅炉也有好用的和不好用的 但是这个绝对算得上是好用的 他收你听听这声音巨快巨巨利索 调教的根本就不像是第一次做锅炉机 能够做出来的品牌 真的好用哦 跟以前一样的啊 这边有一个这个小鞋的这个小细节 小斜坡可以看到 其实站到我这个角度就可以看到萃取的状态 然后这是他自己的一个手柄 优点呢是他直接配了一个这个就是可以拆卸的 你可以双耳 你也可以拆下来无底 这样就不用你去配这个叫什么啊 无底手柄了 缺点是什么呢 还是保留了58的三耳的设计 其实我觉得如果说你如果是你偏商用的话 因为它是可以用水箱和接水盘 也是可以用连上下水做商用的 其实商用的话嗯 我觉得双耳的会更方便一点 比如说哎我这个插不进去了 就三二了 就会有一点点尴尬了 那就只能比如说拿接粉杯啊 复称复称完了之后完扣进去啊 这样去进行一个转接了 然后为什么说它不像是一个 比如说第一次做过路机的一个品牌啊 因为之前他们家常卖 大家都知道百盛图做一体机的吗 出呃出身的 然后他有很多细节我觉得还是非常不错的 因为你看过我之前的视频的话 你应该知道这个下面啊这个被温杯区 你像我之前不是习惯往这放一些什么麻布啊 什么的 为了防止啥呀 为了防止比如说诶我这杯子没干 往那一放下去 有的一些锅炉机一放下呲 你那水进去之后 一些原子器件啊 有了一些热水啊 它容易受 就是受潮啊或者腐蚀啊什么的 它不是它这底下有一个接水盘 你接水盘啊 它下面有个管是连通的 下边那个接水盘就上面有一个隔盘 也就是即便是你有水倒到这上面 它会嘟一个管子引到接水盘里了 这是第一个小细节 另外一个就是他这个下边这个接水盘 他也是个双层的一个结构 你看呵呵 我觉得啊他这双层有什么好处啊 就比如说你不管你是放蒸汽也好 还是放热水也罢 你看他基本上怎么装 嘶嘶就会有效的防止你把底下的水溅出来 比如说你接水盘里如果说有水啊 你这一开有的时候吐槽溅出来过啊 你用过这个接水盘里有水 开蒸汽猛的话都会溅出来 但是有了这个之后 我不知道这个小设计 是不是就得防止这个水溅出来 而做的一个小设计 所以说他的一些小细节方面啊 处理的真的是非常不错 那最后做一个总结吧 嗯就是这台机器啊 7999它的一个售价 双锅炉旋转泵 再加上这个颜值 我觉得真的非常帅气 反正我非常喜欢这个颜值和黑五色的一个配色 这个东西因为男生啊选机器 你像我我比较理性 比如我看配置 看参数 看温控 然后看颜值 外观产品售后啊 品牌外观大大看一大堆 但是你比如说男生买车也是一样 看一大堆啊 这个什么保养 售前售后操控内饰啊 支架什么乱七八糟舒适度 什么冰箱彩电大沙发一大堆东西 售前售后保养啊 乱七八糟哎 看一堆 甚至连这个呃你这个方不方便洗车啊 什么乱七八糟的 你赠不赠我东西啊 看好多小细节对吧 但是女生就不是你像我老婆喜欢车 哎 我比较喜欢迷你甲壳虫 他连甲壳虫停产多少年 他都不知道对不对 那就为什么 因为他们就是中意外观 所以咖啡机这个外观哦 我真的觉得还是一个比较嘶 怎么说拿人心的一个东西 因为它可能会让你的消费变得就是不理性 或者说不那么理性 是稍微的感性一些 这个机器的颜值 我这几天做咖啡啊 真的有一点怎么说 心情愉悦啊 就是给我给到了我一些由 由于这个外观帅气 也可能蒸汽好用啊 大量花棉衣会有一些正向的情绪 价值的一个反馈 但是如果说你说有什么缺点 或者我觉得还可以改进的一点 就是如果说我我个人觉得啊商用的话 我还偏还是喜欢他是改成双耳的手柄 因为这样的话呃 一些卡手柄的一些机器啊 就是磨豆机啊 都可以 都是可以用的 还有一点就是他这个蒸汽锅炉调教的 还是偏家用了 因为你看我已经干到135度了 蒸汽压力已经干到2.22.4罢了 他还是20秒出头的一个水平 在蒸汽锅炉里面调教的是比较的偏家用 它可以是什么呀 你比如说我125度 我可以干到30秒对吧 呃呃然后130度呢我可以干到20秒 甚至我这个135度我可以干到15秒 也就是15 二十三十是这个期间我可以去调整 它的范围会更宽泛一些 但是家用啊就没毛病啊 家用的话 咱们135度 基本上可以覆盖咱们家用的所有的杯型 比如说200~350的所有的杯型 然后另外一个就是细节做工 我觉得比之前的样机啊 不管是漆面啊还是细节做都是要好得多 而且这个机子35kg非常沉 如果说你哪怕比如说啊举个例子 你到了之后哎 这磕掉漆了 哎这也坏了哎这也不行了 也给磕了 碰了什么的 那你如果说这个机子你打包回去 你搬的人费腰 你发回去来回的运费啊 不得大几百吗 这个对不管是消费者而言 还是品牌方而言 它都是一个损失 所以说新机子上市</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi — let's get into it! The machine I have in my hands today is an old friend of ours: the PBONE PB One from Baishengtu. When it first launched, I got their creamy white version. This machine actually comes in three colors: pure white, creamy white, and the black one I'm holding right now. So why did they send it to me again? Because it's finally made its way onto Tmall's official flagship store! Previously it was only sold on JD.com, so this is a big deal. Let's talk price first — the fan price hasn't changed, still sitting at 7,999 yuan. After stacking the fan discount and the national subsidy, you're looking at 7,999 out the door. Now, if you haven't used the E6L grinder before, or you're curious about what it's like, I personally recommend going for the bundle. The bundle adds 1,000 yuan — so 8,999 gets you the espresso machine plus the grinder. The reason that's a great deal is that the E6L on its own is currently 1,999, and even after stacking the fan price, consumer vouchers, and national subsidy all together, you're still looking at around 1,500 to 1,600 yuan. If you miss out on even one of those — say the national subsidy — you could be paying well over 1,000. So being able to get the E6L by just adding 1,000 yuan to the bundle is genuinely excellent value.<br><br>I'm really loving the black colorway. Honestly, black was what I wanted from the very beginning, but it wasn't available when I first got mine — they gave me a white one instead. And what I have now is no longer an engineering sample like before; this is the production version. I can clearly feel the difference — the fit and finish is noticeably better. Take this little lever, for example. Some people previously mentioned it felt loose, but look — when I touch it now, it's solid and firm. Push it down and it runs a flush cycle, about two to three seconds. That's a really handy feature, and I personally like it a lot. And just look at the overall color scheme on this machine — everything, from here, to here, to the steam wand and the lever, every single detail, even the knobs on the side, has been given a chrome-blackened finish. The attention to detail is really impressive. First and foremost, the looks are absolutely on point.<br><br>I've had this machine for a while now and I've already pulled 18 shots with it — I checked and it actually shows you your shot count. 18 shots in, and I have to say, the emotional value is definitely there, because this machine is genuinely beautiful. The design looks incredibly cool.<br><br>Now let me go over the specs, some of which I covered before — in case you haven't seen my earlier video. The configuration features dual boilers with a rotary pump: a 500ml brew boiler and a 1-liter steam boiler, paired with a Fluid-O-Tech rotary pump. It also has a T3 group head with electric heating. That electric-heated group head makes for extremely fast warm-up times from a cold start. The electrically heated group head handles temperature compensation, and there's actually a lot to talk about there.<br><br>First, within the system — you've got these three buttons — you can individually adjust the temperature, because it has temperature compensation built in. It also has three pressure stages: you can switch to manual mode, going between low pressure and high pressure. It's all adjustable. So in manual mode, for example, you could be running at 92°C. Each button can be assigned a different temperature profile. Say you're running a small commercial setup and you're pulling shots across different roast profiles — you could have a dark roast, a medium roast, and a light roast all set to different temperatures, one for each button. If you're using it at home, I personally tend to use the manual control button most. You can do a low-pressure pre-infusion and then ramp up the pressure, and depending on how the extraction is looking, you can drop the pressure or stop entirely — whatever the shot calls for.<br><br>A lot of the machines we've reviewed in the past — E61 group head machines, for instance — need 20 to 30 minutes of warm-up time to reach peak operating condition. This machine, with its electrically heated group head and what must be a fairly high-wattage heater, gets the boiler up to temperature in about 3 minutes. But even then, you do need to keep warming up for another 15 minutes or so after the boiler is ready. The machine being "heat-soaked and ready to pull shots" isn't the same as "boiler has reached set temperature." How do you know when it's truly ready? Gently touch the bottom of the group head — when it's hot enough to be uncomfortable to touch, you're there. Pull a brief flush and the temperature will already be very stable. The time from cold start to peak working condition is impressively fast. Honestly, an absolute legend.<br><br>Alright, specs covered — now let me talk about what's different from before. On this retail unit, the steam wand comes with a 3-hole tip. My earlier engineering sample had a 4-hole tip. Looking at the controls: the left side is hot water, the right is steam — tap upward to activate, press and hold downward for continuous flow. Here are some numbers I measured with the 3-hole tip: steaming 200g of milk for 30 seconds at a steam boiler temperature of 130°C — I forgot to write it down — gives a milk foam dryness of 17.6%. At 135°C, steaming for 24 seconds gives a dryness of 15.7% — sorry, a bit awkward with one hand here. I also went back and checked my earlier notes on 180g of milk: at 125°C, 130°C, and 135°C, the steaming times were 29, 27, and 21 seconds respectively, and foam dryness was within 10% across the board.<br><br>Now, the previous 4-hole tip was noticeably faster than the 3-hole, as you'd expect. But the milk foam quality with the 3-hole is exceptional. Based on my experience using this machine, if you're steaming smaller volumes — say, in cups under 220ml — 130°C works great. But if you're steaming more than 200ml of milk, I'd personally go straight to 135°C. At 135°C, the steam boiler</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

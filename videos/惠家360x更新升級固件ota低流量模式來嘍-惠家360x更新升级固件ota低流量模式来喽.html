@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello everyone, I'm Xiangzi. The 360X firmware has been updated, and today we're going to update it together. I also wan | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/AijbqKkXHqk" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hello everyone, I'm Xiangzi. The 360X firmware has been updated, and today we're going to update it together. I also wan</div>
+  <div class="video-title-zh zh-only">惠家360X更新升級固件ota低流量模式來嘍 惠家360X更新升级固件ota低流量模式来喽</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子 那个360X的固件升级了 今天跟大家一起升级一下 然后再纠正一次之前校准手柄的一个小错误啊 然后首先固件的话 你还有我的WECHAT 你可以加我或给你发一下这个聊天记录 聊天记录有这个第一个是更新固件 但这个也不是要怎么说官方版本的 因为得试看看有没有bug在修复 好像听说是可以自动更新了 因为前两天我都在玩366S 然后呃这个里面有一个说明书 它会告诉你去怎么着升级 就是出现界面的时候 手指摁住两个 然后输入代码0360就可以了 然后可以到输入界呃更新页面 然后下载一个文件 然后点更新就行了 然后这个就是那个文件啊 然后咱们点呃保存 然后点保存就行了 跟你打诶 这就行了 然后点开机 在这个界面双指触碰呀 完蛋等会啊 有那会看手机的那个是没没摁住 然后双指按住这个上面 然后输入代码0360 这跟那个上面一样啊 它会引经 你就输入就行 0360 然后就会到这个界面看到吗 上面会显示着一个蓝色图标 然后点击然后启动WIFI 用手机去连接你这个 然后用手机去连接它的WIFI 你搜到这个360XOTA就行了 然后出现这个界面之后 再拿手机的扫一扫去扫它就行 唉如果刚才你已经下载完了那个软件 然后这时候你点那个安装就行了 诶啊这个是今天晚上下载的 然后你点这个最新的诶 它自动就会更新了 然后你等一会就行了 你看我这个安装包 这后边写着呢是6月2号的安装包 算是一个比较新的 因为我上次记得才是哎 这就完了啊 到这儿已经安装完成了 安装完成之后就可以 哎呀呀呀 它怎么安装完自动就启动了 我给关了哦 呦你看屏幕都不一样了 你看变成这样的了 跟以前不一样了吧 是不是 然后咱们我也是第一次操作 然后一起来一下哦 哟还能连接网络设备啊 呀我关着厨房门了 不知道能不能搜到我的WIFI啊 哦好多哦 这不是我们家 关着厨房门可能搜不到WIFI啊 因为我这家我家这个WIFI就是厕所 厨房都没信号 一关门就就就就就断了 有可能是这个啊 因为它上面显示显示不出来那个啥 我输下密码 哦果然他这上面显示不出来 我那个设置的文字应该那哎呀 不是啊 刚才连接失败了啊 因为我我家这个是双拼合一的 有一个是就是可能是5G 我不知道他是不是连接不上啊 然后咱们换到2.4 记得试一下 因为有很多家用电器都连不了5G的信号 只能调到2.4那个才能连上 咱们再试一下 我把它改到二点 你看特意改了个名叫2.4 看看能不能行啊 好了 把5G频段分成两个 之前是双频合一 现在分开变成一个2.4G 一个5G的 让它连2.4G的 OK完事啊 这个事实证明 如果说你自己的那个信号WIFI信号是两双频合一的话 不要让它连5G信号连不上 必须让它连2.4G赫兹的那个才可以啊 然后诶你看连接完之后连接你自己的WIFI啊 这就变成有找到可用的更新 就已经变成自动更新的版本了 问你是否确定更新 然后你点击确定就行了 固件更新中啊 小提示啊 我自己的TR试了 不要连接5G的WIFI 连不上 要连2.4G的 我刚才把它分开了 之前是双频合一 现在分开两个频段就可以了 要不然连5G的 或者连双频合一的连不上 好的快更新完了 更新完成 正在重启 大概有个35分钟的时间啊 看一下是否更新完毕哦 这个哎这就是那个什么校准手柄这块 我再说一下啊 如果说你不知道怎么校准手柄呃 就呸就是就是如果说你没有更新 你需要重新校准手柄 就需要在开机的时候摁这 然后输入通行代码7025就可以回到这个界面 如果说你更新完之后 它会自动跳到这 然后啊咱们呃之前说的是把它拨到头对吧 现在啊你看比如说现在是零位了吧 咯嗒一声 你要往回一点点啊 然后点 然后这个拨杆拨到最大之后 它也会有一个嘎达的反馈 然后再往回回一点点啊 然后再点就行了 手柄就校准完了 我之前跟大家说的是要拧到头啊 这次更正一下啊 拧到头之后往回回一点 为什么呢 因为他有个这个嘎哒力反馈 就有时候比如说你关到这儿没有嘎哒 这一下它关不了 萃取完了之后有延迟 所以你校准完手柄之后再往回回一点点 那它就会就是你萃取完之后一关回来 它就没有那个关机延迟了 如果说你没有更新 想重新校准手柄啊 在开机的那个地方双击触屏 触到这啊 触屏触到这 然后输入代码7025就会重新的去校准手柄 别的没了 好的更新完之后就跟咱们之前那个360S一样啊 有了这个流量优先的一个模式了 可以用这个低流量的一个模式来去进行一个超脆的一个萃取了 然后看一下他之前的设定 还有没有那个什么 哦哦固件更新 哦他现在就可以通过联网就可以设置了 OK这就是本期的全部内容 如果你需要额 你可以那个啥 我主页有WECHAT啊 你联系我 我会把这个软件呢发给你啊 有不明白的在弹幕评论区留言吧 OK我下次咱们下期视频再见 拜拜算了 我怕有粉丝不知道怎么去校准手柄 就是在开机的时候 这个在出现这个界面的时候 双指触碰到这 然后输入代码7025啊 如果你要更新的话 输的是0360啊 但是如果说你要校准手柄是7025诶 你看就回到刚才咱们更新完这个界面了啊 就是他让你拨到零位对吧 你看这有数值啊 1973303 这是零位了吧 然后你往回回一点点 诶 看这个数字变没变诶 哦变了 那就OK 你可以点到下一步 然后再调到最大 你看最大是1929是吧 你再哎往回回一点点 等它数字变啊 哎变了你就OK了 所以以后这就校准完成了 这样的话你萃取完之后呃啊往这一关它是没有这个萃取关闭延迟的 要不然呃如果说你看嘎蛋 你要没有看到这儿 有的时候你关了之后 它默认你没有关到最小 它会有这个萃取完了一个延迟啊 比较麻烦 所以说你稍弯搬到这了之后 校准完手柄 你往回回一点啊 就没有这个萃取延迟了 看一下哦 我好久没有360X了 没水 等一下啊 锅炉里过下水 好出水了 好好还是比较的 OK啊 然后看看蒸汽哇 好久没用了 管道里得过过 好了OK完美哦 对还有一点就是你更新完之后 很多东西就恢复到之前的设置里了 如果说你说嗯 比如说拨杆的设置 刚才是经典的 然后你可以选到我自己常用的是手动变压模式 它就有这个拨杆就会联动到手动变压的一个模式 哦对对对 再给大家看一下 更新完之后这个手动变速一个流量模式吧 听见声音啊 这就是齿轮泵的声音 会跟那个他自他地底3.0S的震动泵还是有比较大的区别的 你看我不管播到什么 这你看听这声音呜 那齿轮泵确实比震动泵要有质感 流量非常的小哦 看不到没事拿下来看没 流量非常的小 这是更新完一个低流量的模式 可以做出来超脆的啊 好了这次真的没了 拜拜 暂时免费的 不信你天天看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi. The 360X firmware has been updated, and today we're going to update it together. I also want to correct a small mistake from my previous video about calibrating the portafilter. First, regarding the firmware — if you have my WeChat, you can add me and I'll send you the chat history. The chat history includes the firmware update file. This isn't exactly an official release, since we need to test it for bugs before confirming. I've also heard that it can now update automatically. I've been playing with the 366S the past couple of days, so I'm a bit behind on this one. There's a manual inside the machine's interface that tells you how to upgrade — when the screen appears, press with two fingers simultaneously, then enter the code 0360 to access the update page. From there, download the file and tap Update. So this here is that file — go ahead and tap Save. Just tap Save and you're done. Then power it on, and on this screen, tap with two fingers — hold on, wait a second — okay, I wasn't pressing it properly before. Press and hold with two fingers on the screen, then enter the code 0360, same as before. The machine will prompt you and you just type it in: 0360. Then you'll arrive at this screen — you can see a blue icon at the top. Tap it, then enable Wi-Fi. Use your phone to connect to the machine's Wi-Fi network. Search for the network called "360XOTA" and connect to it. Once that screen appears, use your phone's QR code scanner to scan it. If you've already downloaded the app earlier, just tap Install at this point. Okay, I downloaded this one tonight — tap the latest version and it will update automatically. Just wait a moment. You can see on my installation package it shows June 2nd as the build date, which is fairly recent. I remember last time it was — and it's already done. We've reached the point where installation is complete. After installation finishes — oh wow, it automatically launched on its own after installing. Let me turn it off. Look, the screen looks completely different now! See how it's changed? It's not like it was before, right? Since this is my first time doing this too, let's explore it together. Oh, it can connect to a network device! Hmm, I've got the kitchen door closed — I'm not sure if it can find my Wi-Fi. Oh, there are so many networks showing up. That's not mine. With the kitchen door closed, it might not be able to pick up the Wi-Fi signal, because in my place the Wi-Fi signal drops out completely in the bathroom and kitchen as soon as you close the door. That's probably what's happening here, because the network name isn't showing up properly. Let me try entering the password. Yeah, sure enough, it's not displaying properly. The text I set for it should be — actually, wait. The connection just failed, because my home network is dual-band combined into one, and one of the bands is 5GHz. I'm not sure if it's having trouble connecting to that. Let's switch to 2.4GHz and give that a try, because many home appliances can't connect to 5GHz signals — you have to switch to 2.4GHz for them to connect. Let me try again. I'll change it to 2.4 — I've actually renamed it "2.4" so you can see. Let's see if this works. Done. I've split the 5GHz band into two separate networks — before it was dual-band combined, now it's separated into one 2.4GHz network and one 5GHz network. I'm letting it connect to the 2.4GHz one. All good! So the lesson here is: if your Wi-Fi is dual-band combined, don't try to connect on 5GHz — it won't work. You must connect to the 2.4GHz band. After you connect to your Wi-Fi, it will show that an available update has been found — meaning it's already switched to the auto-update version. It asks whether you want to confirm the update — just tap Confirm. Firmware update in progress. Quick tip from my own experience with the TR: don't connect to 5GHz Wi-Fi, it won't work. Use 2.4GHz. I just split my dual-band network into two separate bands to make it work. Connecting to 5GHz or to a dual-band combined network simply won't connect. Alright, the update is almost done. Update complete, now restarting. That took about three to five minutes altogether. Let's check whether the update went through successfully.<br><br>Now, about the portafilter calibration — let me go over this again. If you don't know how to calibrate the portafilter, or if you haven't updated and need to re-calibrate, you can get to the calibration screen by pressing during startup and entering the access code 7025. If you've just completed the update, it will take you there automatically. Now, previously I told everyone to turn the dial all the way to the end — I want to correct that this time. After turning it to the end, back it off just a tiny bit, then tap to confirm. This applies at both ends — when you turn the dial to its maximum position, you'll also feel a click as feedback, and again you should back it off just a tiny bit before confirming. The portafilter calibration is then complete. The reason you need to back it off slightly is because of that click-feedback mechanism. Sometimes if you stop right at the position without getting that click, the machine doesn't register it as fully closed, and after extraction you'll get a delay before it shuts off. So after calibrating, back it off just a touch — that way, when you close it after extraction, there's no shutdown delay.<br><br>If you haven't updated and want to re-calibrate the portafilter, double-tap the touchscreen at the startup screen right here on this spot, then enter the code 7025 to redo the portafilter calibration.<br><br>That's everything for the update. After updating, just like with the 360S, there's now a Flow Priority mode available — you can use this low-flow mode to achieve an ultra-crisp extraction. Let me check whether the previous settings are still there. Oh — firmware update... Oh, now you can configure it through the network connection as well. Okay, that's everything for this video. If you need the app, my WeChat is on my profile page — contact me and I'll send it to you. For anything you're not sure about, leave a comment in the comment section below. Alright, see you in</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

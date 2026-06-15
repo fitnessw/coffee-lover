@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Should You Actually Use the OPV in Your Espresso Machine? Can You Even Use ... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/ZfueKMmQ59g" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">How Should You Actually Use the OPV in Your Espresso Machine? Can You Even Use ...</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial] How Should You Actually Use the OPV in Your Espresso Machine? Can You Even Use ...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子来喽 今天再给大家聊一下OPV啊 因为昨天的话有粉丝问我 就是我刚把这个3038搬出来了 就是呃因为这两天在用这个萨博士 这个E61的机器 他问我的是像这种有外置OPV阀门的机器 我怎么样能够实现 比如说啊尾段降压 我嘚儿我拧响是吧 然后萃取完了之后 我再拧回来啊 他说怎么着能嗯 就是这样能不能操作 比如说把OPV当做一个变压来操作 能不能操作能 但是我告诉他说的是这样操作没有意义 然后呢他又问我 那OPV到底是怎么用的 那咱们就一个问题一个问题回答 先说为什么这么操作没有意义 你尾段降压的意义是什么 你想达到什么样的结果 比如说有的像161 这边可以装这个流量阀门啊 尾段嘟降压 为什么 因为这个尾段降压 就是你可能不想要尾段的苦涩味 又想要保留尾段的这个充沛的萃取的率 所以才会这样 而且这是理论上来说啊 那还有一种是实际什么情况啊 就是哎我研磨度粗了 或者说我这个豆子不新鲜了 或者烘焙度不够很深 我本来想催到30秒 36克 结果20秒的它就喷了 那我可能哎我调一下流量阀门 或者你有一个诶你降个压之类的 这样可以保证你这个中后段萃取的稳定性 但是这是什么前提啊 前提是你的研磨度不正确 你的烘焙度浅 然后或者说你这个粉量少 你豆子不新鲜 也就是你的萃取发生了错误进行的补救 那么如果说你的萃取没有发生错误 那正常来说 比如咱们萃个四五十秒 五六十秒 你萃取到30多克液种 它都不会喷溅 也就是说用不着你去诶黑我尾段去降压 明白吗 所以说只要你这个豆子新鲜啊 然后羊膜度正确 然后包括你什么脆弱穿都正确 他是不需要你尾端降压去弥补你的错误嗯 那另外有的人就会说 那我尾段降压是想要降低萃取率啊 No no no 更犯不上 因为什么这个东西你尾段能不能降压 能降压 但是你想要降低萃取率有个非常直接的关系 就比如说你之前脆的36克 你催到30克 你脆到25克 提前停都比你拧那个是不是要方便 对不对 因为他说了 我怎么能够 他就是尾端降完压之后 我再回来啊 我再拧回来 那OPV他真的不是那么用的 因为之前你像比如3028出的时候 他也有这个流量阀门 OPV阀门有的也也拿它它去变压 我也是不建议为什么 因为咱们比如说萃取 咱们讲究的是什么 第一个稳定啊 第二个好喝 第三个可以被复制 因为你比如说啊 你像你这个拧来拧去 结果发现诶这一杯好喝了 你可能是从你可能会从十最后拧到了三啊 或者拧到四 或者拧到五 拧了90度 拧到80度 我拧到70度 但下一杯你拧不到这了 你拧到50度了 拧到20度了 拧到70度 50度60度了 那可能拧到四 拧到五 拧到六就变了 然后你下一把还得把再把它拧回去 拧到十 拧到12 你累不累 就是因为这个东西它是一个变量 相当于什么呢 比如说咱们举个简单例子 另外一个变量萃取的量 比如这一把你萃到30克 你觉得好喝 那你下一把还应该萃取到30克 对不对 你不能说下一把你萃取到20克 你再下一把萃取到40克 你有变量 你这个好喝就是不可被复制的 不稳定的 这个也是一样 因为他不是说像变压一样 我精准的控制三棒五霸 六霸非常精准 我全程就是这个数 你这个拧来拧去的 他是一个不确定的因素 所以说那OPV到底是怎么用的 第二个问题 你像这个啊 3038它是外置的OPV旋钮 拿手就能拧 然后你像上摩师的呀 还有一些OPV啊 他是这样的啊 就是一个拿改锥拧的 确实对我来说都一样 就是在调节方面可能旋钮更方便 不需要改锥 这个也就调多一个改锥的事 但是OPV是调好了用的 它是一个什么结构啊 就是水从这个泵这进来 比如说啊没有OPV限制的时候 15磅的振动泵 咱们正常萃取下就30秒30克 这个流速下 正常萃取它的压力就应该在12~13 别跟我说什么九八萃取啊 他就应该在12~13 然后呢这上面不是有个螺丝吗 你可以去调节这个螺丝的松紧 它里面有个弹簧就可以调节 这个如果说压力过高 哎我们就把剩余的水卸掉卸走 有的机器呢它是设置了OPV的回水管路 就把这个回的水啊就回到水箱里了 这样比较省水 有的OP v没有设置好回水管路 就回泄到这个接水盘里了 为什么 如果说你粉过细 是一边萃取 一边往接水盆里卸水 非常的浪费水 然后咱们再说OPV是怎么用的啊 比如说你这个机子呃 他都会送这个盲电对吧 你把这个盲垫放上去 它一出水 他是呃一一萃取 是不出液的状态 你把它调到十啊 比如说你想让他萃取达到九 那你就把它调到十高一个半 因为不出液是十 你只要一出液 那肯定是九到9.5最多了 哪怕是追催促炎魔组 他也不会到十 这样的话可以治好你的强迫症 就是你调好固定好就不动了啊 OPV是这么用的 不是让你经常拧着玩的 为什么 因为有的机器啊 因为OPV它是一个螺丝 阀门里面有这个弹簧 有的人呐拧着玩啊 拧到最松拧漏了 它拧漏了能明白吗 漏水了 因为它毕竟是个螺丝 是个阀门 是个弹簧用来泄压的 有管路 有泄水口 你拧漏了就漏到你机器里了 当然有的品牌为了防止你拧漏 他会设置一个安全值 比如说它本身能卸到三 举个例子啊 他就让你卸到六就拧不动了啊 他就给你限制死那个螺纹的深度了 因为他就怕你给它拧漏了 本身好好的机器让你一拧 拧坏了 你不知道怎么玩 瞎玩拧坏了 因为我们要调节萃取参数 有很多的变量 比如说你选豆子是什么呃 比如深红是吧 你浅红 你萃取参数有萃取的一比一一比1.5 一比二 萃取的温度九十九十五一百对吧 萃取的量包括粉碗压力 磨豆机追刀平刀多大的平刀 对不对 你有很多的参数 你调整完那些你的流速正常 萃取不喷溅稳定之后 咱们再考虑 比如说OPV压力的事 然后咱们再说一个大家比较关心的问题啊 也有很多人问我的 就是我用OPV跟不用OPV 对萃取结构有什么影响 正好早上我测了两杯 同样的一个豆子 同样的粉量 同样的研磨度 同样的这个压粉的力度 第一杯呢我就是用的啊九瓣去萃取的 萃取的话在正中间酒吧 然后第二杯呢就把它调大调到13磅 然后第一杯在酒吧的这个地方萃取OPV 控制到酒吧的时候 他的萃取的时间是33秒 出了37克的液重啊 那么好 咱们在此停顿 你们思考一下 如果说我什么都没变 我把压力抬高 那33秒能出来多少 液重是比37克多还是少 答案肯定是要少的 因为你提高了萃取的压力 你的萃取率就上来了 所以说在同样的33秒的 咱们第二把把它控制到了12把 在33秒的时候 他仅仅就出来了十多克 这一把淬到了50多秒才出来了 同样的液重37克的叶重好了 你可以看到咱们这两把什么都没有改变 只改变了这个OPV的最大的上限的萃取压力 叶重我们保持一致 因为叶重的话是比较能够 非常直接的影响到萃取率萃取结果的一个东西 所以咱们把叶重保持一致 那时间就可以看到了 在九瓣的时候 咱们33秒出了37个 然后咱们在12~13bar的时候 咱们是50多秒出了37克 然后这两杯的粉量都是19.2 然后我们把它都稀释成300克的美式 来测量一下它的浓度 第一杯酒bar的话 它的浓度在1.09 萃取率是17% 第二杯它的浓度是1.23 萃取率是19%点多 哎看到没 OPV是这么用的 就是我们调好了固定好OPV之后去使用的 而不是让你在固萃取的过程中就已经变压了 为什么 因为刚才看到了 咱们第二把萃取了50多秒 出了37克的液种 一点都没有喷溅 前提是什么 比如说你豆子足够新鲜 你的萃取参数 研磨度粉量都正确的情况下 就不需要你去 比如说哎我在萃取的实施过程中 我去修正我的萃取的错误 那么萃取结果大家可以看到 低压的话萃取不足啊 全程震动泵控制在九八 咱们基本上催到了37克的液重啊 当然啊咱们用的是19.2的粉 理论上来说 咱们应该萃到38.4才是一比二的萃取 达到一比二萃取才能让他正常的 比如说迈进到金杯的范围 也就是说 如果说咱们退到就是37克的一个液种 那这一杯酒八二的他就是萃取不足的 那么这个十二八到13霸的 就是一个正常萃取的 因为19点几的萃取率嘛 正好落到了金边范围18到22% 所以说这就是为什么之前我有一期视频说 OPV固定死的 OPV对于家庭用户来说是一个双刃剑 现在你明白了吗 就是如果说我这个机子出厂哎 校准好了 就是酒吧那么好 那咱们在正常萃取的时候啊 就比如说30秒30克 入30秒36克 它有可能萃取不足 这就是双刃剑的缺点 优点是什么呢 哎他这个萃取压力小了 那我们中后段如果说对于新手来说 为什么萃取容错率高啊 如果说你这个比如说研磨度不正确啊 那豆子不新鲜啊 粉量也不好啊 他不太容易喷溅啊 萃取的容错率较高 但还是那句话 如果说你所有参数都正确 豆子也足够新鲜的情况下 那你可以看到咱们13把萃取全程高压 萃取出来的液重37克 全程都没有分界 那么就会回到之前我说的那个问题 为什么这个九瓣这个振动泵固定好的 OPV是一个双刃剑 因为我们想要更高的萃取率的时候就达不到了 就比如30秒36克 他可能萃取不足 那我们就只能退到40克 45克啊 就多萃点才能把萃取率上限拉到 但是像这种外置可以调节的OPV 甭管是这种的一字改锥的还是旋钮的这种的 都可以达到我们想要的结果 比如说九瓣我们萃取率低点 或者调到13瓣 我们萃取率高点 这样的话对我们的萃取的结果是可控的啊 所以说我个人觉得OPV是这么用的 就是你设定好 比如说你上上盲网 你调好萃取压力 调好了之后 剩下的就别动了啊 这个OPV不是让你拿来当变压玩的啊 它是固定死了之后 你再去调整你的萃取参数啊 这个就这么用的 OK啊 这就是本期关于OPV它到底应该怎么用啊 有粉丝问了 咱们回答一下 下期咱们说一个更有意思的 就是那么同样的一个豆子 为什么有的人说好喝 有的人说不好喝 或者说有的人这个在咖啡馆喔呦 喝到一杯非常惊艳</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi, welcome back. Today let's talk about the OPV again, because yesterday a follower asked me about it — I just brought out the 3038 here, since I've been using the Saboist E61 machine these past couple of days. Their question was: for a machine with an external OPV valve like this one, how could you use it to do something like, say, a late-shot pressure drop — you know, twisting it down during the shot and then twisting it back up when the extraction is done. They asked whether you can actually operate the OPV that way, essentially using it as a variable pressure control mid-shot. Technically, yes you can — but I told them it's pointless. Then they asked me, well, how is the OPV actually supposed to be used? So let's answer these one at a time.<br><br>First, why is that approach pointless? Ask yourself: what's the purpose of a late-shot pressure drop? What result are you trying to achieve? For example, some machines like the 161 can be fitted with a flow control valve, and you'd use that to ramp down the pressure toward the end of the shot. Why? Because you might want to avoid the bitterness and astringency that can come in the tail end of the shot, while still preserving a full extraction yield from that final phase. That's the theory, at least.<br><br>Now, what's the practical situation where this actually comes up? It's when your grind is too coarse, your beans aren't fresh, the roast isn't dark enough, and you were aiming for a 30-second, 36-gram shot but it blows through in 20 seconds and starts gushing. In that case, you might dial in a flow control valve or drop the pressure to stabilize the extraction through the middle and later stages of the shot. But what's the underlying condition here? The condition is that your grind is off, your roast is too light, your dose is too low, or your beans are stale. In other words, something went wrong with your extraction, and you're compensating for that mistake.<br><br>If your extraction isn't going wrong in the first place, then under normal circumstances — say you're pulling a 40, 50, even 60-second shot and yielding 30-plus grams — it's not going to gush. Which means you don't need to drop the pressure at the end to patch anything up. So as long as your beans are fresh, your grind size is correct, and everything else — including your tamp — is dialed in properly, you simply don't need a late-shot pressure drop to cover for mistakes.<br><br>Now, some people will say, "But I want to drop the pressure at the end to reduce extraction yield." No, no, no — that makes even less sense. If you want to reduce your yield — say you were pulling 36 grams and you want to cut it to 30 or even 25 — just stopping the shot early is far more straightforward than twisting a knob, right?<br><br>Because remember what this person said: they wanted to drop the pressure at the end and then twist it back up again afterward. That's just not how the OPV works. When the 3028 came out, it also had a flow control valve, and some people were using the OPV the same way to vary pressure mid-shot. I didn't recommend it then either. Here's why.<br><br>When it comes to pulling espresso shots, what are we after? First, consistency. Second, great taste. Third, repeatability. If you're twisting the OPV back and forth and you find that one shot tastes great, maybe you twisted it from fully open all the way down — to position three, or four, or five — maybe you turned it 90 degrees, or 80 degrees, or 70 degrees. But on the next shot, you can't replicate that exactly. You end up at 50 degrees, or 20 degrees, or 60 degrees. Position four becomes five becomes six, and the shot changes. Then you have to twist everything back again. Isn't that exhausting?<br><br>The point is that this introduces an uncontrolled variable. Think of it this way, using another extraction variable as an analogy: let's say yield. If you pull 30 grams this shot and it tastes amazing, you should pull 30 grams next time too, right? You wouldn't pull 20 grams next shot and 40 grams the shot after that. If you're introducing variables like that, then that great-tasting shot is unrepeatable and inconsistent. The OPV is exactly the same issue — it's not like a proper pressure profiling system where you're precisely controlling 3 bar, 5 bar, 6 bar with accuracy throughout the entire shot. Twisting the OPV around like that just introduces uncertainty. So that's why.<br><br>Alright, so how is the OPV actually supposed to be used? That's the second question. Take this machine — the 3038 has an external OPV knob you can turn by hand. On some other machines, like certain Ulka-based ones, the OPV requires a flathead screwdriver to adjust. For me personally, both are functionally the same — the knob is just more convenient since you don't need a screwdriver. But really, adjusting an OPV is just a matter of having a screwdriver handy. The key point is: the OPV is something you set once and leave alone.<br><br>Here's how it works structurally: water comes in from the pump. Without any OPV limiting things, a 15-bar vibratory pump under normal extraction conditions — say a 30-second, 30-gram pull — will naturally run at around 12 to 13 bar. Don't talk to me about "nine-bar extraction" here; under those flow conditions, the actual pressure is 12 to 13 bar. There's a screw on top, and you can adjust how tight or loose it is — inside there's a spring, and that controls the relief pressure. If the pressure goes too high, the excess water gets bled off. Some machines have a return line for the OPV that routes this water back into the reservoir, which is more economical. Others don't have a proper return line, so the water just drains into the drip tray — which means if your grind is too fine, you're simultaneously extracting and dumping water into the drip tray, which is quite wasteful.<br><br>So, how do you actually set the OPV? Every machine usually comes with a blind basket, right? You put the blind basket in, and when water flows,</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

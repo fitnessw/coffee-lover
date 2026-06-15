@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello everyone, I'm Xiangzi. I've been using this Barsetto machine for about a week now — been pretty lazy about making  | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/rVFU_sgxInk" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hello everyone, I'm Xiangzi. I've been using this Barsetto machine for about a week now — been pretty lazy about making </div>
+  <div class="video-title-zh zh-only">百勝圖全自動咖啡機怎麼選以及4款機型的購買建議 百胜图全自动咖啡机怎么选以及4款机型的购买建议</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子来喽 白上头这个权重啊 我已经用了一周了 也比较懒 然后有几个粉丝问了我几个问题 就是他们现在这几款全自动怎么选 大概已经有了四款机型啊 咱们先说这个 上一个视频我发现没有说的一个问题 就是它跟之前的机器还有什么区别 就这它多了一个WIFI 它可以连接小程序 就他不是app 而是小程序 小程序的话也是可以连接这个咖啡机的 就省得你下一个app了啊 占用这个内存 也就是说你上面的所有东西 你比如说你这个时间 咖啡机的温度的高低都可以通过app控制 你看你一点这诶 它自动就给你跳到设置这来了 可以包括你做咖啡啊 也是可以通过这个机器来做的 包括开关机啊 是否远程开关机都是可以通过app来操作的 因为那个啥就是关机的话 它会自动清洁 然后是否远程开机啊 开机的话也是可以通过app来控制的啊 不小程序啊 然后开机的话他也会清洗 咱们就不让他清洗了 也可以取消帮他清洗 然后咱们说一下这几个机型的区别啊 他们最便宜的那个机型 最便宜的一个机型啊 我现在看页面价格是2500多啊 当然百胜图全系列跟客服报 我名字都有粉丝加啊 国补消费券 这三个都是可以叠加享受的 然后最便宜的机型LX一LX1a light 这个机型呃 现在页面价格两 咱们就按页面价格念啊 2500 然后他是这块有一个蒸汽棒的手动挡奶泡版本 咱们有详细测评 你可以看一下 就相对于呃标准版 它的功能少了 然后可调的参数少了 然后上面页面上这些哎和选项也变少了 算是一个性价比最高的一个产品 然后嗯LX1A 然后就正常的这个版本标准版的手动打奶泡的 它是冷热双萃 它就有了这个冷萃的功能 现在页面价格2900 贵了400多块钱吧 然后就是有了冷萃功能 然后页面价格额页面价格涨了400块钱 这上面所有东西除了冷萃 上面可操作的东西会更多 然后是第一个手动打奶泡的版本啊 手动的 然后另外一台就是LX1啊 就没有A了 现在页面价格我看了一下是3100多哎 就又贵了200块钱哎 就是这个了 就有了这个奶泡壶了 就是自动打奶泡版本了 这个奶泡壶当然机器啊也是冷热双萃奶泡壶 可以清洁模式 然后热的 然后冷奶泡啊都是可以去进行切换 它就变成真正意义上传统的全自动 可以一键做热奶咖 它相对于手动拿奶泡 带个蒸汽棒那个版本来说 就是不需要你去手动打奶泡了 它是自动打奶泡的 然后就是今天咱们手上这个版本啊 LX1S啊 它就是这个带流沙功能的 看了下页面价格 它跟普通的就是不带流沙功能 这个流沙棒的基本上差不多 价格差不了多少 他多了个什么呢 多了个流沙棒 然后多了个杯子 多了几个那个冰格 多了app的联动啊 这是一个新款的全自动 记得刚上的时候还送制冰机啊 当时就是仅限前几名 我不知道在618的时候 他还会不会有 如果说你看全自动 比如说你在纠结 是标准的不带流沙功能的和带流沙功能的 如果说带5月中旬的这个叫什么 618 他前100名如果送制冰机的话 你就可以买这个啊 基本上它的功能差不了多少钱 100多块100左右吧 但多了一些赠品 包括前100名的抢购 那个不确定啊 但是这就是那个抢购自明机 那个得看活动页面价格 现在我也不知道 好了啊 咱们把手机架起来 简单说一下这四款机型呃 怎么选 一个一个说 首先最便宜的入门的蒸汽棒版本的light机型呃 性价比最高2000多块钱吧 如果你叠加完国补消费券 可能会更便宜啊 还有粉丝价呃 他就适合什么 就是2000出头 你能买到一台出品质量13克冲爆器 交互也比较舒服 然后所有东西都有啊 只是能调到参数更少 然后这个渣料盒包 这个渣料盒也是这个不是我个人认为啊 百胜图比较好的设计 就是比如说干湿分离 但前提是你的研磨度得正确啊 不正确 这个里面也会有水 你可以看下他这个萃取的状态 出品质量也是不错的 然后另外一个就是冲泡器一键快拆 就是这这个之前视频都说过 就这这个地方就是你一捏就下来了 然后你就冲冲完了之后 你往里一摁就回去了啊 这个我认为在家用全自动里面拆卸清洁 最方便的 没有之一啊 当然是仅下我手里用过的 而且它的交互非常的好 就比如咱们之前看到的 如果说因为我我有两台全自动 一台给了我妈 还给了老丈人呃 给了我妈那个她有的时候还让我教教她怎么用 但是这个我觉得就不用 因为这个的话 你看你一摁就萃取了 然后包括你比如说你做完之后 你需要倒闸盒 它会提示你 包括如果你用这个 它会提示你啊把它转到哪儿 转到C 转到L转到H它会提示你就是百胜座的交互 我觉得非常的舒服 特别像智能手机 比如说你这个app连接之类的 包括这个上面的线交互 包括设置上面这个系统非常的舒服 因为有的选传统那个特别像 特别像老年机或者诺基亚那种系统 所以百诶把我这个撞歪了 所以百胜图的优点啊 我个人认为就是在13个冲泡器里出品 质量算是好的 然后拆卸清洁交互都比较舒服的 然后入门版已经有了所有的功能 如果说你你需要冷萃是吧 然后你还需要各式各样的 我比如调参数 我调温度啊 乱七八糟的 我需要更高的适用不同的豆子啊 那你可以买这个蒸汽棒的版本 然后有人会问我 蒸汽棒那个版本哎 跟这个奶泡壶这两个怎么选好 我说一下我个人的使用体验啊 这个我之前分享过 就如果说你不太喜欢清洁的 就是因为什么蒸汽棒这个版本啊 它是你打热奶泡的时候 用蒸汽棒打 打完之后擦一下就行了 就跟半自动一样 虽然说需要你擦 但是清洁比较简单 呃懂我意思吧 就是诶等一下我这个又歪了 就是呃诶就是如果说你用这个奶泡壶的话 你去做 虽然说你做起来比较简单 做热奶咖啊 我说热奶咖冷奶咖都一样 你萃完浓缩自己往里加奶就行了 你做热奶咖的话 你得把这个把这个弧插进去吧对吧 然后你做完了之后 你这壶你得清洁吧 所以说这两个手动打奶泡跟自动打奶泡 首先看你对热奶咖的需求量怎么样 如果说你对热奶咖需求量多 那这两个就会有区别 比如说你哭不哭 这个你奶块壶放到这不动里面放好奶 比如说一家三口是吧 来三杯热奶咖 那一键出嘟嘟嘟嘟嘟 这个壶里的方便高效 简单快速 但如果说你就一个人喝 喝一杯 你这里面放了奶之后 你得把它拔掉对吧 然后把它切换到这个呃clean啊 这C这个模式 然后再进行一个冲洗 冲洗完了之后 等你把这个放冰箱里 把这个在管路再清了 然后还得把这清了 这个里面也轻了 拔下来 所以它可能会在清洁方面啊 做完之后的奶露 清洁方面会比单独蒸汽棒呢稍微复杂一点儿 别做呃 冰美式啊什么呃 冰拿铁方面不做热的 那这两个手动拿奶泡的跟自动拿奶泡壶的 基本上没区别 只有说你在这个做热的方面就会有区别了 看你去如何权衡 是因为一个蒸汽棒打完奶泡 擦蒸汽棒啊 另外一个是刷这个管路 这个还需要冷嗯 牛奶的话里面有牛奶还需要冷藏一下 然后需要调节这个奶泡的温度 咱们之前做过测试啊 你感兴趣可以看一下它这个调节这个呃 这个口的这个开合大小 也就是会影响到奶泡出的流速 会影响到奶泡的厚度 奶温啊 以及奶泡状态啊 甚至还能拉花 感兴趣你可以看一下 这这个壶也是设计的不错的啊 所以说就是手动打奶泡跟自动奶泡怎么选 你根据自己的使用场景去权衡 然后另外一个就是顶配的新款 有个流沙功能的 我觉得比之前那个会好一些 因为最起码有了app交互 然后有了这些这个赠品 我看了页面价格基本上没差啊 嗯OK这就是百胜图 这个全弄了几个机型怎么选 还有什么不明白的 在私信评论区留言吧 喜欢我的视频 忘了点赞关注三连拜拜 暂时免费的 不信你天天看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi. I've been using this Barsetto machine for about a week now — been pretty lazy about making a video, but a few of my followers have been asking me questions about how to choose between these fully automatic models. There are roughly four models available, so let's go through them. But first, let me cover something I forgot to mention in my last video — what's new about this machine compared to the previous one. The main addition is Wi-Fi connectivity. It can connect to a mini program — not a standalone app, but a WeChat mini program — so you don't have to download a separate app and take up storage space. Through this mini program, you can control everything on the machine: the schedule, the temperature, and so on. As you can see, when you tap it, it automatically jumps to the settings. You can even brew coffee through it, including powering the machine on and off remotely. When you shut it down, the machine runs an automatic cleaning cycle. You can also power it on remotely through the mini program. When it powers on, it will also run a rinse cycle — though you can cancel that if you prefer.<br><br>Now let's talk about the differences between the models. The cheapest model — I'm currently seeing it listed at around 2,500 yuan. Of course, across the entire Barsetto lineup, if you mention my name to customer service, there are fan discounts, government subsidies, and consumer vouchers — all of which can be stacked. So, the cheapest model is the LX1A Light. The current listed price is — I'll just go by the listed prices here — 2,500 yuan. This version comes with a steam wand for manual milk frothing. We have a detailed review of it, so feel free to check that out. Compared to the standard version, it has fewer features and fewer adjustable parameters, and there are fewer options on the interface. It's essentially the best value-for-money option in the lineup.<br><br>Next up is the LX1A — the standard version with manual milk frothing. This one features dual hot and cold extraction, meaning it has a cold brew function. The current listed price is 2,900 yuan — about 400 yuan more. So for that extra 400 yuan, you get the cold brew functionality, and there are more adjustable settings across the board. This is still a manual milk frothing version.<br><br>Then there's the LX1 — without the "A." I checked, and the listed price is just over 3,100 yuan — another 200 yuan more. This is the one that comes with the milk carafe, making it the automatic milk frothing version. The milk carafe supports a cleaning mode, and you can switch between hot and cold milk froth. This makes it a true fully automatic machine in the traditional sense — capable of making milk-based coffee with a single button press. Compared to the steam wand version, you don't need to manually froth the milk; it does it for you automatically.<br><br>And then there's the model I have in my hands today — the LX1S. This is the one with the marble swirl (liusha) feature. Looking at the listed price, it's actually pretty close to the standard version without the liusha function — there's not much of a price difference. What you get extra is the liusha wand, an extra cup, a few ice cube trays, and app integration. This is a newly released model. I remember when it first launched, it came with a free ice maker — but that was only for the first few buyers. I'm not sure whether that promotion will return for the 618 shopping festival. If you're torn between the standard version and the liusha version, and if they're offering the ice maker for the first 100 buyers during the pre-618 period in mid-May, then the liusha version is worth going for. The functionality is essentially the same, with only about a 100-yuan difference, but you get extra freebies — including that first-100-buyers deal. That said, it's not guaranteed, so check the promotional page for current pricing. I honestly don't know right now.<br><br>Alright, let me prop up my phone and briefly go over how to choose between these four models, one by one.<br><br>First, the entry-level Light model with the steam wand — the best value for money at just over 2,000 yuan. After stacking the government subsidies, consumer vouchers, and fan discounts, it could be even cheaper. Who is this model for? For just over 2,000 yuan, you get a machine with a 13g brew unit that produces great quality coffee, a comfortable and intuitive interface, and all the core features — just with fewer adjustable parameters.<br><br>The coffee grounds container is also — and this is my personal opinion — one of Barsetto's better design choices. It features a dry/wet separation system. As long as your grind setting is correct, the grounds stay dry inside. You can tell from the extraction that the output quality is solid.<br><br>Another highlight is the one-touch quick-release brew unit — I've mentioned this in previous videos. You just pinch it and it comes right out. After cleaning, you press it back in and it locks into place. In my experience, this is the easiest brew unit to remove and clean of any home fully automatic machine I've used — bar none. And the interface is genuinely excellent.<br><br>I have two fully automatic machines. I gave one to my mom and one to my father-in-law. My mom sometimes still asks me to show her how to use her machine. But with this one, I don't think that would be an issue — you just press a button and it starts extracting. And when things need attention, the machine guides you — like telling you to empty the grounds container, or prompting you to turn the dial to C, L, or H. Barsetto's interface is really polished — it reminds me of a modern smartphone. The app integration, the on-screen interactions, the settings menu — the whole system feels very well thought out. Some other machines feel like you're using an old-school feature phone or a Nokia. Sorry — I just knocked the camera. Anyway, in my view, Barsetto's strengths are: solid extraction quality from a 13g brew unit, easy disassembly and cleaning, and an intuitive interface. Even the entry-level model comes fully featured.<br><br>If you need cold brew, want to fine-tune lots of parameters like temperature, and need more flexibility for different types of beans, then go for the steam wand version.<br><br>Now, some of you might ask: how do I choose between the steam wand version and the milk carafe version? Let me share my personal experience. If you're not a fan of cleaning</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

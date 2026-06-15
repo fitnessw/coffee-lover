@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The new 63mm conical burr electric coffee grinder from Curly King Moka is h... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/P6u-1VXp3jM" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">The new 63mm conical burr electric coffee grinder from Curly King Moka is h...</div>
+  <div class="video-title-zh zh-only">[Coffee Making Video] The new 63mm conical burr electric coffee grinder from Curly King Moka is h...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Grinders / 磨豆机</span> <span class="tag">Accessories / 配件</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿hello 大家好 我是橙子来了 这前两天那个都做 也是做过预告的啊 魔加飓风的63追刀啊 今天拿了之后做了两杯了 然后哎能看到吗 里面是一个锥刀的啊 一会给大家拆开看一下里面的结构 然后跟魔家飓风4.0的64 平刀的上半部分是一样的 就是这个上面 因为魔加飓风4.0多了个什么功能呢 就是调节研磨度 然后根据我我的第一版的魔家飓风 这个地方是没有这红点的 这个红点是干嘛贴上去的啊 这贴纸因为上面是调研磨度的对吧 人家上面写着呢啊 这调节研磨度只调节上半部分就行了 下半部分为一零位校准使用 因为有的时候你可能比如说呃你的魔意式啊 比如说啊举个例子是在十 然后你换了一个 比如说你看我现在这个PCL这个粉碗 高流速的粉碗是吧 你这个换了高流速的粉碗之后 发现诶我们可能会需要用到五 然后如果说呢你这次咱又不用这个深红豆了 你要用这个手冲豆或者中烘 或者SOOE红贝豆浅了 你可能用到零 那他这个时候发现诶你不能磨得足够细了 然后所以才需要进行零位校准啊 还是那句话 如果说你在磨到零之前能够满足意识 阎魔就是能够满足你正常的流速 就不需要去校准定位 然后因为有的人会误操作嘛 这底下是调这个什么的 我给你拧一下 一个手不太好 你看哎哎这就是误操作了 比如说有时候我调一下坡度 我拧的靠下了 他这个灵位就变了 所以说他们这个现在这个版本啊 就是出了之后还是4.0能调验mod 这个版本能校准零位的 他怕你挪走了之后呀 我零位是多少 我不记得了 所以哎我在上面给你贴个红顶 你要是不小心误拧了 你再把这个底下这个圈一个手不方便啊 就是哎我再拧回来 你再冲值了 哎这就是最初始的灵位 这是第一点啊 因为你像之前六磨牙飓风是64的平刀对吧 有的人会哎我买都买了 我要换换刀盘 因为你换刀盘 你就必须要重新找零位 因为每个刀盘的零位是不一样的 只有这两种可能性需要找定位 第一个就是你换刀盘了 第二个你磨到零了 不能满足你的意识 研磨才需要重新找零位 其他的不需要动啊 你调一下坡度 你就正常调上面就行 如果说你误操作了 再把这两个红点上面贴的红点 跟机器本身的红点对齐就可以了 然后第二个就咱们说说这个机器啊 这个63的锥刀 然后这是接粉杯版本的 它有两个版本 一个是比如说你单次研磨 用的是这个接粉杯版本的这个小豆仓的 这是一个硅胶的气吹 然后上面这个盖这个这个气吹啊 我给好评 为什么 首先第一个盖儿可以轻松拿下来 有的那个盖儿一拿嘟就连下巴一起拿下来了 他这个气锤很紧 你看到没有 这样拽都没掉 但是盖很松 好评 这个之前我很多别的磨豆机我都提出了 让他们改进 但他们改的比较慢 就是这个盖儿和它一定要有有框量 不至于你拿盖儿的时候把它掀起来 这是第一点 第二点 这个口比较大 你可以看这是58的 你看到没有 它口比较大 也就是咱们这样倒豆子的时候不会扣好评 这都小细节 然后另外一个啊 这接粉杯你如看根据你自己的手柄选择 比如说你58的手柄 你就选58的接粉杯 然后旁边这个看到没有 这个是51的接粉杯啊 你可以根据你自己咖啡机去选择 51的还是58的接粉杯呃 另外一点啊 电机的功率啊也是不一样的 64平刀的那款呢 电机的功率是260瓦 这个是180瓦 因为平刀和最高的功率是不一样的 听声音 毕竟咱们要卷千元以内对吧 那他咱肯定就用的不是无刷的这个直流电机了 然后研磨效率的话 我基本上你像我用的这个PCL这个粉碗 因为我刚收到这个粉碗 早上我做了一杯 基本上研磨度会在42啊 基本上是在42 如果说你用呃普通的粉碗 它可能会更调到更粗 调到45以后了吧 所以说这个默认的这个刀盘的零位 就有很大的富余量 就基本上不会你用到去 你重新去校准零位了 他这个还是比较的宽泛的啊 因为你用这个粉碗 你看这么多孔的这个粉碗是吧 你看照一下 还有这么多孔的这个粉碗 咱都能用到42左右的研磨度 那你换个正常的粉碗 比如说原厂粉碗或者MS粉碗 那可能会需要45以后了 所以说这个富余量还是很多的啊 然后咱把手机架起来哦 对研磨的时候再说一下 因为他现在默认的是什么呀 就是小豆仓版本的 就是那种气追斗仓的单次研磨 豆仓的默认是跟这个接粉杯是一套的 如果说你想用手柄接粉 就是涂上这种的手柄支架些粉的 它默认是跟大豆仓匹配的 那如果说你就是想用手柄接粉 比如像我一样 你就再买配件就行了 那玩意儿不贵啊 后买16块钱包邮也很便宜 然后这个是一个浅红豆 咱们先看一下浅红豆 第一个是否能磨得动啊 第二个磨18克粉的研磨效率和残粉情况 这个浅红豆不是那种 就是传统意义上那种半生不熟的豆子啊 就是不是那种极浅的 这是我手里目前最浅的豆子了 好的啊 咱们称了18克 看一下他的研磨效率和残粉情况 还有磨浅烘豆会不会卡痘 还有一个细节啊 就是我倒痘的时候才发现 就是到动的时候 你看一眼 你别淡到这个喝这 因为你看这喝这它没下去 看到没有 这个这个应该起锤稍微改进一下 把这个最后外边这一层啊做的往里收收 这样就不会淡出豆子了啊 因为我早上也是早上我做那杯 基本上我放进去之后发现诶 怎么差这个0.2克 怎么差0.1克 我这个强迫症啊 我还能接受 差0.2克 我强迫症接受不了了 后来我一看哦 就就弹到这个旁边了 就是你放的时候 你看着点别弹住它旁边了 弹住旁边下下不去好了 咱们开模 首先啊他研磨是不卡豆的 就这个电机的功率没毛病啊 正常磨没毛病 然后看一下多少秒磨完 呃基本上还剩两三秒的时候呃 就磨完了 大概的研磨效率会在20秒左右吧 磨18克粉诶 刚才我女儿过来了 她刚才大概也就是20秒吧 能够磨完18克左右的粉 然后刚才没拍 咱们拍一下 然后看一下落粉状态还是可以的吧 看见他们情况18啊 进18出18哎 还多了一点啊 不重要 因为早上还做了一杯好的 然后咱们磨完浅红之后再抹点深红的啊 这种出油的 咱拿这个手柄接压粉 看一下他的手柄接粉的 等离子的放电效果怎么样 因为官方说了 他们稍微的改了一下等离子 我看了一下啊 就是我拿手也摸了一下 还把我扎破了 就是改到什么了 就是他把那个以前的等离子电池 比如说凸出来的长一点 拿这个针啊 就比如说以前那个电针凸出来这么些诶 诶对不上焦是吧 就突出来这么些 他可能因为电池还是在上面嘛 落粉就会经过电池 时间长了就会糊住 糊住之后就会影响到放电效果 这次他们把电源改短了 就伸出来那么一丢丢啊 伸出来一点点电针就在上面 如果说啊 我说如果说你用用的时候 发现这杯子周围开始积粉了 要飞粉了 就非常简单 首先第一个这都是磁吸的啊 金属的好 机身是塑料的 但是这个玩意是金属的 然后你可以把这个拿这个拿个刷子进去 咕噜咕噜咕噜刷两下 把电针周围的粉清掉就行了 有的人说哎这刚买的时候挺好 用了时就飞粉了 电针被粉糊住了啊 因为他现在改短了 改短了之后就糊粉的概率就变低了 举个例子 比如说以前我做20杯糊住了 我都得刷一下 现在可能做50杯糊住了 我刷一下 就这点事啊 好咱们看一下手柄接粉 我就用这个没用手柄支架看一下它的落粉效果 哎嗨光唠了没放豆 你这受得了吗 好拿下来 这个距离啊得有个四指的量吧 距离出跟嘴 这就是全程咱都没有动 也没有拍 就是放到这个支架上了 就是这个手柄的这个这个接粉杯的一个支架 还不是手柄支架上面你可以看到这个落粉状态 出粉状态诶 还可以吧 好了 最后咱们简单做个总结 魔教飓风什么时候出的 前年吧出的1.0 咱们就拿到了 当时那个机子卖的更便宜啊 卖多少钱咱就不说了啊 所以当时算是什么呀 我觉得啊千元以内性价比之王 因为当时五六百块钱 你只能买到非常入门的那种小锥刀 只能说是能用 但谈不上好用 但你加个100多块钱就能买到64平刀 就可以称之为是好用的磨豆机了啊 所以说当年真的是性价比非常高 非常卷 现在他出了这个63的追刀诶 没给大家拆是吧 哦出了这个63的这个锥刀之后啊 他现在应该预计啊会比平刀稍微贵一点点 但是哦官网品牌方说了也是千元以内的 如果说你叠加完粉丝价和活动价 应该也是八八百多档位的这么一个产品吧 我觉得性价比还是挺高的 好咱们拍拍 然后给大家猜一下 然后看一下是几圈 先断电啊 调一下温度 你看还是比较轻松的啊 看到没有 然后哎一圈了吧 两圈看红点就行 三圈哎三圈多一点点就下来了 就这个这牙子你看没多少啊 就三圈三圈半的牙子啊 这是那个轴承 方便你调研磨度的一个轴承 然后这个就是里面的63的一个追刀哎 123走 看一下里面 哦还是挺干净的吧 这周围你看咱们已经用了 我这我今天测试啊 测试了很多把 包括咱们刚才做测试啊 用了播的还是挺干净的啊 拆卸也比较方便吧 三圈半就下来了 然后我还测试了一下他的首充啊 有的人有的人买它的话 它会问问我首充怎么样 首充的话 他的这个杯测的研磨度会在85~90左右 杯测的过筛率会在70%到75% 在这个杯测研磨度下 然后它的极细粉我又用那个筛粉杯筛的 它极细粉大概会在10克粉 它的极细粉会在1.2克左右 所以说这个63的追刀啊 还是一个偏意式的啊 一个追刀 如果说你你拿它 你还是磨一试 如果说你真的有强迫症啊 或者偶尔有手中需求 你说磨磨手冲能不能行 也没毛病啊 啊 Ok 这就是这个魔家飓风的63追刀的一个测评 分享了 当然有不明白的也可以在弹幕评论区留言 跟我一起交流 喜欢我的视频 别忘了点赞关注三连好 当然你需要机器的话 跟客服报个名字诶 九五折 咱们下期视频再见 拜拜走路赞是免费的 不信你点点看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey hello, everyone! I'm Orangey, back again. So over the past couple of days I've been teasing this one — the Curly King Moka Hurricane 63mm conical burr grinder. I got it today, already pulled two shots with it, and as you can see, there's a conical burr set inside. I'll take it apart in a bit to show you the internal structure. The upper half is actually the same as the Moka Hurricane 4.0's 64mm flat burr version — just this top section here.<br><br>So what extra feature does the Moka Hurricane 4.0 have? It has grind adjustment. Now, on my first-generation Moka Hurricane, this area didn't have a red dot. So what's the red dot sticker there for? Well, the top section is for grind adjustment, right? And it actually says on there: grind adjustment should only be done using the upper half. The lower half is reserved for zero-point calibration.<br><br>Here's why: sometimes, say you're pulling espresso and your grind setting is at 10, and then you swap to a different basket — like this PCL basket I have here, a high-flow basket, right? After switching to the high-flow basket, you might find you need to go down to 5. And then if you're done using that dark roast and you switch to a pour-over bean, a medium roast, or a super light roast like an SL28 natural, you might need to go all the way to 0. At that point, you might find you can't grind fine enough anymore — that's when you need to perform a zero-point calibration.<br><br>That said, same thing I always say: if you can already achieve the right espresso flow rate before hitting zero, there's no need to recalibrate.<br><br>Now, some people accidentally mess with the lower ring. Let me show you — one hand makes this awkward — but see, this is what an accidental adjustment looks like. Sometimes when I'm adjusting the grind, I twist too low and accidentally shift the zero point. So the current version of the 4.0 — the one with grind adjustment and zero-point calibration — they were worried that if you accidentally nudged it, you'd forget where your zero point was. So they added a red dot sticker up top. If you accidentally twist the lower ring, just line the two red dots back up — the sticker and the one on the machine body — and you're back to the original zero position.<br><br>That's the first thing to note.<br><br>Now, some of you with the older 64mm flat burr Hurricane might be thinking, "I've already bought it, I want to swap the burr set." If you do swap burrs, you absolutely have to find the new zero point, because every burr set has a different zero position. There are only two scenarios where you'd need to recalibrate: one, you've swapped your burrs; two, you've ground all the way to zero and still can't get fine enough for espresso. Those are the only two reasons to recalibrate. Otherwise, don't touch it. For regular grind adjustments, just use the upper section. And if you accidentally misalign it, just line up those two red dots again.<br><br>Alright, now let's talk about the machine itself — the 63mm conical burr model. This is the dosing cup version. It actually comes in two versions: one is this single-dose version with the small bean hopper and dosing cup, which also comes with this silicone bellows blower.<br><br>And I want to give a shoutout to the design of this blower. Why? First off, the lid comes off super easily. You know how some blowers — you pull the cap off and the whole bellows comes with it? On this one, the bellows itself is really tight — look, you can tug on it and it won't come off — but the cap is nice and loose. Big thumbs up. I've actually raised this issue with a lot of other grinder brands before and asked them to improve it, but they've been slow to make changes. The cap and body really need enough tolerance so that pulling the cap doesn't lift the whole bellows. That's point one.<br><br>Point two: the opening is quite wide — you can see this is a 58mm version — and because it's wide, when you pour your beans in, they won't scatter everywhere. Thumbs up, those are the little details that matter.<br><br>Also, for the dosing cup — choose based on your own portafilter. If you have a 58mm portafilter, go with the 58mm dosing cup. And over here, see this? This is the 51mm dosing cup. You can choose between 51mm and 58mm depending on your espresso machine.<br><br>One more thing: the motor wattage is different from the flat burr version. The 64mm flat burr model has a 260-watt motor, while this one is 180 watts. Flat burrs and conical burrs have different peak power requirements. And honestly, since we're competing in the under-1000 yuan price bracket, they're obviously not going to use a brushless DC motor here.<br><br>As for grinding efficiency — based on my use with this PCL basket (which I just received this morning and already pulled a shot with), the grind setting sits around 42. If you're using a standard basket, you'd probably need to go a bit coarser, maybe 45 or above. So the default zero position has a really generous amount of headroom — you almost certainly won't need to recalibrate in normal use. It's quite forgiving.<br><br>Think about it: even with this super high-flow basket with all these holes, we're still only at around 42. Switch to a standard basket — like an OEM basket or an MS basket — and you'd probably be at 45 or higher. So there's plenty of room to work with.<br><br>Let me prop the phone up. One more thing about grinding: the default setup is the small hopper version — the single-dose style with the bellows and small bean chamber. That small hopper comes paired with the dosing cup as a set by default. If you want to grind directly into a portafilter using a portafilter holder, that's defaulted to pair with the large bean hopper. So if you want to grind directly into a portafilter like I do, you'd just buy the portafilter holder as an accessory. It's not expensive at all — you can get it for 16 yuan with free shipping.<br><br>Alright, so I've got a light roast here. Let's first check with the light ro</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

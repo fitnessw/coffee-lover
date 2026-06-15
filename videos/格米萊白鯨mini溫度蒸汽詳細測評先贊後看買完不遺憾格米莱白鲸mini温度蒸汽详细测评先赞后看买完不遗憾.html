@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, what's up everyone! I'm Xiangzi, back again. Today we're doing a detailed test of the 3038 — also known as the Belu | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/OHHKAP_gBkI" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hey, what's up everyone! I'm Xiangzi, back again. Today we're doing a detailed test of the 3038 — also known as the Belu</div>
+  <div class="video-title-zh zh-only">格米萊白鯨mini溫度蒸汽詳細測評，先贊後看買完不遺憾~格米莱白鲸mini温度蒸汽详细测评，先赞后看买完不遗憾~</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Milk & Latte Art / 拉花奶泡</span> <span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿哈喽大家好 我是祥子来喽 今天呢是这个3038啊 也就是白金mini的一个温度 还有蒸汽情况的一个详细的测试 因为为什么等呃 这个已经用了个一周多的时间了啊 然后为什么今天才发啊 因为我看一下它的价格 因为我看了一下评论区 其实反馈最多的呃 一个是问我价格的呃 另外一个就是问他为什么没有这个蒸汽旋钮了 之类的 那咱们一个一个说啊 先说价格价格 我看了一下现在的页面价格是5399啊 报名的减200 也就是5000出头的一个价格 对于3035诶 不是AC啊 就是震动梦版本的那个版本 那个那个机型的将近便宜了2000块钱 我说的是页面价格 这还是比较有诚意的 所以说咱们再回来说 你还是否需要 比如说物理的蒸汽旋钮和这个热水拨杆 把这两个砍掉 再给你送你一个外置可以调节的OPV体型 还缩小了便宜2000块钱 我觉得这个价格还是比较有诚意的 然后咱们再回答 这个为什么没有这个蒸汽旋钮了啊 因为这个物理的蒸汽旋钮咱们也用过很多 其实我个人不是很喜欢 因为有的它需要哎 这是180度吧 不够他还得再拧180度 你看我的胳膊都歪过来了 所以说有的他可能呃 一圈内并不能就是180度 不能解决问题 所以机械式的有的还会把它就那个旋钮啊 还会改成那个拨杆式的 这样呢比较的舒服 拨杆的还会舒服一些 然后呃这是第一点 第二点我觉得你看你放到正面来看啊 它是对称设计 就是这个蒸汽旋钮 跟这个OPV阀门是两个小圆点 因为它没有了右边的那个热水拨杆 那个热水拨杆真的家用很少有人用 就100个人买它 可能95个人都不会用那个热水拨杆 而且有了热水拨杆 他会第一个影响的宽度 第二个会成影响什么 你抬起这个手萃取拨杆 它必然会磕到那个 你还得把那只手拨杆诶掰一边去 哎呀反正挺难受的 也就这两东西砍掉之后给你便宜2000块钱 我觉得还是比较值的啊 等于是把钱花在了这个刀刃上 然后关于蒸汽啊 这个按键的这个蒸汽哎呦哎呦 喷我蹭上了 就是咱也用过了不少 比如说像惠家的3000了 惠家的360了 他都是这种按键式的 这个反馈还是比较舒服的 就不会误操作 你看啊点一下开 再点一下关开关开关还是比较舒服的 好的 说到蒸汽啊 咱们再说蒸汽的调教 现在锅炉的蒸汽 锅炉的温度 母母锅炉温度125度 然后对应的咱们的测试结果125度 咱们200克的奶啊 31秒 干燥度15.6 干燥度还是不错的 然后130度是24秒 然后干燥度也是低于10%的 135度 21秒呃 干燥度也是低于10%的 然后呢你可以参照一下他大哥3135H 基本上除了125度呃 他大哥会快一点点 但是呃子母锅炉很少会用到125度啊 就是因为他转的有点有点慢 就这个这个我觉得转的有点慢 就是125度的话 你看他大哥转的就不慢 25秒就没事 但是31秒的对于三孔蒸汽头的锅炉的话 会转的有点慢 所以135度到130度呃 我个人建议你啊 这个机器就用130度 为什么 因为135度的母锅炉温度太高 对应的萃取温度太高 但是125度呢 它又转的又慢 打奶泡效率又不行 切割的不够绵密 所以130度左右吧 128~130度 这个母锅炉温度是最舒服的 但大哥无所谓啊 但因为大哥是双锅炉 你看到其实基本上130度 135度 21秒 23秒 跟他大哥的时间是一样的啊 调教的是比较偏家用的哦 因为这个他大哥的话是180克奶 他的话是200克奶 不差这20克差不了多少 然后测试温度之前啊 再回答一个粉丝一个问题 就是关于这个OPV阀门啊 因为测温度之前正好给大家说一下 有人问他这个你跟这个流量拨杆一样吗 不一样 因为这个OPV阀门啊 它是可以控制你最大和最小的峰值萃取压力 也就是你调的流量已经调的很细了 研磨度调的很细了啊 研磨度调的很细了 他的峰值萃取压力我可以控制到12呃 9876啊 这是控制峰值萃取压力的 但是这个流量阀门是控制的是流量 比如说我调到最小啊 就呃我这十秒钟空放水可以干到10ml 夸张一点基本就没有了 然后诶调到中间啊 可能五六十 你调到最大啊 那可能七八十一百多啊 它是控制你的出水的流量流量 这个是流量 这个是压力 因为有一些新手搞不懂流量和压力的关系啊 我简单简单做一个区分啊 举个例子 比如说这个地方我们控制到了九或者十十一 52无所谓啊 你流量给的不管是小中大 只要我用盲碗不出液的情况下 只要时间够 他都能给你顶到峰值那个九或者十一十二 明白吗 就是流量我再小 只要你这个粉碗填满了不出液 他的压力都可以干到头 只是时间的长短 减压期的长短 但是这个就不是 这个是控压 我不管你流量的大小 我给你控控制在六 你流量就算一百五二百三百 你的压力也是六 这个控制的是峰值的压力啊 这个是流量 咱们现在测一下温度 测温度之前 E61子母锅炉的机器 一定要先放一下过热水啊 要不然你一放水 你只要看它咕嘟咕嘟冒泡 那就是沸腾水 就是因为你长时间不用的话 它就预热的比较充分 那可能会是一个过热水的一个状态啊 然后在第一把调一下咱们的这个流量阀门 让他一个正常的萃取的流速和压力 中间这个地方是他的萃取的实时的流速 咱们控制到1.0左右 就是咱们正常的一个萃取的流速 好 咱们调到这 咱们说一下这个流量阀门啊 不不呸 这个OPV你可以看到现在是九对吧 我们调这个哎 看到没有 他可以控制到12 看到没有 然后我还可以小控制到九 甚至还可以六啊 这个也就是说什么呀 在同样的粉饼密度下 也就是同样的流速下 我们可以控制它峰值的萃取的压力 这个就是OPV的阀门呃 好的啊 刚才诶刚才啊刚才光说这个OPV阀门了啊 就可以控制它的最大最小压力 然后温度刚才没说 基本上咱们是125度的蒸汽 锅炉温度的情况 如果说你这个机器已经充分预热好了啊 因为我这个已经预热好了 刚才做了一杯 没有下手柄 刚才咱们在测OP v的时候 基本上也都是在94~95度 这个就是为什么说你不要在家用 用到135度 因为它是会是一个过热的状态啊 然后比如说咱们正常用 咱们肯定是要卸手柄 放过热水 你看这好久不用了 它又沸腾了 哎这是为什么 异兽妖还有一个缺点 就稍微沸下水啊 当然是子母锅炉啊 子母锅炉可能会放 放水放的多一些 然后双锅炉就不用放那么多 但161也得放一下 好咱们放完水之后看一下它的萃取温度 因为咱们刚才用OPV测的时候 咱们没有放水啊 就是你可以看不放水 95度诶 咱们放放水 看到没有 92度了 这就是区别 这就是为什么跟你说161你得放放水啊 因为你把那个过热水放掉之后诶 这怎么出的这么慢啊 因为调了同样的分子密度啊 你调了OPV的话 它的流量是不太一样的啊 你可以看到基本上如果说咱们放放水 那基本上他的萃取的温度 就会在91~92度 这上面有萃取的时间啊 呃45秒 OK吧然后还有一点需要注意的 就是之前没有说明的啊 就是你看这这这个酱面不是有萃取的时间吗 如果说你打奶泡 我会拿个杯子接一下啊 看到没有 它下边显示的就是打奶泡的时间 还有这个记录打奶泡的时间呢 呵呵这啊就是电控蒸汽的好处 如果说你是机机械的话 我记得啊 以前的那个机械旋钮的那个叭叭叭叭叭 那个蒸汽的应该是没有记录呃 这个打奶泡时间的啊 因为有了这个电控的蒸汽旋钮啊 呸电控按键的话 哎 噗他就可以记录这个这个电控的打奶泡的时间 因为我这边记录的话 以前我得摁称是吧 计时打奶泡的时间啊 是之类的 这个就有了 非常方便 就是有萃取计时 这是基本的 有了蒸汽计时 这个给好评啊 这个我我我个人给好评 因为我平常记录是打奶泡的时间 它是一个比较好的一个正向的反馈 好的啊 这期比较啰嗦啊 咱们再调到130度 这个机子也比较简单啊 一个P1 一个P2预浸泡的注水时间和停顿时间 包括这个是另外一个就是休眠模式了 能调的东西比较简单啊 蒸汽锅炉温度 预浸泡的注水时间 停顿时间 这两个我是不调的啊 调到零 因为E61本身 这个金属头子里边有一定的储水的空间 可以实现被动的预浸泡 所以161我不开那个那个东西 就是电子的预警炮好了 咱们调到130度放放水 你看这个哭哭哭哎 不哭哭了就就没事了 过热状态 然后看下130度对应的温度 把秤拿走了 有点碍事 然后我这个手柄啊每次都会有人问 他是可以调这个下边的一个流量阀门 可以控制它的这个出水时候的流量可以控制 模拟实时流速是可以调节它的萃取状态的 现在是130度对应的温度 因为啊这个咱们这么测啊 其实意义不不是那么反馈的不是那么快啊 为什么 因为它是子母锅炉 就是它不是像双锅炉调节完之后立竿见影 子母锅炉是啥呀 是你调节的是母锅炉 蒸汽锅炉的温度 它必须要供就是热传递嘛 传递到子锅炉出来 他是有有延迟的 你懂我意思吗啊 所以说你这么看的话 诶他好像跟之前125度没区别 但是你再等个五六十分呃 56分钟它的温度就高了啊 就高了 你可以再看到 咱们现在其实脆的话跟刚才92度差不多 反馈不是那么快 我就这么说吧 我测下来啊 前两天我我自己用的时候测过 基本上你130度 它就会比现在再高个3~5度 就是比那个九十一二度啊 高个3~5度 那135度 那可能就再高个3~5度啊 就是呃但是必须得用机器完全预热好啊 说到预热 咱们再说一下 就是161的预热 开机时间可能23分钟就开机完了 预热你最少得等让他等个十到15分钟 如果说你想加快E61的预热就非常简单 子母锅炉 你就把蒸汽锅炉温度调到135度 调高点 开了机之后放放水 让他过过水 让热水过一遍 稍微的 因为有的时候尤其是新机子 这里面是没水的哈 那你开了之后不预热 然后过过水 蒸汽锅炉温度调高点 就会加快它的预热时间 然后预热好了之后 你可以再把135度啊 再调到128度 130度啊 这样的一个蒸汽锅炉温度 保证你的萃取是一个OK的状态 然后这个蒸汽也是一</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey, what's up everyone! I'm Xiangzi, back again. Today we're doing a detailed test of the 3038 — also known as the Beluga Mini — covering its temperature performance and steam capabilities. Now, why did it take me so long to post this? I've already been using it for over a week. Well, I took a look at the price and the comments section, and the two most common questions were about the price and why the steam knob is gone. So let's go through them one by one.<br><br>First, the price. Looking at the current listing, it's ¥5,399, with ¥200 off if you sign up — so just over ¥5,000. Compared to the 3035 — not the AC version, I mean the vibratory pump version — it's nearly ¥2,000 cheaper. And I'm talking about the listed price. I think that's pretty reasonable.<br><br>So let's circle back to whether you actually need things like a physical steam knob and a hot water lever. They've cut both of those, thrown in an externally adjustable OPV, made the machine more compact, and knocked ¥2,000 off the price. I think that's a fair trade.<br><br>Now, as for why the steam knob is gone — we've all used physical steam knobs before, and honestly, I personally was never a big fan. Sometimes you turn it 180 degrees and it's still not enough, so you have to go another 180. Look, my arm's basically twisted around at this point. So sometimes a single turn just doesn't cut it, and that's why some machines swap the rotary knob out for a lever-style control — that's definitely more comfortable to use.<br><br>That's point one. Point two: look at the machine from the front — it has a symmetrical design, with the steam knob and OPV valve sitting as two small circular controls on either side. The hot water lever on the right is gone, and honestly, almost nobody uses the hot water lever at home. Out of 100 people who buy this machine, maybe 95 will never touch it. On top of that, having a hot water lever affects the width of the machine, and it also gets in the way when you're lifting the brew lever — you'd have to push the hot water lever aside first. It's just awkward. So cutting those two features to save you ¥2,000 is absolutely worth it in my opinion. The money goes where it actually matters.<br><br>Now, on to steam. Button-operated steam — oh whoops, got a little spray on me there. We've used plenty of button-operated steam controls before, like on the Welhome 3000 and the 360. The tactile feedback is pretty comfortable, and you're not going to trigger it accidentally. One press to start, one press to stop — open, close, open, close. It's nice and intuitive.<br><br>Alright, let's talk steam tuning. The current boiler temperature settings and their results: at 125°C, we're steaming 200g of milk in 31 seconds with a milk dry ratio of 15.6% — not bad. At 130°C, it's 24 seconds with a dry ratio below 10%. At 135°C, it's 21 seconds, also below 10% dry ratio.<br><br>For reference, compare this to its bigger sibling, the 3135H. Aside from the 125°C setting where the big brother is slightly faster, the results are quite similar. That said, with a heat exchange boiler, you rarely run it at 125°C because the steam is a bit sluggish at that temperature. The big brother can do it in about 25 seconds no problem, but 31 seconds on a three-hole steam tip is just too slow.<br><br>So my personal recommendation for this machine is to run it at 130°C. Here's why: 135°C makes the boiler temperature too high, which also pushes the brew temperature up too much. But 125°C is slow and doesn't produce a fine enough microfoam texture. So somewhere around 128°C to 130°C is the sweet spot for the boiler temperature on this machine.<br><br>The big brother is a different story — it's a dual boiler, so it doesn't have this trade-off. At 130°C and 135°C, it hits 23 and 21 seconds respectively, which is basically the same as this machine. The tuning here is really geared toward home use. The big brother was tested with 180g of milk, while this one was tested with 200g — a 20g difference that doesn't make much practical difference.<br><br>Before we get into temperature testing, let me answer another question from a viewer about the OPV valve. Someone asked whether it works the same as the flow control lever. The answer is no — they're completely different.<br><br>The OPV valve controls your maximum and minimum peak extraction pressure. So even if you've dialed in a very fine grind and the flow is restricted, the OPV can cap your peak pressure at 12, 9, 8, 7, or 6 bar — it's controlling peak extraction pressure.<br><br>The flow control valve, on the other hand, controls flow rate. Turn it all the way down and you might only get around 10ml in 10 seconds of free flow — basically a trickle. In the middle, maybe 50 to 60ml. At maximum, you're looking at 70, 80, even over 100ml. It's controlling how much water flows through, not the pressure.<br><br>For anyone new to this who's confused about the relationship between flow and pressure, let me give you a quick breakdown. Say we've set our peak pressure to 9, 10, or 11 bar — doesn't matter. Whether your flow rate is low, medium, or high, as long as you're using a blind basket and no liquid is coming out, given enough time, the pressure will build up to whatever that peak value is set to. Lower flow just means it takes longer to build up and longer to ramp back down. But the OPV is different — it controls pressure directly. Regardless of your flow rate, if I've set the OPV to 6 bar, then even at 150, 200, or 300ml per minute of flow, your pressure is capped at 6 bar. The OPV sets the ceiling on peak pressure. That's the key difference.<br><br>Alright, let's now test the temperature. Before testing on an E61 heat exchange boiler machine, always flush some water through first. If you see it bubbling when you open the tap, that's superheated water — it happens because the</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

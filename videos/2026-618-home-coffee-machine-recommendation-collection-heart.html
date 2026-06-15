@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 618 Home Coffee Machine Recommendation Collection: Heartfelt Recomme... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/_qe_Qy7yTYE" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">2026 618 Home Coffee Machine Recommendation Collection: Heartfelt Recomme...</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial Video] 2026 618 Home Coffee Machine Recommendation Collection: Heartfelt Recomme...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿哈喽大家好 我是祥子 来了啊 年年考 年年错 又来到了今年2026年 这个家用咖啡机推荐的合集了 我的新家啊 应该在年底才能装修好 所以说旧家的话还是在咱们的小书房啊 也就是咖啡机的小库房比较乱啊 没收拾 来给大家进行一个拍摄吧 然后呢还是老规矩啊 咱们先说半自动的分体机 然后最后说一体机 最后说全自动 然后先说一下今天活动节点吧 很多人会问我 活动节点主要是这个消费券的发放 这个每个平台不一样啊 什么猫猫狗狗豆豆是吧 他都不一样 咱们举个例子 比如说像天猫现在13号到15号就开始发这个消费券了 人家说是什么520的消费券 你也可以认为是618的 这个叫什么抢跑啊 因为前年的话618是5月31号开始的 去年是5月20号开始的 那今年5月13到15号就开始发消费券了 你像以我手机上为准啊 5000-650呃 如果说你凑满了的话 它相当于是最低的话是八七折 相比于前年的九折消费券和去年的八八折消费券 唉 又低了一点 八气折在消费券上啊 这个天猫还是比较有诚意的啊 至于时间节点 这个我没法给你说准 因为他天猫发了券之后 他提前两三天才会通知你 你才能在你的平台上看的这个消费券具体的使用的时间和金额啊 然后每个品牌呃主页上也会有 感兴趣的话自己看一下啊 然后简单说一下今年的推荐方式吧 比较简单啊 本期视频没有任何一个品牌方的付费合作 因为有的一些品牌方想加入到这个618的推荐合集里来 我都是拒绝的啊 然后推荐理由非常简单 就比如说不管是我我发小问 我和我朋友问我 比如说有什么咖啡机推荐 我都会问他预算需求 这两个点给了我之后 然后我再给他脑海里浮现出来的两三款比较值得推荐的机器啊 就这么简单 那按照价格来说啊 1000块钱以内的机器其实没有变化 我看了下跟去年618双11的基本没变化呃 国粹的小白行星pro现在已经更新到第三代了 多了个丁曼带的动停止呃 五六百块钱的其实就两个啊 另外一个值得推荐的是hybrid的H10B 这两款都是五六百块钱 51mm手柄单泵单加热块 且没有主动泄压的机器 就是配置的话非常入门 小白清醒的优点是呃简简简单好看 然后还多了一个那个丁文奈雅自动停止 然后HYBRI如H10B啊 它的优点就是这个可以调节的参数会更多一些 那接下来咱们推荐1000到2000块钱啊 其实这个就有点说法了 为啥啊 因为1000出头 今年有两个比较强劲的产品 性价比比较高 一个是去年上的科普CP266 性价比非常高 上了之后直接卖爆了千元 入门首个双泵双加热块的机器就可以同时萃取和打奶泡 然后卖到一千一二吧 去年刚上的时候啊 然后还送磨豆机 性价比真的非常高 然后58的双耳手柄啊 所以说你可以看到去年卖的非常好 今年的话不送磨豆机了啊 性价比稍微低一点 但是在双泵双加热块入门这个地方 目前来说还是值得推荐的 另外一款值得推荐的就是前两天咱们拍的那个法拉塔的这个新品 型号呢是这个FB1pro 他呢是58的3R的手柄啊 注意是三耳的手柄 它也是双泵双加热块的 可以同时萃取和单奶泡 然后带主动泄压 这个机器我看了一下啊 现在上市的话1000出头也应该是1200左右吧 跟个跟客服报名都有粉丝价 可以叠加国补消费券 然后他现在因为是刚上 所以法拉塔他是送磨豆机的 那如果说他送磨豆机 其实法拉塔这个就比刚才咱们说的1000以内 推荐的两款机器会更有性价比 因为那两款机器只是咖啡机五六百块钱 如果说你再买个五六百的小锥刀 也是1000出头 那这一台1000出头 它会有双泵双加热块 还送你磨豆机是58的三耳手柄 跟科普有区别 科普是58的双耳的手柄 然后法拉塔呢它是多了一个冷萃的功能 还有定温打奶自动停止 所以说今年啊千年入门的还是这两台比较值得推荐 一个是科普的CP266 一个是法拉塔的这个FB1啊 还是F1BFB1pro 这两个都是入门58的手柄 双泵双加热铁带主动泄压了 哎这个带主动泄压 我个人觉得对新手来说会非常的舒服 且它不是单加热萃取切换到蒸汽 不需要切换啊 而且可以同步进行 这两款还是比较值得推荐的 然后呢过了1000出头 1500的话 其实有两个卖的比较好的产品啊 一个是格米莱的3006耶 那不是吗 认识 但是那个不是306 那个是3006H 3006的话 后来出了三个版本 最早的是单泵单加热块的306 咱们拍过啊 然后后来出的3006A就带了冷萃功能 带了OPV 后来出的就是这个300的H 除了H以外 这两款3606机型都是单泵单加热块 萃取和打奶泡不能同时进行切换的话也会有个二三十秒的切换时间 然后打完蒸汽之后不能立刻萃取 还需要放水泄压 所以说单泵单价二块 它虽然之前卖的很好 但是只适用于比如说我经常喝黑咖啡为主的 把它当做一个单脆鸡 那OK只是推荐 如果说你稍微有点打奶泡的需求 或者是想练拉花 那其实我就不推荐3006的A了 那我就会推荐你加点预算 直接上3006的H啊 3006A的竞品 还有一个是薄脆的小方pro 应该现在已经出了二代了吧 因为这两台啊 不管是海盐小方的二代pro还是3006呃的单泵 单价的话都是去年1500左右的 在这个价位的两个销量比较高的产品哦 2000以内 还有一个去年没有的 今年咱们试过的一个新品啊 这个是突尼的这个E2的第三代机型 然后跟二代比起来更好看了 然后有了实体按键 带了这个冷萃功能 然后也有主动泄压串联的双加热块 也就是它虽然不能同时萃取和打奶泡 但是萃取完了之后可以立刻的呃打奶泡 58的双耳的手柄啊 这个是一个58的双耳手柄 肯定是带主动泄压的 然后也有超级蒸汽三孔的一个蒸汽头 他的180克打奶的时间是30多秒吧 30秒出头 他要比刚才咱们1000出头的两个产品 比如说不管是法拉塔还是科普啊 那两款的话加热块的功率 蒸汽加热块功率比较小 基本上打奶泡应该是50秒出头吧 所以说这个呃突尼E2的三代这个超级蒸汽还是要猛一些的 基本上快了一倍吧 30秒后就来到了两到3000啊 两到3000这个预算我个人比较喜欢推荐啊 为什么 因为在这个价位里面 机械素质使用体验 包括这个呃品牌 不管是售货什么乱七八糟的都挺好 我觉得就觉得家用你用这个机器 如果你没有过多的需求 基本上家用也算是一个小的一步到位的机器 或者是从五六百块钱单泵单加热块切换到进阶的咖啡机 比较好用的 在这个里面有比较不错的机型 首先第一个刚才咱们说到的格米莱的300度的H 这算是一个标杆的一个产品吧 我看了一下现在我购物车里的价格啊 这个机子的话是现在的活动到手价 我购物车里是2214 当然格米莱现在全系啊就是货 他已经保价618了 跟在同价期间也就是粉丝价 因为平常的话你跟客服报我名字不是有粉丝价吗 粉丝价跟活动价同价期间报名的会多送一个原厂100多块钱的布粉器 所以说相比于3006A我更推荐的是现在这个版本2000出头 你就有了双泵双加热块啊 带主动泄压 这样的话虽然说它没有那个冷却功能啊 相比于300A 但是它萃取和打奶泡不需要切换了 然后也可以同时进行了双泵的使用体验 我个人觉得还是非常不错的 更适合于新手 因为方便哦 颜值也非常的好看 属于那种小巧性 性能强悍的蒸汽的话 30~33秒打完一 这个180的奶蒸汽加热块也是进行了一个加强的 就不管是品牌颜值 现在的价格和产品力和性能 它都是值得推荐的啊 可以给到夯 为什么要先说3006H啊 因为在这个2000出头这个价位里面 还有他两个竞品 其实跟它的配置差不多 一个呢就是咱们之前测过的西乌的K10 还有一个是凯度的这个M2 这两个不管是功能配置呃 甚至外观啊都有一些相似哦 西屋的那个外观也挺好看的 不锈钢拉丝也别有质感 凯度的那个给我印象深刻的是什么 就是他那个磨豆机联动挺有意思 而且他这一个他那个磨豆机套餐里的磨豆机 1000出头就有了这个定量研磨 哎这个我觉得还是值得点赞的 一个非常好用的一个磨豆机啊 哦吼2000出头哎 还有一个格米莱的 这算是一个怎么说常青树吧 就是这个格米莱的3007Z小钢炮 现在已经迭代到不管是第四代还是第几代了啊 最早什么3007的G后来L然后还出过I 现在是Z这个已经是3007的最终版的机型了吧 不管升级了几代啊 外形一点没有变化 这个机子啊对于我这个咖啡博主来说 这个外观有点审美疲劳啊 307 但是他还在市场中占领着非常不错的这个一个地位和销量啊 主要是为什么它作为这个小钢炮的机型啊 因为是550ml正经的一个萃取锅炉 然后搭配左边有一个流量调节的阀门 哎右边有一个OPV调节的阀门 它是双调节的啊 双调节 然后是一个集成式的锅炉 锅炉就蹲在了萃取头上 这样的话可以保证这个萃取的温度非常稳定 萃取的可玩性也非常的高 虽然是一个单泵的机型啊 就是呃但是它是双加热系统 蒸汽的话是一个加热块萃取锅炉 萃取完之后可以立刻的啊 打奶泡 它就不是双泵的 不能同时 但是不需要切换 然后307Z啊 他现在也是呃这个蒸汽也是加热块增大的功率啊 打两炮基本上也是30~33秒可以打完180克奶蒸汽 也算是在家待在一块里面算是不错的了 他比较适合平常喝一些黑咖啡的一些朋友啊 或者说这个对打奶泡没有要求 非得萃取和打奶泡同时进行的选手也是可以适合的 然后呢过了2000档位啊 来到3000档位 3000~5000这个档位里 我个人就觉得算是家用咖啡机的中高端的配置吧 因为在这个价位里 有些机器咱别说是新手进阶了 就算是像我这种十多年的咖啡老炮 有些机器对我来说啊 家用的配置性能和功能 包括奶泡质量都可以称之为是一步到位的机器了 那咱们先说这个3028A吧 现在已经也是更新到这个带定位 奈雅自动停止的这个功能 它是有OPV和流量阀门 但是是二合一的一个阀门 只有一个阀门 而3007Z它是两</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey, what's up everyone, I'm Xiangzi — back again! Year after year I make these, year after year I get things wrong, and here we are again with this year's 2026 618 home espresso machine recommendation roundup. My new place won't be ready until the end of the year, so we're still shooting in the old study — which is basically a storage room for coffee machines at this point — pretty messy, hasn't been tidied up. Anyway, let's get into it.<br><br>Same format as always: we'll start with semi-automatic standalone machines, then move on to all-in-one machines, and finish up with fully automatic machines. But first, let me quickly cover the promotional timeline, since a lot of you ask about this. The main thing is the voucher rollout, and it varies by platform — whether you're on Tmall, JD, or wherever, they all do things differently. Take Tmall, for example — they're already releasing vouchers from the 13th to the 15th, calling them "520 vouchers," though you could just as well think of them as 618 vouchers. It's basically a head start on the sale. The year before last, 618 kicked off on May 31st; last year it started on May 20th; and now this year they're dropping vouchers as early as May 13th to 15th. Based on what I'm seeing on my phone — 650 yuan off every 5,000 spent — if you hit the threshold, that works out to roughly 87% of the original price at best. Compared to the 90% discount vouchers from two years ago and the 88% from last year, it's crept down a little further. That said, an 87% discount on vouchers alone is still pretty generous from Tmall. As for the exact timing, I can't pin that down for you — Tmall typically only gives you two or three days' notice after releasing the vouchers before they become usable, so that's when you'll be able to see the specific dates and amounts on the platform. Individual brand pages will also have that information, so check those out if you're interested.<br><br>Now let me briefly explain how I'm approaching recommendations this year. It's pretty straightforward: there are zero paid brand partnerships in this video. Some brands wanted to be included in this 618 roundup and I turned them all down. My recommendation criteria is simple — whether it's a close friend asking me, or just someone I know asking what coffee machine to get, I always ask them two things: budget and needs. Once I have those two pieces of information, I mentally come up with two or three machines worth recommending. That's all there is to it.<br><br>So, starting with price: machines under 1,000 yuan haven't really changed. Looking back at last year's 618 and Double 11, things are basically the same. Guocui's Xiaobai Xingxing Pro has been updated to its third generation now, adding a Ding-Wen automatic stop. In the 500–600 yuan range, there are really just two options. The other one worth recommending is Hybrid's H10B. Both of these are in the 500–600 yuan range — 51mm portafilter, single pump, single heating block, no active pressure relief. Very entry-level specs. The Xiaobai's strengths are that it's simple, clean-looking, and now has that Ding-Wen automatic stop. The Hybrid H10B's advantage is that it offers more adjustable parameters.<br><br>Moving on to the 1,000–2,000 yuan range — now this is where things get interesting. Why? Because just over 1,000 yuan, there are two seriously competitive, high-value products this year. The first is last year's release from Coffeepro, the CP266 — an incredible value machine that sold out almost immediately after launch. It was the first entry-level machine in this price range to feature a dual pump, dual heating block setup, meaning you can extract and steam milk simultaneously. It was selling for around 1,100–1,200 yuan when it first launched last year, and came bundled with a grinder — genuinely outstanding value. This year it no longer includes the grinder, so the value proposition has dropped slightly, but for an entry-level dual pump, dual heating block machine, it's still worth recommending. It uses a 58mm double-spout portafilter, which is part of why it sold so well last year.<br><br>The other machine worth recommending is the one we just filmed a couple of days ago — a new release from Farata, the FB1 Pro. This one uses a 58mm three-spout portafilter — note that it's a three-spout, not a double. It's also dual pump, dual heating block, capable of simultaneous extraction and steaming, and it includes active pressure relief. From what I can tell, the launch price should be just over 1,000 yuan — around 1,200 yuan — and if you message their customer service with the fan discount code, it can be stacked on top of national subsidies and vouchers. Since it just launched, Farata is currently bundling it with a grinder.<br><br>With the grinder included, the Farata FB1 Pro actually offers better value than the two sub-1,000 yuan machines I mentioned earlier. Those two machines are only 500–600 yuan on their own, and if you then buy a decent conical burr grinder for another 500–600 yuan, you're already at 1,000-plus. Whereas this one machine for just over 1,000 yuan gives you dual pump, dual heating block, and a free grinder — plus it's a 58mm three-spout portafilter, which distinguishes it from the Coffeepro, which uses a 58mm double-spout. The Farata also adds cold brew functionality and a temperature-controlled automatic milk steaming stop.<br><br>So for this year's entry-level picks in the just-over-1,000-yuan category, it comes down to these two: the Coffeepro CP266 and the Farata FB1 Pro. Both feature 58mm portafilters, dual pump, dual heating block, and active pressure relief. Personally, I think active pressure relief makes a huge difference for beginners — it's so much more forgiving. And since neither machine uses a single heating block that requires switching between extraction and steaming modes, you don't need to wait — both processes can happen simultaneously. These two are definitely the standout recommendations.<br><br>Just past 1,000 yuan, around 1,500 yuan, there are</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey everyone, welcome back — it's Xiangzi here! So recently a follower messaged me saying they spotted a new fully autom | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/RSGkgTSN2h4" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Hey everyone, welcome back — it's Xiangzi here! So recently a follower messaged me saying they spotted a new fully autom</div>
+  <div class="video-title-zh zh-only">全自動也能做流沙美式啦？全自动也能做流沙美式啦？</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Tutorials / 教程</span> <span class="tag">Accessories / 配件</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子来喽 前阵子有粉丝跟我说 在展会上看到了百胜图新款的全自动咖啡机 我问他多了什么功能 他说多了一个流沙冰美式的一个功能 诶我说呢我借一台机子看看 这个就是新款的 他多了个什么呢 就是这个一个流沙的这个嘴儿吧 算是他这个棍儿可以延长 就可以适配你不同的杯子的高度 哎呀这个机子太晚了 因为我刚才看了一下他们主页的介绍 现在这个产品是粉丝价 国补消费券都是可以叠加的 而且新品上市 他赶到这波消费券前100名 当然现在已经赶不上100名了 因为是15到19号前 100名送那个百胜图的那个制冰机 那个制冰机之前我抽奖送过还是比较有质感的 比较蹲守的啊 如果说下一波 比如说5月中旬呢 或者是这个叫什么啊 618的时候 他们这个机子再搞活动 再送制冰机的话 感兴趣的可以看看 那咱们就说区别 因为这个比之前我看了一下官网的 那个上一个机型 就是咱们LX1的那个自动版的 这个自动版打奶泡的 这个就是多了一个这个棒 然后多了个流沙美式的这个功能 咱们就今天就先看这一个功能 看看差价应该差200块钱吧 然后他这个里面还有这个送的这个 他们带带logo的 长得跟咖啡一样的 这个呃冰格啊 硅胶的 冰格这种硅胶的比较好脱模的吧 回头试试好的 所有的话咱们跟大家一起体验一下这个新品 然后点下面的话是可以调节 这个叫什么浓郁度的三个档位啊 比如说清淡适中浓郁 咱们就按适中来 如果说你调好了之后 按下边不是调吗 如果说你调好了以后做的话 你就可以直接点点击图标就开始制作了 然后它会提醒你安装好这个流沙棒啊 这个是装上去的啊 这个一拔就下来了 然后一插就上去了 如果说你做流沙美式 如果你做热美式就插那个啊 两个不一样 然后咱把它插回去 然后点下一步 它会提示你啊 这个对新手非常友好 然后请用专用的气泡咖啡杯 并把流沙棒插入杯子底部 然后加入80克左右的冰 我也有制冰机 他现在正好是到了80克 正好是他们这个杯子是送的啊 双层的一个杯子 大概是八分满的一个冰吧 一个状态好的 咱们把它放进来 它不是显示了将这个流沙棒插入杯子底部 它现在不是没到底部吗 我看侧面能不能看到 就基本上在这个位置 然后你可以把这个诶往下推推推推推推推诶 推到底部啊 然后看这啊 这是出咖啡的口 他还是要出咖啡的 所以说你不要把它弄歪了啊 转转过来 然后咱们点好的开始制作 哎不对不对 按错了 完蛋这称变成那样的了 变成意式秤了哦 好了可以了好了好了 一会再多加几秒啊 呀那个杯子的去皮让我给关了 先是出浓缩 这上面有个动画 过激动画 浓缩出完了 哎现在的话是上面显示注水阶段 你看这上面变成水了 刚才在浓缩啊 现在是加水阶段 诶正好是八分满的一个状态啊 他们家自己的这个杯子 正好到八分满的一个状态 先退浓缩再加水啊 冰是第一步加的啊 先加80克的冰 八分满 然后加了这个浓缩 然后再加水 正好加完水就2分钟左右 这就是最后一步了哦 你看 他这个管子把里面的咖啡抽上去 然后再一个二次的再吐回来 诶 嘿嘿哦 哦制作完成 上面说享用你的流沙咖啡吧 这就结束了啊 看下时间两分 如果加上墨迹的时间2分钟吧 两分半不到两分半这个时间 然后做完了之后 他上班看看他们别的提示没有哦 请拆卸清洁流沙棒和发泡器 先看下这个吧 哎呀对不上焦啊 兄弟们 这手机确实不行啊 我目测他是那种哎呀瀑布的状态 放到这看看亮不亮啊 这有一点亮了 可以因为晚上拍的视频嘛 能不能看到对不上焦啊 气不气人 就是那种呼呼呼呼呼呼 那种小瀑布一样那种感觉 流下来的好的 咱们尝一口 看这个跟美式的区别是什么啊 还不清楚唉 手机还是不行 嗯啊有点那个什么 就因为它上面有那个气泡嘛 有点那种啤酒花那种感觉啊 还挺有意思的啊 然后现在喝的话 冰的话基本上已经好像化完了 因为我用的是那个空心的冰 如果说你用它冻的那种磁芯的冰的话 应该现在冰还化不了嗯 因为它主基调我这个是终身烘出油的那种 你看轻微出油的那种 所以还是这种可可曲奇的风味 然后看一下他这个叫什么呃 清洁吧 因为他这个机子还是比较人性化的啊 你看他会告诉你拆卸清洁发泡器 你摁一下它就会让你啊 把这个你看它有它有动画 即便你是新手 第一次用这个机子能能对上焦吗 也比较清楚啊 首先第一步这个拔掉这个管放一边啊 然后你看摘下这个头 这是磁吸的 磁吸的 还有一个中间的那个这个东西取下来啊 这三个东西它会提示你拆下来 清洁 然后比如说你清洁好了哎 他再会提示你装回去 咱们清洁一下啊啊冲一冲就行 它整体的这个操作流程对新手来说非常友好 比如说第一步把这个插上去 然后第二步把这个磁吸盖放回去 然后第三步再把这个插回去就结束了啊 这就是整个的一个操作的一个流程 OK呃我不知道还有没有 现在想看详细的这个机子的整体的一个介绍 回头有空有空可以可以给大家出一下呃 这个机子我个人的使用下来啊 他的这个交互是比较好的 就是不管是刚才你们看到的这个 比如说咱们那个拆卸清洁啊 呃开关机的这些东西 包括你这个操作都是比较舒服的啊 对对新手表友好 OK这就是本期的这个 它主要就升级这一个功能啊 就是相对于上一款的全自动来说 这一款就增加了这个功能 这个流沙美式的这么一个功能 现在做完之后 你看那会儿除了流沙瀑布的效果之外 诶 他现在这个还是有这么多泡泡 有点像那个有点像拿铁啊 因为这个流沙美式的话 之前是只有半自动啊可以做 因为半自动的话是萃取完浓缩 然后把浓缩加到冰水混合物里面 然后通过咖啡机的蒸汽棒去进行打发 把它打黏腻 就跟打奶泡一样 然后再加到这个冰里面 做成这种流沙美式的一个状态 现在全自动也能做了 很有意思 有趣有趣 OK这就是本期的一个全部内容了 喜欢的视频忘了点赞 关注三连 咱们下期视频再见 拜拜思路暂时免费的 不信你点点看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey everyone, welcome back — it's Xiangzi here! So recently a follower messaged me saying they spotted a new fully automatic coffee machine from Barsetto at a trade show. I asked what new features it had, and they said it came with a new "lava flow" iced Americano function. I thought, well, let me borrow a unit and check it out.<br><br>So this is the new model. What's different about it? Basically it has this new lava flow spout — the wand can be extended to accommodate different cup heights. Now, I do want to say I'm a little late to this one, because I just checked their homepage and the product is currently at fan pricing, and you can stack it with the national consumer subsidy vouchers on top of that. Plus it's a new release — if you were one of the first 100 customers during the promotional window from the 15th to the 19th, you'd get a Barsetto ice maker thrown in for free. I've given that ice maker away as a prize before — it's actually a pretty solid little machine, worth keeping an eye on. Obviously the first 100 spots are gone now, but if they run another promotion — say, around mid-May or during the 618 shopping festival — and bundle the ice maker again, it might be worth a look if you're interested.<br><br>Now let's talk about what's actually different. Compared to the previous model — the automatic version of their LX1, the one with the automatic milk frothing — this new one adds the wand and the lava flow Americano function. That's what we're focusing on today. The price difference is about 200 RMB. It also comes with these silicone ice cube trays branded with their logo, shaped like little coffee cups — kind of a cute touch. Silicone trays are great for releasing ice cubes cleanly. We'll give those a try later.<br><br>Alright, let's go through this together and experience the new feature. Down at the bottom you can adjust the strength — there are three levels: light, medium, and bold. We'll go with medium. Once you've set your preferences, you can just tap the icon to start brewing. The machine will then prompt you to attach the lava flow wand — it just pops on and off, pull to remove, push to attach. If you're making a lava flow iced Americano, use this attachment; for a hot Americano, use the other one — they're different. Okay, let's plug it back in and tap "Next."<br><br>The on-screen prompts are super beginner-friendly. It says: use the dedicated bubble coffee cup, insert the lava flow wand to the bottom of the cup, then add approximately 80 grams of ice. I happen to have an ice maker, and we're right at 80 grams — perfect. This double-walled cup is the one that comes included with the machine. We're at about 80% full with ice, which is just right. Let's place it in position. The screen is showing to insert the lava flow wand to the bottom of the cup — right now it's not quite at the bottom, let me check from the side... okay, it's around this position. Push it down... push, push, push — push it all the way to the bottom. Now keep in mind, there's a coffee outlet up here — the espresso still comes out from there, so don't let it go crooked. Rotate it into position, then tap "OK" to start brewing.<br><br>Oh wait, wrong button — oops, now the scale has switched to espresso scale mode. There we go, that's fixed. We'll add a couple extra seconds. And — I accidentally turned off the tare on the cup. Okay, first comes the espresso shot — there's a little animation on screen showing the current stage. The espresso is done... now the screen is showing the water addition stage. See how it changed from the espresso icon to water? Now it's filling with water. Perfect — it's right at 80% full, which is exactly what their cup is designed for.<br><br>So the sequence is: first the espresso extracts, then the water is added. The ice goes in first — 80 grams, filling the cup about 80% full. Then the espresso, then the water. The whole process takes about 2 minutes — add a bit of fiddling time and it's maybe 2 minutes, definitely under 2 and a half minutes.<br><br>Now for the final step — watch this. The tube draws the coffee up from below and then releases it back down in a cascade. There it goes! Ha! Oh — done! The screen says "Enjoy your lava flow coffee!" And that's it. Total time: 2 minutes, maybe 2 and a half with all the setup steps.<br><br>After it finishes, let's check if there are any follow-up prompts... it says: "Please remove and clean the lava flow wand and frother." Let me get a look at this... sorry, my phone just won't focus, guys — this camera is really letting me down. From what I can see, it's got this waterfall-like effect — little cascades flowing down. Let me move it somewhere with better light... it's a bit brighter now. Yeah, it's night footage so the lighting isn't ideal. Can you see it? My phone absolutely refuses to focus. It's like a little waterfall rushing down — really beautiful.<br><br>Alright, let's take a sip and see what makes this different from a regular iced Americano. Still can't get the phone to focus... ugh. Hmm — because of all the bubbles on top, it has this kind of hoppy, beer-foam quality to it. Really interesting. At this point the ice has mostly melted — I used hollow ice cubes, so they melt faster. If you use the solid-core ice cubes from that Barsetto tray, they'd still be mostly intact right now.<br><br>As for the flavor — my beans are a medium-dark roast with a light oil slick on the surface, so it's got that cocoa and cookie character I was expecting.<br><br>Now let's look at the cleaning process. This machine is actually really thoughtful about it — the screen walks you through everything. Tap the button and it brings up an animated guide. Even if you're a total beginner using this machine for the first time... sorry, still can't focus the camera... the instructions are clear. Step one: remove this tube and set it aside. Step two: detach the head — it's magnetic, so it just pops off. Step three: take out the middle component. It prompts you to remove all three parts and clean them. Once you're done</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

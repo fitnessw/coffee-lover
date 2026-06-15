@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Rabbit Grinder Unboxing & First Impressions: A New Contender in the Entry-... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/-5qQUXlJchY" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Moon Rabbit Grinder Unboxing & First Impressions: A New Contender in the Entry-...</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial] Moon Rabbit Grinder Unboxing & First Impressions: A New Contender in the Entry-...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Grinders / 磨豆机</span> <span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是祥子来咯 今天我手上收到一台新的磨豆机啊 中文名字是月兔 这个mod手机非常的有意思啊 你可以看到上调节这个部分 你会发现一个特别神奇的地方 就是它没有物理的手动调节研磨度的地方 然后我看了一下 他说有三个这个东西 这是抠开之后里面是螺丝 如果说你需要拆卸清洁刀盘的话 你需要把这个这个抠下来啊 小硅胶这个东西 然后里面有三个螺丝 拧开之后就能把这提起来了 咱这次就不清洁了啊 然后简单介绍下这个萌豆机吧 首先第一个他肯定是有等离子的啊 在内部 然后还有一个特殊的东西 就是这个它有个手动弹粉的一个东西 你看得得得得嗯 你可以摁一下 你也可以一直摁他就来弹粉的 然后呢配置呢是一个50mm的一个金属的一个平刀 是一个有刷的电机啊 在这个价位千元哦 报名的减一一百块钱 千元出头啊 1000几十吧 你听下声音哎 他研磨完之后 它可以设置自动弹粉 当然也可以通过这功能长按三秒钟切换到自动不弹粉 然后你可以听见后边有个风扇的声音 如果说它研磨完之后 它会有一个风扇在背后这个地方 这这地方能看到吗 这挪过来 你看来这个小风扇来去进行一个物理的降温呢 因为他怕这个电机发热传导到刀盘 刀盘如果发热的话 会影响到研磨效果啊 然后咱们再介绍这个弹粉 然后这个是可以切换 研磨完之后是否自动弹粉 就这个你可以摁一下 你看再按一下 停止完之后 它是自动弹粉的 然后这是手动手动研磨 这摁一下停了 你也可以一直摁 还有个灯 然后这个是一个设置键 你看你可以设置这个六十一六十五十九 这是什么呢 这是研磨精度 就是研磨度 然后我看了一下官网上面的一些研磨度的推荐啊 有这个推荐的意式研磨度啊 什么是呃美式地狱级的研磨度啊 摩卡壶啊 包括手冲研磨度啊 因为我平常做意式嘛 我就把它你调到意式这个地方 然后右边这个是时间 你可以设置它研磨的时间 因为这个上面不是带大肚仓吗 如果说你连续研磨的话 它还可以调节研磨时间 优点是什么 它是0.1秒 0.1秒的一个调节时间 还是相对来说比较的精确一些哦 这两个手柄支架是是后装上去的 卡上去的一个塑料的塑料的材质 然后它上下两个都能卡上面 我不知道是卡什么的 我51的手柄 你看啊 拿过来一个他也放不进去呃 难道是卡53的 反正下边是卡58的啊 正经的 这个是惠佳的手柄是可以弹住的 后同样的161的宽的手柄也是可以弹住的 所以他这个支架还是可以的啊 另外一点啊 弹住之后他也是给你留好空间了 也是哎可以放接粉环 让咱们看一下的研磨效果和研磨效率怎么样啊 咱们称了18克的豆子 看一下研磨效果 我把这个送一下 要不然他有时候会淡的 这个好 然后点确定15秒 哎基本上在还剩三秒钟左右的时候啊 就已经研磨完毕了 也就大概12秒左右就可以磨完18克的粉 在五五十毫米的平刀研磨效率还是不错的啊 然后看一下它出粉效果 底下的是咱们刚才弹粉出来的 你看它是有等离子的啊 它有落粉呐 还是比较舒服的吧 好的 刚才咱们用的是废豆子啊 咱们这次开一个新豆子啊 这是野刺猬的4月15号的一个豆子 咱们称18克豆子啊 是终身烘焙的 没有出油的一个状态 好的 虽然说他带了一个大豆仓 咱们看一下它这个18.1的这个残粉情况 因为刚才他们拿手柄支架接的粉 他也是可以用接粉杯接粉的 好确定 哎还是基本上剩两秒左右吧 哎就磨完了 他又弹出来一些 看看磨完了吗 好磨完了啊 磨完了基本上是你设置15秒肯定没有问题嗯 可以看下 先看一下这个落粉状态 一个小山丘啊 这等离子还是OK的 哎是吧呵呵 虽然说他是带这个豆汤的 没有气吹 但是因为有了这个弹粉功能 可以让它基本上是呃就是进多少出多少 可以满足单次研磨 然后咱们再看一下这个萃取情况怎么样 用的是62度的一个哎 不是62度了 62格的一个羊毛肚啊 好的咱们看一下62的这个研磨度 它对应的这个出液情况怎么样 然后稍微起点压力啊 前面是御进炮阶段 哎呦完犊子他62的货 很细 也就是说这个磨豆机的研磨度还是比较的 就是距离零点还有很大的一个宽泛的一个距离 因为早上我做那杯是用的60流速正好 但是因为早上是个旧豆子 所以这次又换了个新豆子 我特意调粗了两格 从60~62 它的流速还是偏慢的 因为豆子比较新鲜嘛 其实他的话可以调到64或者65左右吧 不过也没事啊 他也是可以催得动的 只是说流速相对较慢一些啊 这是一个非常标准的RESTLE的研磨度 你可以看到现在已经退了60多秒了啊 才70秒了 才出了多少 才出了 十二十克的液重出到30吧 咱们停 非常稳啊 你看即便拿到现在已经到了80秒了吧 你看这个叶柱好关了啊 吹到了90秒 出了多少啊 出了30克 全程啊都是没有喷溅的 嘿嘿你看接水盘底下 包括这侧面都很干净 然后咱们再看一下这个小浓缩的状态啊 所以说这个研磨度还是有点细啊 因为豆子比较新鲜 刚开的 可以吧 因为我看经常有粉丝会问我就是脆成这样了 还能不能喝 不知道你知道吗 咱秉着不浪费的原则 因为毕竟是刚开的第一包豆子 咱们试试看看能不能喝啊 咱们兑兑水兑到300ml吧 好了啊 咱们加水加到了300啊 301不重要啊 300感受一下 能喝哈哈哈哈 这个豆子喝着不是很苦 然后回甘的话还要一点坚果 还有一点酸质 烙口也会有一点木质的感觉啊 然后咱们看一下它的萃取率 待机的时间有点长 把它给关了 重来擦了之后重来 好0.95再测一次 再测一次啊 我们取个平均值 这个是0.98 啊0.99啊 咱们取个平均值0.97吧 0.97浓度乘以液重 液重是300 然后除以粉量18哦 这么低的萃取率 15.66667哦 哦对对对 这是一个RETTO的研磨度 高浓低萃啊 高浓度低萃取率 所以说即便脆到90秒钟 很多人说过萃了 过萃了 它不是怎么说数据意义上的过萃 你可以看到这明显是一杯萃取不足的咖啡啊 Ok 最后简单做个总结啊 这个磨豆机咱们先说先说缺点 缺点是什么呢 就是咱们每次研磨完啊 你看啊 哎他这个风扇就启动了 风扇启动了之后就会有一些风噪产生啊 这我觉得有一点不舒服 有点像什么 比如说你像我家里有两个笔记本 一个是我的Macbook air 就剪视频用的 还有一个游戏本 就是我如果剪视频 我习惯了用那个Macbook air 因为它没有风扇 你知道吗 所以它非常的安静 啧就是极致的安静 可能已经习惯了 但突然你要换到win本 你一开游戏 那没办法 这不那个Mac玩不了游戏是吧 游戏本一开风扇呼呼的就比较吵 所以说可能是一个适应的过程或者习惯的过程 反正就是之前的家用磨豆机都没有风扇 他有啊啊 这个东西功过参半啊 就是优点 咱们刚才说到了 就是帮助你进行刀盘和电机散热的 那缺点呢会有一些风噪呃 然后另外的缺点就是拆卸吧 拆卸可能不像别的拆卸那么方便 他需要把这个小胶丝拧掉 把螺把这个螺丝拧掉才能进行拆刀盘的拆卸和清理 然后因为我懒得拧了就算了 不拆卸了 优点呢刀盘精度非常的足够 我早上我做的那杯是60嘛 是不太新鲜的豆子 开了有两周了 所以我在今天刚才做这一把的时候 我特意调错了两格还是流速慢 再就是他到零点打刀点有非常足够的宽泛的调节范围去 你适应你不同的豆子 比如说浅红啊 中红啊 都有足够的调节范围 不会至于有的磨豆机你调到零了 流速还快啊 就不能满足你的意式研磨 这个绝对没问题 研磨精度是够用的 另外一个优点就是带有等离子 咱们不管是用手柄接粉还是用这个接粉杯接粉 它都是不飞粉的 落粉状态也非常的好 然后阳光效率要在50mm平刀里算快的 咱们15秒基本上在13秒左右吧 就可以磨完18克的粉 然后带这个振粉功能哎 确实有意思哎 就可以把你这里面的粉震出来 然后研磨完它也可以自动弹粉啊 这样的话就可以保证即便他是一个连续研磨的豆仓 也可以让你在单次研磨下保证一个比较低的一个残粉率 然后电子的调这个研磨度的还是比较有意思啊 相比于那种传统的啊 哈哈会更有意思一点 我觉得售价呢也不贵 现在618期间的我看了一下 基本上1100多吧 因为报名的还能再减个100块钱呃 大促期间可能就是1000几十啊 就到手了 这这台磨豆机我记得还可以 有后机身材质 这应该都是塑料的啊 咱们吸一下应该是塑料的哦 对哦塑料的 OK这就是本期的月兔啊 磨豆机的一个开箱初体验了 对我来说还算是一个比较新颖的一台磨豆机 对于这个千元级别的啊 还是有一些比较新颖的功能 OK这就是本期的全部内容啦 喜欢我的视频 别忘了点赞关注三连 咱们下期视频再见 拜拜思路 给个三连 你就会跟我一样帅</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello everyone, I'm Xiangzi, back again! Today I've received a new grinder — its Chinese name is Moon Rabbit. This grinder is really interesting. If you look at the top adjustment section, you'll notice something quite peculiar: there's no physical manual grind setting dial anywhere. Looking more closely, I can see there are three of these little covers — pry them open and underneath are screws. If you ever need to disassemble and clean the burrs, you'll need to pop off these little silicone plugs, and underneath you'll find three screws. Unscrew those and you can lift the whole thing right out. We won't be doing a cleaning today though.<br><br>Let me give you a quick overview of this little grinder. First of all, it definitely has an ionizer built inside. There's also something special about it — it has a manual knock feature for clearing grounds. Listen: tap, tap, tap. You can press it once, or hold it down and it'll keep knocking out the grounds continuously. The specs include a 50mm flat metal burr and a brushed motor. In terms of pricing, it sits just over the 1,000 yuan mark — around 1,000-something — with a 100 yuan discount during the sign-up promotion.<br><br>Now listen to the sound. After grinding, it can be set to automatically knock out the grounds. You can also long-press for three seconds to toggle it to automatic mode without the knocker. You can also hear a fan running in the background. After grinding is complete, there's a fan back here — can you see it? Let me move it closer. See that little fan? It actively cools the unit down, because they're worried about heat from the motor transferring to the burrs. If the burrs heat up, it can affect grind quality.<br><br>Now let me tell you more about the knock feature. You can toggle whether the grinder automatically knocks out the grounds after grinding. Press it once — see — press it again, and after it stops, it automatically knocks out the grounds. This is manual grinding mode — press once and it stops, or you can hold it down. There's also an indicator light. And this is the settings button — you can set it to 61, 65, 59... what are those? Those are the grind precision settings — essentially the grind size. I checked the official website for their recommended grind settings, and they have recommendations for espresso, American drip, and what they call a "hell-level" fine grind, as well as Moka pot and pour-over settings. Since I normally make espresso, I've dialed it to the espresso setting.<br><br>On the right side, you have the timer — you can set the grinding duration. Since this unit comes with a large hopper on top, if you're doing continuous grinding, you can adjust the grind time. The nice thing here is that the timer adjusts in 0.1-second increments, which is relatively precise.<br><br>These two portafilter holder brackets are attached afterward — they just clip on, and they're plastic. Both the upper and lower positions can clip on. I'm not sure exactly what sizes they're meant to hold. I have a 51mm portafilter here — let me try it — nope, doesn't fit. Must be for 53mm then? Anyway, the bottom one is definitely for 58mm. This Huijia portafilter snaps right in, and a 161mm-wide portafilter also snaps in securely. So the bracket works pretty well. Also worth noting — once the portafilter is locked in, there's enough clearance to fit a dosing ring as well. Nice touch.<br><br>Now let's check out the grind output and grind speed. We've weighed out 18 grams of beans — let's see how it does. Let me give it a quick nudge first, otherwise it can sometimes run light. Good. Set it to 15 seconds and confirm. And it's basically done with about 3 seconds still on the clock — so it ground 18 grams in roughly 12 seconds. That's a solid grind speed for a 50mm flat burr.<br><br>Now let's look at the output. What you see at the bottom is what the knocker just dropped out. You can see the ionizer is doing its job — the grounds are falling cleanly. Pretty nice, right?<br><br>Alright, we used some stale beans just now, so let's open a fresh bag. This is a Wild Hedgehog roast from April 15th. We'll weigh out 18 grams. It's a light roast with no visible surface oils.<br><br>Now, even though it comes with a large bean hopper, let's check the retention situation with this 18.1-gram dose. We were just using the portafilter bracket to catch the grounds, but you can also use a grounds cup. Confirm. And again, it's basically done with about 2 seconds to go. And then the knocker drops out a little more. Is it all out? Yes, all done. Setting 15 seconds is definitely enough. Let's check the grind — first, look at how the grounds fall. A nice little mound — the ionizer is working well. Not bad at all, haha!<br><br>Now even though it has a bean hopper and no air purge, the knock feature means that what goes in basically comes out — great for single-dose grinding.<br><br>Let's now look at the extraction. We're using grind setting 62 — a ristretto-style grind. Let's see what the flow looks like at 62. We'll build up a little pressure first. The initial phase is the pre-infusion stage. Whoa — 62 is very fine. So the grind range on this machine still has a lot of room before it bottoms out. Earlier this morning I was using 60 and the flow rate was just right, but that was with older beans. Since I switched to fresh beans, I deliberately went two steps coarser — from 60 to 62 — and the flow is still on the slow side. Because the beans are very fresh. In reality, I should probably be at 64 or 65. But it's fine — it'll still push through, just a bit slow.<br><br>This is a very textbook ristretto grind setting. You can see we're already past 60 seconds... now 70 seconds... and we've only extracted about 20 grams of liquid weight, heading toward 30. Let's stop there. Super stable. And even now at 80 seconds... look at that extraction column, still going. All the way to 90 seconds. How much did we get? 30 grams. And not</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

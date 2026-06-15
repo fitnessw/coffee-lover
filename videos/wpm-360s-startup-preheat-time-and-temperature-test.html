@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WPM 360S Startup Preheat Time and Temperature Test | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/9169uWO-e6M" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">WPM 360S Startup Preheat Time and Temperature Test</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial] WPM 360S Startup Preheat Time and Temperature Test</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span> <span class="tag">Milk & Latte Art / 拉花奶泡</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽大家好 我是强子来喽 真有人想看一下 就是惠佳3650S的这个开机预热时间啊 开机时间是一个 预热时间是一个 还有就是它的温度稳定性怎么样 因为他从他大哥是800ml萃取锅炉 它的话变成350ml了 但是他这个是一个呃 算是从蒸汽热交换上来的一个结构 也就是弥补了 比如他锅炉虽然变小了 看看能否这个萃取温度能否稳定啊 所以两个一起测 现在的是他的这个呃充电头没开机啊 没开机就是凉的状态 你可以看到这现在是这是室温啊 29度 然后咱们开机倒计时 好的 咱把手机架起来 稍等一会儿 跳过角度 在1分40秒左右的时候 开机之后它会泄压嗯 会压到三系列 包括310360330 开机都会血压 很多人问我正常吗 很正常啊 会加370 开机都会血压 嗯OK在5分50秒的时候它加热完毕 然后咱们看一下它预热的状态啊 因为咱们现在到现在加热完之后 没有放任何的水 可以看到现在的冲煮头的温度已经跑到了多少 72度 也就是它在加热的过程中 它是在预热的 你看我现在摸了下充电头 下边这个地方已经是烫的了 因为它本身有个电加热的充电头 好 咱们看一下 秤没电了 因为刚换的会压这个上面 之前在161这个手柄上面 它是有一些小漏水 问题不大 调一下他的萃取的流速啊 流速正常了 然后咱把这个水扣一波 你可以看到啊 咱第一波放水啊 这个里面是凉的啊 这个里面是凉的状态 第一波放水已经跑到80多度 理论上来说 加热完毕就是预热完毕 然后咱们再来一下啊 啊你可以看到啊 咱哎没出水 等一下啊 因为他这个测温手柄这个反碗比较深 它见压时间比较长 稍微调快点就速 调到大概我们萃取的实时的流速差不多诶 能看见这个叶柱吗 看不太到是吧 差不多就是萃萃取的实时流速可以看到啊 基本上咱们设定的是91度啊 啊不92度 他现在就是91.2就已经很稳定了 也就是这个机子基本上呃 咱们刚才是五一镜到底的视频啊 5分50秒的时候预热完毕 咱们第一把放了一下水呃 再萃取它就已经可以达到萃取温度了 这就是这个叫什么电加热冲口头的 这个多了个温度补偿的好处 第一个可以大大的提高预热时间啊 第二个可以达到这个萃取温度稳定 也就是说你开机完 预热完 只要你放下水 过一下水 他就可以萃取了 因为有的机器咱们之前测评过的 包括诶呃萃了70多秒了 不好意思 没没注意看70多秒了 他从90一点多已经跑到93度了 这写着呢79秒也就咱们之前的 包括咱们测的一些饱和式充电头啊 从开机到预热都得过到多少秒 过到15分钟 这个机子开机5分50秒 放放水6分钟就可以正常萃取了 就不会失温 因为很多很多粉丝之前还说 哎我这为什么有的机器啊 就是它需要预热 它开机时间3分钟 不是预热时间 预热可能会跑到89分钟 他那时候做可能会需要室温啊 萃取温度就不会很稳定 咱们正好连着淬个三五把吧 看一下他的这个温控情况 有的人说担心它换到这个小锅炉了啊 最近温度会不会不稳定 我们连着催个五把吧 看一下 这是第二把哎还是第三把不重要啊 刚开始的时候温度稍微高一些 95度 现在是94度 因为他是这个流量会改变这个现在出来的流速 小阀门得拧一下 小阀门都烫了 我天 好了 95度开始的到56秒萃取结束 现在已经93度了 哎呦碰了下我的指甲扣 下水 好的开始 这是第三榜 刚开始的话温度是96度 开始往下降了 95 哎呀这个小 阀门 测到60秒啊 停好 96度 刚开始吧 萃取结束之后是94点度 好的再来一杯啊 这边有点漏水啊 看给起压力还能不能 不行了 兄弟跑水了跑水了 嘿漏水了 因为什么 就是呃哎之前是在这个手柄上拆下来的 因为你换到这个上面需要拆 这就为什么有的时候比如说从惠佳换到格米莱 我不太用不太懒得拆的原因 因为我需要把这所有的东西 东西全部把它拆下来 再换到这个上面 有可能比如说这面嫩紧跑水了 因为你跑水了之后 你的萃取的流速就不一样了 呃我我不知道能有有的粉丝应该能明白 就是比如说啊咱们正常的机器萃取30秒 30克 它是一个温控 你比如说你30秒60克 它又是流另外一个温控 就是你流速度快慢 它会影响到你这个pad的算法的介入 还有加热的效率啊 基本上可以看到就是咱们呃第一个预热时间啊 基本上开机就可以做 然后如果说以我这台机子举例子啊 它会比预设的温度高两度要高两度的话 呃 你如果说豆子品质OK的情况下就不用管 如果豆子品质不OK 你可以把这个萃取温度再稍微降一下啊 这都无所谓 再降两度就行了 别的也没啥了 因为它都喷水了 我现在没法动它 这个地方特别烫 我没法再剪了 就到这里吧 这个一镜到底的视频总体来说啊 呃从加热效率呃 包括单杯的温度稳定性啊 什么叫单杯的温度稳定性 比如说咱们刚开始是95度 咱们到萃取结束60秒 它是到降 从95度降到94度 就单杯的温度坡度在一度啊 这个温控就是稳的 如果说因为有的机器啊 包括比如说像辣妈的机器 它有温度补偿 你以每个地区的水质海拔不一样 他都会对这个实际的萃取温度是差个一二点 三度都可以 因为温度补偿你可以去改变它的这个呃温度 你可以在从机器设定里面去再去改啊 90啊 91 92 93 94 95啊 你可以去改 最高它是98 如果你觉得温度高 比如说你豆子烘什么烘焙度深 品质不好 你可以再降 如果说你豆子品质好就无所谓啊 不差这两度啊 只要单杯出杯稳定和连续出杯稳定 就可以得到你想要的结果 第一个比如说好喝了 第二个稳定 第三个可以被复制就可以了 OK这就本期全部内容 喜欢的视频不要点赞关注三们 下期视频再见拜拜 给个三连 你就会跟我一样帅</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey everyone, what's up — Qiangzi here! So some of you actually wanted to see a video on the WPM 360S startup time, preheat time, and temperature stability. The startup time is one thing, the preheat time is another, and then there's the question of how stable the temperature actually is. Because compared to its bigger sibling — which has an 800ml brew boiler — this one has stepped down to 350ml. However, this machine uses a steam heat-exchanger design, which helps compensate for the smaller boiler. So the question is: can it still maintain a stable brew temperature? We're going to test both at the same time.<br><br>Right now the machine is off — the group head hasn't been powered on yet, so everything is stone cold. You can see the current room temperature is 29°C. Alright, let's start the timer and power it on. Let me get my phone set up on the stand — just give me a second. Skipping ahead a bit in the angle there.<br><br>At around the 1 minute 40 second mark, after startup the machine will release pressure — it'll cycle through the 300-series readings: 310, 360, 330. This pressure release happens on startup across the whole line. A lot of people ask me if that's normal — yes, completely normal. It'll go up to 370 as well. All of them do this on startup.<br><br>OK, so at the 5 minute 50 second mark, the heating is complete. Now let's take a look at the preheat status. From startup up until now, we haven't run any water through at all. You can see the group head temperature has already climbed to — 72°C. So while it's been heating up, it's been preheating at the same time. I just touched the group head and the bottom of it is already hot. That's because it has an electrically heated group head built in.<br><br>Alright, let me check — the scale is dead. I just swapped it over to this one, which is on top. Earlier on the 161 portafilter there was a slight drip — nothing major. Let me dial in the extraction flow rate. OK, the flow rate looks normal now. Let me do a flush.<br><br>You can see here — this first flush, the water coming out is cool — the lines are still cold. And yet even on that first flush, it's already hitting over 80°C. In theory, once heating is complete, preheating is complete too. Let me do another one.<br><br>Hmm, no water coming out — hold on. It's because this temperature-measuring portafilter has a pretty deep blind basket, so it takes longer to build pressure. Let me open the flow a little faster — adjust it to roughly match our actual extraction flow rate.<br><br>Can you see the water column? Hard to make it out, right? But yeah, it's roughly matching our real extraction flow. And you can see — we had it set to 91°C... actually 92°C. Right now it's reading 91.2°C — already very stable.<br><br>So basically, as we just saw in this uncut video — at 5 minutes 50 seconds the machine is preheated. We ran one flush, and on the very next pull it's already hitting extraction temperature. This is exactly the benefit of having an electrically heated group head with thermal compensation. Number one: it dramatically reduces preheat time. Number two: it achieves stable extraction temperature. Meaning once the machine starts up and finishes preheating, all you need to do is run a quick flush and you're ready to pull shots. No temperature loss.<br><br>Because we've tested machines before where — sorry, I wasn't paying attention — we're already past 70 seconds of extraction. It's gone from just over 90°C all the way up to 93°C. That's 79 seconds right there on screen. And like I mentioned, some of the saturated group head machines we've tested before — from startup to fully preheated you're looking at 15 minutes or more. This machine is ready to go at 5 minutes 50 seconds. Flush it at 6 minutes, and you're pulling shots normally. No heat loss.<br><br>Because a lot of followers have asked before — "Hey, why does my machine need so long to warm up? It turns on in 3 minutes, but that's not the preheat time." The actual preheat might take 8 or 9 minutes, and if you pull during that window the room temperature throws things off and your extraction temperature won't be stable.<br><br>Let's go ahead and pull three to five shots back-to-back and see how the temperature holds up. Some people are worried that with the smaller boiler, the temperature might be inconsistent across consecutive shots. Let's do five pulls and see.<br><br>This is the second — or third pull, doesn't really matter. At the start the temperature is running a bit high — 95°C, now 94°C. The flow rate is being affected by this small valve, which needs a bit of adjustment. This valve is burning hot, wow.<br><br>OK, so that shot started at 95°C and by the 56-second mark when extraction ended, we're at 93°C. Now flushing. Let's go — this is the third pull. Starting temperature is 96°C, now it's dropping — 95°C. Ugh, this little valve... measuring to 60 seconds, stopping there. 96°C at the start, and 94°C at the end of extraction. <br><br>Let's do another one — there's a bit of leaking here. Let's see if it can still build pressure. Nope — we've got a leak, we've got a leak! Yeah it's leaking. Why? Because this portafilter was originally on a different machine and had to be removed to be transferred over. That's exactly why I'm sometimes too lazy to swap portafilters between machines — like going from WPM to Gemilai — because I'd have to take everything apart and reinstall it, and there's always the chance of something not seating properly and causing a leak like this.<br><br>And once you have a leak, your extraction flow rate changes. I'm not sure if all of you will follow this, but here's the thing: on a normal machine pulling a 30-second, 30-gram shot, the thermal management algorithm works one way. But if you're pulling 60 grams in 30 seconds, the algorithm kicks in differently. The speed of your flow affects how the temperature compensation algorithm engages, as well as the heating efficiency.<br><br>But overall, based on what we've seen: first, preheat time — this machine is basically</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

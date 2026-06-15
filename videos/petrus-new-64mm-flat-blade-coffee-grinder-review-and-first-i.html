@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petrus New 64mm Flat Blade Coffee Grinder Review and First Impressions (3... | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/iYwqRNwe-c0" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Petrus New 64mm Flat Blade Coffee Grinder Review and First Impressions (3...</div>
+  <div class="video-title-zh zh-only">[Coffee Tutorial Video] Petrus New 64mm Flat Blade Coffee Grinder Review and First Impressions (3...</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Grinders / 磨豆机</span> <span class="tag">Reviews / 测评</span> <span class="tag">Tutorials / 教程</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>嘿哈喽大家好 我是强子那龙 今天我手上的是国粹嗯 新出的这个64平刀的千元的磨豆机 型号是3799 然后啊简单给大家过一下啊 这个摩托手机拿到之后 这底下是有一圈这个氛围灯的 能看到吗 啊有一圈氛围灯这边也有 然后背面呢是这个 有他们自己家的这个一个金属的镂空的一个logo 里面放了点小小的绿色 整体的机身呢比较的简洁 比较的符合他们家的那个 跟那个他们家的那个直白 就是3888pro之外 pro还是比较的搭配的啊 然后有两个豆仓 一个是这个 这能放个半斤豆吧 这种方形的一个豆仓比较的跟机身表搭配 另外一个就是单次研磨的这个气吹豆仓 吹斗舱的话两部分组成啊 一个是上面这个汽锤 哎 非常奇怪 他是这样设计的 就是呃我先把这个装进去了 这下边是一个正常的 比如说放放气吹的一个就算是一个支架吧 哎这其实是这样的 如果说你放豆的话 你这样放会方便一点 它开口大嘛 你这样的话放开口小也能放进去 不够麻烦 就这样的一个设计呵 省去了上面的一个盖子 可能是 但是这样的就是拿取放拿取放啊 这样的一个情况 然后上半部分啊从上往下说吧 研磨度目前来说的话 意式的话可能在十左右吧 然后这边有个锁紧的螺纹啊 官网说说哎什么专利设计啊 防止在研磨的时候共振 产生这个磨盘的移位 然拧紧了之后啊 而且我推都推不动了啊 所以这个东西哎对对 就是干这个用的 然后呢再往下的话 这就是一个都是触屏的啊 哦哦哦单触的话开不了机得长按啊 关不了机啊 长按才能关机 但是开机的话轻触就能开机 然后手动磨粉诶 非常的灵敏 你看啊喂就是碰一下它就磨一下 方便你手动补粉吗 然后如果说你长按松哎还是比较灵敏的啊 长按松点点啊 这个手控按键还是比较好的 然后电控按键一摁再一按停 或者是下边这 你看这个小小点点 你看啊点 母再点停再点可以点处的开关和点处的停止嗯 但是啊你看这个电控的这个调节 它只有一秒一秒的一个调节 一会看一下的研磨效率怎么样吧 它只有一秒一秒的一个调节啊 然后呢他会送一个单次研磨的小杯子 然后底下是跟这个下面做了一个 瓷器的一个吸附哇 挺有劲的啊 你看嘟好回去了 然后这个手柄支架是这样的 最后两个小爪子把它卡住了 在研磨的过程中会掉不了啊 我试了钓不了 然后怼的话也是可以怼到电控 电控的那个小怼子 但是小爪子卡住之后 那肯定就放不了接粉环了啊 对不对 所以说如果想放金粉环的话 就只能往外一点点 就这个位置错误卡子啊 诶试了啊 那会儿试磨了一杯呃 就是我称了18克的粉 如果说因为很多商用的磨豆机是不放基本活的 你如果说你不动它 18克往碗接 18克它必吐啊 所以说如果稍微保证不吐 非常简单 就是在磨的过程中 比如说一边磨 你就这样稍微的晃一下 蹲一蹲 它就把粉垂直 不粉就沉下去了 它就不会吐了 然后听了刚才的声音啊 听声音他肯定不是无刷电机啊 如果是无刷直流电机 那在入门千元价位 那就有点卷了啊 所以说毕竟是这个价位 肯定是有刷电机 然后这个机子啊在这个里面 到时候放个图就不拍了 它这个这个位置上面有一有一组等离子的电针 从官网上的介绍啊 就是可以单次研磨 单次研磨的初粉残粉量是正-0.5克啊 这个数据看起来比较吓人啊 就是你比如说你放进18克粉 它可能出来17.5或者18.5 咱们一会儿测一下 看他单次研磨的残粉情况好的 然后我们称了18克的豆 咱们看一下它的研磨效率 还有残粉情况 还有出粉效果吧 毕竟是个千元的 64平刀的磨豆机 好点粘膜哦 这个粗粉看着还是比较平滑的啊 小斜坡 哎刚才的话应该是在第还剩五六秒的时候 也就是13秒左右吧 13秒左右研磨完了18颗粉 看一下他的残粉情况 哎咱们进了18 稍微的拍了 拍出了17.9还是可以的啊 没有像官网上说的正-0.5克那么夸张 然后看一下它的落粉效果也是可以的吧 是不是 然后啊咱们刚才看了一下 大概15秒的时候出了18克 也就是说一秒的话大概平均能够磨到1.2克 也就是说嗯你因为你是一秒一秒调的嘛 所以说如果说你用哎我豆仓呢 我在这 如果说你用豆仓的话 你连续按摩呃 那他这一秒就只能调到1.1.1克左右吧 一秒正好对应的1.2克左右 如果说有个0.5秒啊 甚至有0.1秒的话 可能在连续研磨豆仓里的调节会更舒服一些 但是家用的话还是单次研磨居多啊 OK最后啊咱们把手机架起来 然后咱们嗯看一下他的研磨拆啊 这拆卸清洁方不方便啊 先把这个固定螺丝给它拧起来 然后咱们去哦 他这个还有哒哒哒的反馈 看一下拧开需要几圈啊 这是第一圈 两圈三圈四哦 哎下来了五圈啊 这就是刚才那个哒哒哒哒响的那个限位的点 嗯然后这就刚才那个哒哒哒哒哒哒哒哒 那个点儿诶 这个也是跟个小乌龟一样啊 但是它冲这边这样你放进去的时候怎么拿出来 怎么放进去 拆卸清洁还是比较的方便的啊 我把手机拿过来 基本上拧个五圈左右吧 就可以拧下来 这个是那会儿那个出粉口 相对而言说 你看这个里面也是比较干净的 还可以哦 诶然后刚才我不知道那是个啥 我捅了一下 把他给捅下去了 就这捅下去一块粉 然后捅下去之后 我现镜头里可能看不太到啊 能看见他那个电针的那个位置 还是那句话啊 就是如果说你的等离子电针 是在出粉通道内的话 他免不了在落粉的过程中会糊住电针 比如说现在来说 你看这个放电效果是不错的 什么时候发现诶 好像有一点轻微要飞粉了 那非常简单 就拿一个这个小刷子 你进去通一通 肯定就能刷到那个电针的位置 通干净了之后 他电针只要不堵了 他就不会影响到放电效果 就这么点事 看不能看见 看不清了 我的肉眼能看见 你看左左下角一个 然后那边也有一个小尖尖 但是是镜头里 我怕你们看不清啊 逻辑比较简单啊 就是怎么拿出来的 怎么放回去 你看小乌龟的头冲左 然后把这个压盘压回去就完事了啊 再拧回去就行了啊 比较简单 OK这就是本期的薄脆的新款摩德基 3799的啊 一个开箱初体验了 OK我是祥子 喜欢我的视频 别忘了点赞关注三连 咱们下期视频再见 当然有不明白的可以弹幕评论区留言 OK拜了个拜 暂时免费的 不信你点点看</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hey, what's up everyone! I'm Qiangzi Nalong. Today I have in my hands the brand new 64mm flat burr grinder from Petrus — the model number is 3799, priced in the thousand-yuan range. Let me give you guys a quick rundown.<br><br>When you first get this grinder, you'll notice there's a ring of ambient lighting around the base — can you see that? Yeah, there's a ring of ambient light there, and also on the sides. On the back, there's their signature metal cutout logo with a touch of green inside. The overall body is pretty clean and minimal — it actually pairs quite nicely with their other machine, the 3888 Pro.<br><br>It comes with two hopper options. The first one is a standard hopper that can hold about half a jin of beans — the square shape complements the body nicely. The other one is a single-dose hopper with an air purge system. The single-dose hopper is made up of two parts: the top air pump section and the bottom portion. It's a bit of an unusual design, actually. Let me put it together to show you — the bottom part is basically a stand or holder for the air purge component. When you're loading beans, it's actually easier to load from this orientation since the opening is wider. You can still load it the other way, but it's a bit more fiddly. This design essentially eliminates the need for a top lid, though it does mean you're constantly picking it up and setting it down.<br><br>Now, working from the top down — the grind setting for espresso is currently around 10 on the dial. There's also a locking thread ring here that the manufacturer claims is a patented design to prevent the burrs from shifting due to vibration during grinding. Once you lock it in, I genuinely can't nudge it at all, so it definitely does its job.<br><br>Moving further down, the controls are all touch-based. One thing to note — a single tap won't turn it on; you need to long-press to power on, and similarly, a long-press to power off. Wait, actually, a light tap does turn it on. For manual grinding mode, it's extremely responsive — just a tap and it grinds, making it very convenient for manually dosing small amounts. Long-pressing gives you continuous grinding, and releasing stops it — nice and responsive. The manual touch button works really well.<br><br>For the timed mode, press once to start, press again to stop. You can also use these small increment buttons to set a specific run time and a stop point. However, the timed adjustment only works in one-second increments, which we'll look at more closely when we test the grinding efficiency in a moment.<br><br>The grinder also comes with a single-dose cup. The bottom has a magnetic ceramic attachment — it's got a pretty strong hold, snaps right back into place. The portafilter holder grips the handle with two small claws, which keeps it secure during grinding — I tested it and it doesn't fall off. You can also position a portafilter to align with the timed grinding function, but once the claws are locked in, there's no room for a dosing ring. So if you want to use a dosing ring, you'd need to position the portafilter just slightly outward — right about here, not in the locked position. I tested this earlier.<br><br>Earlier I did a test grind. I weighed out 18 grams of beans. Now, many commercial grinders don't have a retention issue — if you don't do anything, the 18 grams goes in and 18 grams comes out. But if you want to make sure there's no grinding choke or clumping, it's actually very simple: while it's grinding, just give the hopper a gentle tap or a little shake — this helps the grounds settle vertically and fall through, preventing any clogs.<br><br>From the sound it made earlier, this is definitely not a brushless motor. If it were a brushless DC motor at this sub-thousand-yuan entry price point, that would be pretty crazy competitive. So at this price range, it's a brushed motor, which is expected.<br><br>Inside the grinder — I'll add a photo rather than film this part — there's a set of plasma ionizing needles. According to the product page, the single-dose residual grounds amount is plus or minus 0.5 grams. That sounds a bit alarming — meaning if you put in 18 grams, you might get out 17.5 or 18.5 grams. We'll test that in a moment to see how the single-dose retention actually performs.<br><br>Alright, so we've weighed out 18 grams of beans. Let's check the grind speed, residual retention, and the grind output quality. After all, this is a thousand-yuan 64mm flat burr grinder. Let's go.<br><br>The grind texture looks quite smooth — a nice even mound. It looks like it finished grinding at around the 5 to 6 second mark remaining on the timer, so roughly 13 seconds to grind 18 grams. Let's check the retention — we put in 18 grams, gave it a couple of taps, and got out 17.9 grams. That's pretty good — nowhere near the alarming plus or minus 0.5 grams the website advertised. The grounds distribution also looks decent.<br><br>So to summarize the numbers: roughly 15 seconds to output 18 grams, which averages to about 1.2 grams per second. Since the timer only adjusts in one-second increments, when using the hopper in continuous mode, one second corresponds to roughly 1.2 grams. If the timer had 0.5-second or even 0.1-second increments, dialing in the continuous hopper mode would be a lot more precise. That said, most home users will primarily be using single-dose mode anyway.<br><br>OK, finally, let me prop up the camera and walk you through disassembly — let's see how easy it is to clean. First, loosen the locking ring, then let's go. There's a satisfying click-click-click feedback as it turns. Let's count how many rotations it takes to come off — that's one, two, three, four — oh, it's off — five turns total. Those clicks were the detent points. The upper burr carrier looks like a little turtle — the orientation matters when reinserting it, so pay attention to which way it faces. Disassembly and cleaning is actually quite straightforward. Roughly five full turns and it comes right off.<br><br>This is the grounds chute — looking inside,</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Have you ever seen a portable espresso machine with replaceable batteries? | Coffee爱好者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #c8860a; --accent2: #e8a020; --zh: #6ab0f5;
+  --radius: 12px; --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font);
+       line-height: 1.6; min-height: 100vh; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border);
+               padding: 0 24px; display: flex; align-items: center;
+               justify-content: space-between; height: 60px; position: sticky;
+               top: 0; z-index: 100; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--accent2); }
+.logo span { color: var(--zh); }
+.lang-toggle { display: flex; gap: 8px; }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn.active, .lang-btn:hover { background: var(--accent); border-color: var(--accent);
+                                     color: #fff; }
+
+/* Layout */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+           background: linear-gradient(135deg, var(--accent2), var(--zh));
+           -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+
+/* Search */
+.search-bar { max-width: 560px; margin: 32px auto 0; position: relative; }
+.search-bar input { width: 100%; padding: 14px 20px 14px 48px;
+                    border-radius: 30px; border: 1px solid var(--border);
+                    background: var(--surface2); color: var(--text);
+                    font-size: 1rem; outline: none; }
+.search-bar input:focus { border-color: var(--accent); }
+.search-bar .icon { position: absolute; left: 16px; top: 50%;
+                    transform: translateY(-50%); color: var(--muted); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+              background: transparent; color: var(--muted); cursor: pointer;
+              font-size: 0.85rem; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent);
+                                         border-color: var(--accent); color: #fff; }
+
+/* Video Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+        display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.card-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.card:hover .card-thumb img { transform: scale(1.04); }
+.card-thumb .play-btn { position: absolute; inset: 0; display: flex; align-items: center;
+                         justify-content: center; background: rgba(0,0,0,0.3);
+                         opacity: 0; transition: opacity 0.2s; font-size: 2.5rem; }
+.card:hover .play-btn { opacity: 1; }
+.card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-title-en { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.card-title-zh { font-size: 0.88rem; color: var(--zh); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tag { padding: 2px 10px; border-radius: 12px; font-size: 0.75rem;
+       background: var(--surface2); color: var(--muted); }
+
+/* Video page */
+.video-page { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.video-embed { aspect-ratio: 16/9; width: 100%; border-radius: var(--radius);
+               overflow: hidden; margin-bottom: 24px; }
+.video-embed iframe { width: 100%; height: 100%; border: none; }
+.video-title-en { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.video-title-zh { font-size: 1.1rem; color: var(--zh); margin-bottom: 20px; }
+.transcript-section { margin-top: 32px; }
+.transcript-section h2 { font-size: 1.1rem; color: var(--muted);
+                          border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                          margin-bottom: 20px; }
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                   background: var(--surface); border-radius: var(--radius);
+                   padding: 24px; }
+.zh-text { color: var(--zh); line-height: 1.9; font-size: 0.95rem; }
+.en-text { color: var(--text); line-height: 1.9; font-size: 0.95rem; }
+@media (max-width: 640px) { .bilingual-block { grid-template-columns: 1fr; } }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+        margin-bottom: 24px; font-size: 0.9rem; }
+.back:hover { color: var(--accent2); }
+
+/* Footer */
+footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.85rem;
+         border-top: 1px solid var(--border); margin-top: 60px; }
+
+/* Lang display */
+body.lang-en .zh-only { display: none; }
+body.lang-zh .en-only { display: none; }
+body.lang-en .card-title-zh { display: none; }
+body.lang-zh .card-title-en { display: none; }
+
+/* Stats bar */
+.stats { display: flex; gap: 32px; justify-content: center; margin: 24px 0;
+         color: var(--muted); font-size: 0.9rem; }
+.stats strong { color: var(--accent2); }
+
+/* No results */
+.no-results { text-align: center; padding: 60px; color: var(--muted); }
+</style>
+
+</head>
+<body>
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  localStorage.setItem('coffee-lang', lang);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('coffee-lang') || 'en';
+  setLang(saved);
+});
+</script>
+<header class="site-header">
+  <a class="logo" href="/coffee-lover/">☕ Coffee<span>爱好者</span></a>
+  <div class="lang-toggle">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+<div class="video-page">
+  <a class="back" href="../index.html">← Back / 返回</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/_RarbScwm-U" allowfullscreen></iframe>
+  </div>
+  <div class="video-title-en en-only">Have you ever seen a portable espresso machine with replaceable batteries?</div>
+  <div class="video-title-zh zh-only">[Coffee Making Video] Have you ever seen a portable espresso machine with replaceable batteries?</div>
+  <div class="card-tags" style="margin-bottom:20px"><span class="tag">Espresso Machines / 咖啡机</span></div>
+  <div class="transcript-section">
+    <h2>📄 <span class="en-only">Bilingual Transcript</span><span class="zh-only">双语字幕</span></h2>
+    <div class="bilingual-block">
+      <div class="zh-text"><strong style="color:var(--zh);display:block;margin-bottom:12px">🇨🇳 中文</strong>哈喽嘿大家好 我是强子来喽 今天我手上这个玩具啊 这是咱们老朋友啊 还不如之前是年前吧 发给我的一个便携式的这个咖啡机 然后那个因为年前比较忙唉 再加上家里有点事 所以一直没顾上玩它啊 今天拆箱给大家玩玩 这个这个这个便携式的咖啡机 跟别的有什么不一样呢 就它可以换电池 那你受得了吗 你看它可以换电池 这个电池组让我想梦回之前 小时候玩个四驱车那样的啊 那种充电电池可以换电池 这个是2500ma的 这个是3000ma的 也就是这个橙色的是三节 是9000嘛 这个是7500 如果说你买了这个备用电池包 在官网上可以选 包括这个胶囊的胶囊头子也是可以选的 包括备用电池也是可以选的 然后这里面会有一个给电池的一个充电器 然后这个还专门送了你一个转充电头 哎这这充电头特别有意思啊 充电头是五伏三安的 15瓦的啊 还行 把手机架起来啊 你看看这摄像头 看这车电头这边有个lock 有个open 然后你把它摁住这个东西一拧就开了呵 然后然后你把它放上去了之后一扭 那又上去了 为啥呢 这么设计啊 因为他们这个品牌最早啊是出口 就国内的品牌啊 生产完了之后 出口的最卖的比较多的是胶囊机 所以说他有了这个转换头之后 比如说国内按这种头 如果是国外的话 换一个这个上面的这个东西 这个换单换一个这个就行了 那这个充电头可以生产这样的咳 非常nice 然后这两个底座好像就看你自己需求了 这个应该是大胶囊的DJ的那个胶囊的底座吧 然后这个里面是那个小胶囊底座 看你是否需要 就是诶放把它当做胶囊的意式机来用好了啊 然后咱们看这个咖啡机 这后边有说明书啊 上面也有 但是只是英文吗 没有中文吗 哦没有啊 没事不重要 然后呃看看先看赠品吧 这个是哦锤子 哈哈啊 他这个是51的那个粉碗啊 这个51的这个是无底的一个粉碗 然后他会有一个实木的一个小锤子 那还挺挺沉的啊 你看还有logo在这挺精致的啊 哦哟还是螺纹底的 挺精致的 然后这个是滤纸都有 你受得了吗 然后金粉黄哦 瓷器接粉黄 然后这个是他的那个支架 它的充电线啊 就是如果说你没有买这个备用的电池包 因为这肯定花钱的嘛 比如说你用它原来的也是可以诶 通过这放好电池之后 通过这个啊正常的去充电的 然后这个就搞笑了啊 这个是你们知道是干嘛的吗 这上面有个logo 知道是干嘛的吗 一会再说啊 放到这儿看你们能不能猜出来 然后这个看看啥哦 布粉针这个最早我用的那种是可以用的时候 可以把它撇开 这样部分效果会好一些啊 专业连布粉针都考虑到 其实51的也可以不用布粉针啊 因为粉饼会比较厚一些 然后你们知道这个小硅胶垫是干嘛的吗 这硅胶垫巨搞笑 他是他这下边不是一个无底的一个粉碗吗 如果说比如说你豆子不新鲜 研磨度不正确 或者是叫什么乱七八糟的啊 如果你是新手 或者你买的是粉啊 这个研磨度也不好调 那他肯定会怎么着喷溅 对不对 那怎么能让他眼不见心不烦呢 哼弄个这个垫到这 那它萃取的时候就会从中间这个孔出来 即便你里面已经喷成瞎子了啊 它这个外边也也会比较的体面啊 就是给新手准备用了啊 然后这个里面是那个一个金属的支架哦 哇质感还是可以的 可以可以啧 很有手感 一个铝合金的一个支架 也有logo 其实蛮细致的 OK哦把那些没用的都放下了 咱们给它装个电池 然后在这边有一个向上推的一个解锁键 然后这边会有一个这个往上一推 往左一拧 这个就下来了 我看官网上介绍 你萃取完了之后 可以把这个拆下来 会瞬间的泄压 从这就泄压了 你就可以拧开这儿啊 不至于里面有一些比如说残留的压力啊 你一泄可能刺溅出来 这样一下就泄压了啊 如果你需要快速的清理的话 嗯有意思啊 然后这边是装电池的哦 我看了下官网的介绍啊 他是可以正常的冷萃和热萃 热萃的话也是可以 比如说你有烧水壶 自己加热水进行萃取 它可以萃取200次 那如果说你放的是常温水去进行热水 让它自己电加热的话 呃就按一下就开机了 让它电加热的情况下 如果里边你放了50ml左右的水 他可以租他3分钟就热完了 如果你放了75ml水 它基本上热个5分钟 如果你放了100ml水 它可能热个78分钟啊 这个里面是有pad的 可以加热 然后可以调节萃取的温度 诶 是长按吗 开机了吗 先开机 然后长按三秒钟哎 默认是90度 加加加一度 一度调最高95度 然后这个是减 嗯可以调节萃取温度 然后长按这个冷萃键三秒钟 可以设置它的萃取的量 你看它默认是75ml 就是他会萃取用掉多少水啊 40ml 35ml 你看你需要多少毫升的水 还挺有意思的啊 然后这是一个51的无底的粉碗 然后配了一个他们自己会送你一个接粉环 当然他给了你一个布粉针 你看这接压粉锤还是带螺纹的 挺好看 挺喜欢诶 也可以压进来 就是可以在你不摘下接粉环的时候可以压粉 我还是蛮喜欢这样的设计的 就是得劲啊 然后因为是51的嘛 所以说咱们看一下能不能换咱们的粉碗 它这个槽还不一样 因为这个MS的话 它是稍微有一些凸 这个是平的 然后这凸起来一块 我一会儿看一下 看能不能换 因为他这个的官网上说 他这个粉碗可以放到15到17克的粉 然后我这个ms可以放16~18 然会高一点点嘛 高一点点 我先试一杯啊 看他 会不会漏水好的 然后我刚才磨了17.1的豆子 刚才看了一下 然后这是一个1月份的豆子啊 然后应该是年前开的啊 问题不大啊 新鲜程度未知 研磨度也未知 先看一把 看他漏不漏水吧 哎你别说啊 51的这个螺纹呢 我还是第一次用诶 还挺可爱的 是不是因为有这个环啊 所以说他不会说弄到这个里面 因为这个里面有粉的话 拧上去非常的难受 还可以哦 OK啊咱们来一杯看一下怎么样 然后那会儿我想放个秤 但是结果发现他底下太小了 不好放秤 那就咱这边归零吧 把杯子放进去吧 诶然后现在的温度啊是98度 这个壶已经把水烧到了98度 包100ml吧 好双击萃取 哦你看98度的水啊 倒进来之后刚才是多少度啊 哎85度吧 所以这就为什么说手压咖啡机啊 包括一些便携式咖啡机 一定要预热 因为不预热的话 你即便是沸水倒进来 它又会瞬间的失温 就到不了你想要的 比如说92度之类的啊 等它开始萃取的时候 你再计时 91了哦 开始了计时诶 这上面也记着十 难道不需要我计时 看下怎么样 这研磨度还好 其实可以再细一点啊 可以再细一点点 因为这个退时间长了之后 它我怕它会喷 因为现在才多少秒 20多秒 也不知道退了多少啊 然后咱们三五十毫升吧 好30秒停 然后咱们看一下亏了多少得 你看我就说吧 可以再调细一点 咱们34秒出了45.6克哦 那那会儿这个咱们长按三秒钟 设置的并不是流量 它里面设置的是时间 先唤醒啊 嗯呃随便按一下唤醒 然后唤醒之后长按三秒钟 这个里面设置的是它是它的萃取啊 呸这个是温度啊 这个是时间呃 长按这个设置的是时间 那会儿咱们设的65对 这个是时间啊 对摄取的时间 然后看一下它的油脂状态还行吧 51斗这个豆子嘶一个月了 然后叫什么呃 30多秒出了45克 OK咱们测一下它的浓度 好的 咱们把它倒进去 咱们要三百三百毫升吧 洗洗 哎就接了这么多水 所以就这么着吧 294就294 我先我先尝一口 还是可以喝出来一些 煮坚果风味尾段有一点黑巧 没有杂味 回甘的话有一点点的酸口 有一点点啊 这个豆子理论上来说深烘焙黑巧坚果醇厚度高 上面写的看一下烘焙度没有出油啊 终身烘焙 然后测一下的萃取率 我觉得应该不会超过20%啊 哦不对 虽然喝虽然说啊喝起来口感并没有那么强烈 但是它可是当时的浓缩是17克 出到了40多克 相当于一比2.5 一比三的萃取率了不到 因为咱们平常正常萃取会脆到一比二 咱们刚才萃到了将近一比2.5到三吧 这个区间里因为因为口感喝着比较柔和 所以有点有点错觉 1.2 1.19 咱们凑两把取个平均值啊 都是1.18 1.19 区别不大啊 然后咱们刚才是294啊 美式的浓那个液重啊 因为浓缩没有测 已经把它稀释成美式了 然后乘以1.18吧 1.18÷17.1的粉粉 我撑了哦 20.28%哦 呦可以哦 为什么刚才我喝的时候 我觉得不到20% 因为没有什么杂味 唉可能是豆子的问题啊 啊那OK最后简单给大家做个总结吧 萃取率还是OK的啊 呃咱们都知道金杯的范围 18%到22% 是一个金杯的萃取范围 他正好在中间 也就是可以达到绝对 虽然是一个51的粉碗 是可以达到一个金杯的萃取萃取的范围的哦 对这里面用的是我的 虽然说用17克粉 用的是我的粉粉 这个也是可以放到17克的 所以说出品跟我这个是跟没有没有 没有任何的区别的 然后优点先说优点吧 优点就是诶配件非常的齐全 就是比如说粉碗啦 包括接粉环啦 包括这压粉锤啦 都是可以直接放进去的 这个考虑的还是比较周到的 每一个东西上面都有logo 细节做得比较好 然后我看了一下官网的价格 如果说你什么都不要 刚才那些乱七八糟的东西 就是比如说也不要胶囊啊 或者也不要备用电池啦之类的 他现在价格是799 缺点呢就对于我个人来说 如果说能把它做成58的就更好了 因为因为我手里啊 就是还是58的配件会比较多 但是好像也没有用到 就比如说我自己的叫什么布粉器 接粉环 压粉锤他都给了你了 这个也不需要布粉器 因为51的粉饼比较厚嘛 所以给的也还行 如果是58的会更好一些 因为58的话 咱们就可以用 更对于大家来说会更好换粉碗一些 因为50亿的ms粉碗我手里有 大家可能没有 我手里这个粉碗还有一个优点就比较新颖了 就是可以换电池啊 哈这个呃也可以充电 也可以换电池 这样的话就是如果说你有这个续航焦虑啊 或者有非常大的连续出杯的情况下 可能才会考虑这个备用电池吧 正常也不会啊 因为它如果说你有烧水壶是吧 你再让它脆的话 它能萃个小200倍 我觉得应该也不会有续航的</div>
+      <div class="en-text"><strong style="display:block;margin-bottom:12px">🇺🇸 English</strong>Hello hey everyone, it's Qiangzi here! So the toy I've got in my hands today is actually an old friend — well, more like a pre-holiday friend. It was sent to me before the New Year as a portable espresso machine. I've just been really busy around the holidays, plus some stuff came up at home, so I never got around to playing with it until now. Today we're unboxing it together!<br><br>So what makes this portable espresso machine different from all the others out there? Simple — it has replaceable batteries. Can you believe that? Replaceable batteries! This battery pack honestly takes me back to my childhood, running those slot car racers with swappable rechargeable battery packs. Same idea here. This one is 2,500mAh, and this one is 3,000mAh. So the orange one has three cells, giving you 9,000mAh total, while this one is 7,500mAh. If you want to grab one of these spare battery packs, you can select it on their official website — same goes for the capsule adapter heads and the spare batteries. Inside the box you'll also find a dedicated battery charger, and they've even thrown in a swap-out charging head. Now this charging head is actually pretty interesting — it's 5V 3A, so 15 watts. Not bad.<br><br>Let me prop my phone up here so you can get a better look at the camera angle. You can see on the charging head there's a "lock" and an "open" position. You press it down, give it a twist, and it pops right off. Then when you put it back on and twist it, it locks back in place. So why design it this way? Because this brand originally started out as an export-focused Chinese brand, and their best-selling product internationally was capsule machines. With this interchangeable head design, domestic units use one style of connector, and if you're overseas you just swap out the top piece for the appropriate plug type. One charger body, multiple heads — pretty nice solution honestly.<br><br>Now these two bases — those are really down to your own needs. This one looks like it's the adapter for the larger DJ-style capsules, and this smaller one is for the smaller capsule format. Totally up to you whether you want to use it as a capsule-based espresso machine. Moving on, let's check out the machine itself. There's a manual on the back here, and also on top — but wait, is it only in English? No Chinese? Oh well, doesn't matter, it's not that important.<br><br>Alright, let's go through the included accessories first. Oh — a tamper! Haha! So this is a 51mm portafilter basket — specifically a naked/bottomless basket. And they've included this lovely little solid wood tamper. It's actually got a nice weight to it. You can see there's a logo on it too, quite refined. Oh wow, it's even got a threaded base — that's a nice touch. Then there are also paper filters included — seriously, can you believe they thought of everything? And a golden yellow ceramic grounds cup. And here's the little stand, and the charging cable. So even if you haven't bought the spare battery pack — which obviously costs extra — you can still use the original battery that came with the unit. Just load it in as normal and charge it through here.<br><br>Now this next item is hilarious — do you guys know what this is? There's a logo on it. Any guesses? I'll come back to it in a moment — let's see if you can figure it out.<br><br>And here — a distribution needle tool. The style I originally used could be swung open to the side like this, which actually improves distribution results. Very professional of them to include one. Though honestly, with a 51mm basket you don't strictly need a distribution needle, since the puck will be on the thicker side.<br><br>And do you know what this little silicone pad is for? This one is absolutely hilarious. So the basket is bottomless/naked, right? If your beans aren't fresh, or your grind size is off, or any number of other variables go wrong — especially if you're a beginner, or you're using pre-ground coffee where you can't really dial in the grind — you're going to get channeling and spraying everywhere. So how do you keep that from being an eyesore? Just drop this silicone pad underneath! That way, even if the extraction is completely blowing out inside, the outside still looks presentable. It's basically a beginner's safety net.<br><br>And inside here we have a metal stand — wow, the build quality actually feels really solid. Nice, very nice — great in the hand. It's a machined aluminum alloy stand, with a logo on it too. Actually quite refined overall.<br><br>Okay, let me set aside all the non-essentials and let's load up the batteries. On this side there's a push-up release button, and if you push up and twist left, this section comes right off. I noticed on the official website that after you finish your extraction, you can detach this piece for an instant pressure release — the pressure vents right from here, and then you can unscrew the top safely. This way you don't risk any residual pressure inside splattering out when you open it. Really handy if you need to do a quick cleanup. Nice design touch.<br><br>Now over here is where the batteries go. From what I read on the official website, this machine supports both cold brew and hot extraction. For hot extraction, you can add pre-heated water yourself using a kettle and let the machine do the extracting. In that mode it can handle up to 200 extractions. But if you add room temperature water and let the machine heat it electrically, it takes about 3 minutes to heat 50ml of water, about 5 minutes for 75ml, and roughly 7 to 8 minutes for 100ml. There's a heating element inside, and you can actually adjust the extraction temperature.<br><br>Now let me try — is it a long press? Is it on? Let me power it on first. Long press for three seconds — there we go. Default temperature is 90°C. Up, up, up — one degree at a time, maximum is 95°C. And this button decreases it. So yes, you can adjust your extraction temperature. Then if you long press the cold brew button for three seconds, you can set the extraction volume. See, the default is 75ml — that's how much water will be used during extraction. You can go down to 40ml, 35ml — whatever volume you need. Pretty interesting!<br><br>So here's the 51mm naked portafilter basket, and it comes with their included dosing</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>☕ Coffee爱好者 — Bilingual Coffee Tutorial Hub</p>
+  <p style="margin-top:8px">Source: <a href="https://www.youtube.com/@coffeelover2345" target="_blank">@coffeelover2345</a></p>
+</footer>
+</body>
+</html>
